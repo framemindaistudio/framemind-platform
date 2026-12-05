@@ -70,9 +70,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "FrameMind AI Studio — Meet the Team"
   },
   "/connect": {
-    "title": "Contact Us — Start a Project",
-    "description": "Tell us what you're building. FrameMind Studio offers a free 20-minute discovery call — no decks, no proposals. Just a direct conversation about your project.",
+    "title": "Contact us and start a project",
+    "description": "Tell us what you're building. A free 20-minute call, no sales pitch, and a straight answer on scope, time and price.",
     "keywords": "hire web designer India, contact design studio India, start a project web design, free discovery call, web development enquiry India, FrameMind contact",
-    "ogImageAlt": "FrameMind AI Studio — Contact Us & Start a Project"
+    "ogImageAlt": "FrameMind AI Studio: contact us and start a project"
   }
 };
