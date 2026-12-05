@@ -46,8 +46,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "FrameMind AI Studio: real estate websites and plot maps"
   },
   "/shop": {
-    "title": "FrameMind Store: Guides, Presets & Templates",
-    "description": "Digital downloads from FrameMind AI Studio: Claude Code and vibe coding guides, camera cheat sheets, Lightroom presets, LUTs, carousel templates, colour palettes and freelancer kits. Pay with UPI, download at once.",
+    "title": "FrameMind Store: guides and presets",
+    "description": "Guides, presets, LUTs, templates and palettes made by FrameMind AI Studio. Pay by UPI and download at once. Most packs include an offline app.",
     "keywords": "digital products India, Lightroom presets India, LUTs, Instagram carousel templates, colour palettes, Claude Code guide, vibe coding guide, camera basics guide, PSD mockups, FrameMind store",
     "ogImageAlt": "FrameMind Store: guides, presets and templates"
   },
