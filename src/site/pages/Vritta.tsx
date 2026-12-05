@@ -12,19 +12,19 @@ const layers = [
   {
     icon: BookOpen,
     num: "01",
-    title: "The Collection Layer",
+    title: "The collection layer",
     body: "Each department, cell and committee receives a private link. No account, no password, no app. They open it, choose a month, and file what happened: a headline, a description, dates, the coordinators to credit, and photographs. The form enforces what the page can actually hold, so nothing arrives that cannot be used.",
   },
   {
     icon: FileText,
     num: "02",
-    title: "The Publication Layer",
+    title: "The publication layer",
     body: "Submissions flow into a fixed-extent, print-ready issue — A4, saddle-stitch page counts, house typography, seasonal themes. Pages that have not been filled draw as placeholders rather than vanishing, so the issue reads as finished from the first of the month. The editor adjusts headlines and photographs in place and exports a press-ready PDF.",
   },
   {
     icon: Database,
     num: "03",
-    title: "The Evidence Layer",
+    title: "The evidence layer",
     body: "The same records, tagged and exportable by date range, department and activity type — the form in which accreditation bodies ask for them. This is the layer that changes what the platform is worth to an institution, and it is the reason the IQAC rather than the publications committee is usually the buyer.",
   },
 ];
@@ -165,11 +165,11 @@ const hostingOptions = [
 ];
 
 const timeline = [
-  { label: "Week 1", title: "Environment & Identity", desc: "Deployment to the chosen environment. Institution branding, masthead artwork, colour and typography applied. Department roster loaded and access links issued." },
-  { label: "Week 2", title: "Template & Calendar", desc: "Page structure fixed to the institution's extent and binding. Section allocation agreed. Publication calendar and submission deadlines configured for the academic year." },
+  { label: "Week 1", title: "Environment and identity", desc: "Deployment to the chosen environment. Institution branding, masthead artwork, colour and typography applied. Department roster loaded and access links issued." },
+  { label: "Week 2", title: "Template and calendar", desc: "Page structure fixed to the institution's extent and binding. Section allocation agreed. Publication calendar and submission deadlines configured for the academic year." },
   { label: "Week 3", title: "Training", desc: "Coordinators trained on submission, editors on composition and export, administrators on the workroom. Remote by default; the on-site week runs here when purchased." },
-  { label: "Week 4", title: "First Issue & Print Proof", desc: "A live issue composed end to end with real submissions, exported and proofed with the institution's printer. Handover of administrator documentation." },
-  { label: "Months 2–12", title: "Included Support", desc: "Defect resolution, platform updates, and one review session per term with the administrator. Response targets as per edition." },
+  { label: "Week 4", title: "First issue and print proof", desc: "A live issue composed end to end with real submissions, exported and proofed with the institution's printer. Handover of administrator documentation." },
+  { label: "Months 2–12", title: "Included support", desc: "Defect resolution, platform updates, and one review session per term with the administrator. Response targets as per edition." },
 ];
 
 const dos = [
@@ -258,11 +258,11 @@ export default function Vritta({ rates = null }: { rates?: VrittaRates | null })
   return (
     <>
       <SEO
-        title="Vritta — Activity Records & Newsletter Platform for Schools & Colleges"
-        description="Vritta by FrameMind AI Studio is a departmental activity record platform for schools and colleges that produces the institution's newsletter as a by-product. NAAC evidence, auto-composed newsletters, 4-week go-live."
+        title="Vritta: NAAC records and newsletters"
+        description="Vritta keeps every department's activity record for schools and colleges, and builds the monthly newsletter from it. NAAC evidence included."
         path="/vritta"
         keywords="institutional newsletter software India, NAAC evidence software, activity record schools colleges India, department newsletter platform, education software India, IQAC software, accreditation evidence India, college newsletter automation"
-        ogImageAlt="Vritta — Departmental Activity Record & Newsletter Platform by FrameMind AI Studio"
+        ogImageAlt="Vritta by FrameMind AI Studio: activity records and newsletters"
         jsonLd={[
           {
             "@context": "https://schema.org",
@@ -453,7 +453,7 @@ export default function Vritta({ rates = null }: { rates?: VrittaRates | null })
         {/* ── Rate Card ── */}
         <section id="rate-card" className="border-b border-border">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 md:py-20">
-            <SectionLabel>03 · Rate Card</SectionLabel>
+            <SectionLabel>03 · Rate card</SectionLabel>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
               <div>
                 <h2 className="text-[clamp(2rem,4.2vw,3.6rem)] leading-[1.02] font-normal tracking-[-0.04em] mb-2">Pricing</h2>
@@ -548,7 +548,7 @@ export default function Vritta({ rates = null }: { rates?: VrittaRates | null })
         {/* ── Hosting ── */}
         <section className="border-b border-border bg-secondary/30">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 md:py-20">
-            <SectionLabel>04 · Hosting & Where the Data Lives</SectionLabel>
+            <SectionLabel>04 · Hosting and where the data lives</SectionLabel>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
               {hostingOptions.map((opt) => (
                 <div key={opt.label} className="border border-border bg-background rounded-xl p-6 flex flex-col gap-4">
@@ -614,7 +614,7 @@ export default function Vritta({ rates = null }: { rates?: VrittaRates | null })
         {/* ── Licensing ── */}
         <section className="border-b border-border bg-secondary/30">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 md:py-20">
-            <SectionLabel>06 · Licensing Terms</SectionLabel>
+            <SectionLabel>06 · Licensing terms</SectionLabel>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div>
                 <h3 className="text-sm font-bold mb-3">What a perpetual licence is, precisely</h3>
@@ -664,7 +664,7 @@ export default function Vritta({ rates = null }: { rates?: VrittaRates | null })
         {/* ── Dos and Don'ts ── */}
         <section className="border-b border-border">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 md:py-20">
-            <SectionLabel>07 · Dos &amp; Don'ts</SectionLabel>
+            <SectionLabel>07 · Dos and don'ts</SectionLabel>
             <p className="text-sm text-muted-foreground mb-10 max-w-xl">
               Stated openly because most implementation failures are predictable, and every one of these has a specific cost attached.
             </p>
@@ -742,7 +742,7 @@ export default function Vritta({ rates = null }: { rates?: VrittaRates | null })
         {/* ── Commercial Terms ── */}
         <section className="border-b border-border bg-secondary/30">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 md:py-20">
-            <SectionLabel>08 · Commercial Terms</SectionLabel>
+            <SectionLabel>08 · Commercial terms</SectionLabel>
             <div className="overflow-x-auto rounded-xl border border-border mb-6">
               <table className="w-full text-sm border-collapse">
                 <thead>
@@ -798,7 +798,7 @@ export default function Vritta({ rates = null }: { rates?: VrittaRates | null })
         {/* ── Studio ── */}
         <section className="bg-[#171716]">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 md:py-20">
-            <SectionLabel>10 · The Studio</SectionLabel>
+            <SectionLabel>10 · The studio</SectionLabel>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
               <div>
                 <h2 className="text-[clamp(2rem,4.2vw,3.6rem)] leading-[1.02] font-bold text-[#eceae4] tracking-tight mb-5">

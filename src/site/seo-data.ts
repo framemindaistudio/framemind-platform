@@ -28,10 +28,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "FrameMind AI Studio — Services & Pricing Configurator"
   },
   "/vritta": {
-    "title": "Vritta — Activity Records & Newsletter Platform for Schools & Colleges",
-    "description": "Vritta by FrameMind AI Studio is a departmental activity record platform for schools and colleges that produces the institution's newsletter as a by-product. NAAC evidence, auto-composed newsletters, 4-week go-live.",
+    "title": "Vritta: NAAC records and newsletters",
+    "description": "Vritta keeps every department's activity record for schools and colleges, and builds the monthly newsletter from it. NAAC evidence included.",
     "keywords": "institutional newsletter software India, NAAC evidence software, activity record schools colleges India, department newsletter platform, education software India, IQAC software, accreditation evidence India, college newsletter automation",
-    "ogImageAlt": "Vritta — Departmental Activity Record & Newsletter Platform by FrameMind AI Studio"
+    "ogImageAlt": "Vritta by FrameMind AI Studio: activity records and newsletters"
   },
   "/industries": {
     "title": "Ready-made apps for your industry",
