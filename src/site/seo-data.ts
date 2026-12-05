@@ -64,10 +64,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "FrameMind AI Studio — Client Testimonials & Reviews"
   },
   "/team": {
-    "title": "Our Team — Designers, Developers & Strategists",
-    "description": "Meet the people behind FrameMind Studio — a small, senior team of designers, developers, and strategists who handle every project from brief to launch.",
+    "title": "The FrameMind team",
+    "description": "Meet FrameMind AI Studio, a founder-led team. Small by choice, deep by design. You talk to the people who do the work.",
     "keywords": "FrameMind team, design studio team Karnataka, web developers India, UI UX designers India, FrameMind AI Studio founders",
-    "ogImageAlt": "FrameMind AI Studio — Meet the Team"
+    "ogImageAlt": "FrameMind AI Studio: the team"
   },
   "/connect": {
     "title": "Contact us and start a project",
