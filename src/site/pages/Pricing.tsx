@@ -96,7 +96,7 @@ function servicesFrom(rates: PublicRates | null | undefined): ServiceDef[] {
 
 /** What the site says about GST, from HQ → Settings → Tax & bank. Unknown (settings unreadable): nothing. */
 const gstSentence = (gstOn: boolean | null) => (gstOn === true ? " All prices exclude GST, which is added at the applicable rate." : gstOn === false ? " No GST is charged." : "");
-const gstShort = (gstOn: boolean | null) => (gstOn === true ? " &nbsp;·&nbsp; INR, excluding GST" : gstOn === false ? " &nbsp;·&nbsp; INR, no GST" : " &nbsp;·&nbsp; INR");
+const gstShort = (gstOn: boolean | null) => (gstOn === true ? " &nbsp;·&nbsp; Prices in ₹, excluding GST" : gstOn === false ? " &nbsp;·&nbsp; Prices in ₹, no GST" : " &nbsp;·&nbsp; Prices in ₹");
 
 const faqsFor = (gstOn: boolean | null) => [
   { q: "Are these prices final?", a: `Ready packages are fixed for what they list. Everything else is a starting price for the scope you select; the final price is confirmed in a written quote after a short discovery call.${gstSentence(gstOn)}` },
@@ -106,7 +106,7 @@ const faqsFor = (gstOn: boolean | null) => [
   { q: "What if I need something not listed here?", a: "Just reach out. Many projects have elements we scope together. The configurator covers 95% of scenarios — the rest we handle in a call." },
   { q: "How long does a typical project take?", a: "A focused website or brand identity runs 3–6 weeks. Software projects range from 6 to 16 weeks. Timelines are set before work starts and we stick to them." },
   { q: "What's included in the handoff?", a: "The agreed final deliverables, source files, documentation and a walkthrough call. Ownership passes to you once the project is paid in full; third-party software, fonts, stock assets and plugins stay under their own licences. Websites and software include a 30-day bug-fix warranty." },
-  { q: "Do you work with clients outside India?", a: "Yes. We work with clients internationally. Pricing is INR-based, and international payments are handled via bank transfer or Wise." },
+  { q: "Do you work with clients outside India?", a: "Yes. We work with clients outside India. Prices are in rupees (₹), and international clients pay by bank transfer or Wise." },
 ];
 
 // ─── Price Calculation ────────────────────────────────────────────────────────
@@ -322,7 +322,7 @@ async function downloadQuotePDF(who: QuoteFor, service: ServiceDef, quote: Quote
   const termsBlock = service.serviceNotes && service.serviceNotes.length > 0
     ? `<div style="margin-top:32px;">
         <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:#333;margin-bottom:14px;display:flex;align-items:center;gap:10px;">
-          <span>Service Terms &amp; Deliverables</span>
+          <span>Service terms &amp; deliverables</span>
           <span style="flex:1;height:1.5px;background:#ddd;display:inline-block;"></span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(${Math.min(service.serviceNotes.length, 3)},1fr);gap:12px;">
@@ -436,10 +436,10 @@ async function downloadQuotePDF(who: QuoteFor, service: ServiceDef, quote: Quote
            </div>`}
       <div>
         <div class="hd-studio-name">FrameMind AI Studio</div>
-        <div class="hd-studio-tag">Design · Development · Content · AI</div>
+        <div class="hd-studio-tag">Design · Software · AI</div>
         ${msmeDataUrl ? `<div class="hd-studio-msme">
           <img src="${msmeDataUrl}" class="hd-msme-logo" alt="MSME" />
-          <span class="hd-msme-txt">MSME Registered · Govt. of India</span>
+          <span class="hd-msme-txt">MSME registered · Govt. of India</span>
         </div>` : ""}
       </div>
     </div>
@@ -474,7 +474,7 @@ async function downloadQuotePDF(who: QuoteFor, service: ServiceDef, quote: Quote
   <div class="body">
 
     <!-- Scope of Work -->
-    <div class="section-label">Scope of Work &amp; Selected Options</div>
+    <div class="section-label">Scope of work &amp; selected options</div>
     <table>
       <thead>
         <tr>
@@ -676,17 +676,17 @@ export default function Pricing({ rates = null, gstOn = null }: { rates?: Public
   return (
     <>
       <SEO
-        title="Services & Pricing — Build Your Custom Quote"
-        description="Configure exactly what you need and get an instant price. Download a personalised PDF quote for websites, brand, software, automations, photography, videography, or social media."
+        title="Services and prices: build a quote"
+        description="Pick the services you need and see the price at once. Download a PDF quote for websites, brand, software, automation, photo, video or social."
         path="/pricing"
         keywords="web design pricing India, website cost India, brand identity price, custom software quote India, digital services pricing, photography videography pricing India, FrameMind services"
-        ogImageAlt="FrameMind AI Studio — Services & Pricing Configurator"
+        ogImageAlt="FrameMind AI Studio: services and prices"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Service",
-          "name": "Design & Digital Services — FrameMind AI Studio",
+          "name": "Design and digital services: FrameMind AI Studio",
           "provider": { "@type": "Organization", "name": "FrameMind AI Studio", "url": "https://www.framemindaistudio.com" },
-          "description": "Custom websites, brand identity, software, automations, photography, videography, and social media — all in-house, INR pricing.",
+          "description": "Custom websites, brand identity, software, automations, photography, videography and social media, all in-house and priced in ₹.",
           "areaServed": "IN",
           "serviceType": ["Web Design", "Brand Identity", "Software Development", "AI Automation", "Photography", "Videography", "Social Media Management"],
           "offers": {
@@ -706,7 +706,7 @@ export default function Pricing({ rates = null, gstOn = null }: { rates?: Public
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 mb-8">
                 <span className="w-2 h-2 rounded-full bg-[#C8F135] animate-pulse" />
-                <span className="font-mono text-[11px] text-[#8a8882] uppercase tracking-[0.2em]">FrameMind Studio · Interactive Pricing</span>
+                <span className="font-mono text-[11px] text-[#8a8882] uppercase tracking-[0.2em]">FrameMind AI Studio · Interactive pricing</span>
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-[66px] font-semibold text-[#eceae4] tracking-[-0.05em] leading-[1.0] mb-6">
                 Your project.<br />

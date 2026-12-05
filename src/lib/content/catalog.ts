@@ -104,7 +104,7 @@ export const BUNDLE = {
   standard: [
     { id: "websites", label: "Website", detail: "6–10 page custom site with an edit-it-yourself CMS", price: 45000 },
     { id: "brand", label: "Brand Identity", detail: "3 concepts + standard guidelines + stationery", price: 44000 },
-    { id: "software", label: "Software Solution", detail: "Business web app with roles and admin panel", price: 150000 },
+    { id: "software", label: "Custom Software", detail: "Business web app with roles and admin panel", price: 150000 },
     { id: "automations", label: "Automations", detail: "3 connected workflows with AI steps", price: 45000 },
     { id: "photography", label: "Photography", detail: "Full-day commercial shoot package", price: 28000 },
     { id: "videography", label: "Videography", detail: "Corporate video package", price: 40000 },
@@ -224,7 +224,7 @@ export const TERMS = {
   tax: "All prices are in Indian rupees and exclude GST, which is added at the applicable rate and shown separately on the invoice.",
   /** the same line when GST is switched off (HQ → Settings → Tax & bank) */
   taxNone: "All prices are in Indian rupees. No GST is charged.",
-  international: "We work with clients internationally. Pricing is INR-based; international payments are by bank transfer or Wise.",
+  international: "We work with clients outside India. Prices are in rupees (₹); international clients pay by bank transfer or Wise.",
   process: [
     { title: "Tell us what you're building", detail: "A 20-minute call. A direct conversation about what's needed and whether we're the right fit." },
     { title: "We scope it honestly", detail: "A clear scope, timeline and price. No vague retainers, no hidden costs." },

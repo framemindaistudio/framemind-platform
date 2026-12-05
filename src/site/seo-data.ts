@@ -22,10 +22,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "FrameMind AI Studio: web design, software and AI studio"
   },
   "/pricing": {
-    "title": "Services & Pricing — Build Your Custom Quote",
-    "description": "Configure exactly what you need and get an instant price. Download a personalised PDF quote for websites, brand, software, automations, photography, videography, or social media.",
+    "title": "Services and prices: build a quote",
+    "description": "Pick the services you need and see the price at once. Download a PDF quote for websites, brand, software, automation, photo, video or social.",
     "keywords": "web design pricing India, website cost India, brand identity price, custom software quote India, digital services pricing, photography videography pricing India, FrameMind services",
-    "ogImageAlt": "FrameMind AI Studio — Services & Pricing Configurator"
+    "ogImageAlt": "FrameMind AI Studio: services and prices"
   },
   "/vritta": {
     "title": "Vritta: NAAC records and newsletters",
