@@ -58,10 +58,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "FrameMind AI Studio: 1:1 AI coaching for ages 10 to 60"
   },
   "/testimonials": {
-    "title": "Client Testimonials — Real Results from Real Businesses",
-    "description": "What our clients say about working with FrameMind Studio — real feedback from Indian businesses we've helped build their digital presence, brand, and tools.",
+    "title": "What our clients say",
+    "description": "Words from the businesses and missions FrameMind AI Studio has built for, each one linked to the work itself.",
     "keywords": "FrameMind reviews, design studio testimonials India, client feedback web design, FrameMind AI Studio reviews, web development reviews India",
-    "ogImageAlt": "FrameMind AI Studio — Client Testimonials & Reviews"
+    "ogImageAlt": "FrameMind AI Studio: what our clients say"
   },
   "/team": {
     "title": "The FrameMind team",
