@@ -16,10 +16,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "Careers at FrameMind AI Studio"
   },
   "/": {
-    "title": "Web Design, Development & AI Solutions",
-    "description": "FrameMind Studio is an MSME-registered design and development studio in India. We build websites, brand systems, custom software, and AI-powered tools — delivered on time, at transparent INR pricing.",
+    "title": "Web design, software and AI studio",
+    "description": "FrameMind AI Studio builds websites, software, industry apps and AI that answers enquiries and follows up. Straight answers on scope and price.",
     "keywords": "web design India, website development India, brand identity India, AI studio India, MSME design studio Karnataka, custom software India, design agency Gadag, FrameMind AI Studio",
-    "ogImageAlt": "FrameMind AI Studio — Web Design, Development & AI Solutions"
+    "ogImageAlt": "FrameMind AI Studio: web design, software and AI studio"
   },
   "/pricing": {
     "title": "Services & Pricing — Build Your Custom Quote",
