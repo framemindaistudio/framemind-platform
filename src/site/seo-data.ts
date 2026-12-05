@@ -40,10 +40,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "FrameMind AI Studio: industry apps"
   },
   "/real-estate": {
-    "title": "Real Estate Digital Platform — Layout Websites & Interactive Plot Maps",
-    "description": "Area-based pricing for plotted layouts, villas and townships: project websites, interactive plot maps with live availability, and 3D masterplans. Priced per sq ft, with a minimum and a maximum.",
+    "title": "Real estate websites and plot maps",
+    "description": "Websites, interactive plot maps with live availability and 3D masterplans for layouts, villas and townships. Priced per sq ft.",
     "keywords": "real estate website India, layout website, interactive plot map, plot availability website, 3D masterplan, plotted development website, FrameMind real estate",
-    "ogImageAlt": "FrameMind AI Studio — Real Estate Digital Platform"
+    "ogImageAlt": "FrameMind AI Studio: real estate websites and plot maps"
   },
   "/shop": {
     "title": "FrameMind Store: Guides, Presets & Templates",
