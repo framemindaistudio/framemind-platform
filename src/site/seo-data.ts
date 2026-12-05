@@ -11,7 +11,7 @@ export interface PageSeo {
 export const PAGE_SEO: Record<string, PageSeo> = {
   "/careers": {
     "title": "Careers — Work at FrameMind AI Studio",
-    "description": "Join FrameMind AI Studio in Gadag, Karnataka: designers, developers, photographers and video editors, social media and business development. Full-time, internship and freelance.",
+    "description": "Join FrameMind AI Studio: design, development, photo and video, social media and sales roles. Full-time, internship or freelance.",
     "keywords": "design jobs Karnataka, web developer jobs Gadag, design internship India, video editor jobs Karnataka, FrameMind careers",
     "ogImageAlt": "Careers at FrameMind AI Studio"
   },
