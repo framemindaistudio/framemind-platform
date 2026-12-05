@@ -43,6 +43,7 @@ export const SERVICE_IDS: Record<string, string> = {
   Website: "websites",
   "Brand Guidelines": "brand",
   "Packaging Design": "packaging",
+  "Custom software": "software",
   "Software Solution": "software",
   Automations: "automations",
   "1:1 Personal AI & ML Coaching": "coaching",

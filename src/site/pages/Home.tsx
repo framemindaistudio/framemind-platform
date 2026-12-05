@@ -129,7 +129,7 @@ function Wordmark() {
         <div>
           <ScrollWords
             className="text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.12] tracking-[-0.03em]"
-            text="Most businesses juggle a designer, a developer, an app company and someone for social media. We are all of them in one team, so nothing falls between people and you get one honest price."
+            text="Most businesses juggle a designer, a developer, an app company and someone for social media. We are all of them in one team, so nothing falls between people and you get one honest price. We run our own studio on the same software, so you see it working before you buy."
           />
           <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9a9890]">
             <span>
@@ -462,7 +462,7 @@ function Store({ products }: { products: PublicProduct[] }) {
           <div>
             <Kicker>FrameMind Store</Kicker>
             <h2 className="mt-5 max-w-3xl text-[clamp(2.4rem,5.6vw,5.2rem)] font-normal leading-[1.02] tracking-[-0.045em]">
-              Tools that <Marked mark="circle">save you hours,</Marked> not more PDFs.
+              Tools that <Marked mark="circle">do the work,</Marked> not more PDFs.
             </h2>
             <div className="mt-7 flex flex-wrap gap-2 text-[14px]">
               <span className="rounded-full bg-[#171716] px-4 py-2 text-[#eceae4]">
@@ -569,11 +569,11 @@ export default function Home({ products = [], rates, team }: { products?: Public
   return (
     <div className="overflow-x-clip bg-[var(--fm-stone)]">
       <SEO
-        title="Web Design, Development & AI Solutions"
-        description="FrameMind AI Studio is an MSME-registered design and development studio in India. We build websites, brand systems, custom software, ready-made industry apps and AI automations, with transparent INR pricing."
+        title="Web design, software and AI studio"
+        description="FrameMind AI Studio builds websites, software, industry apps and AI that answers enquiries and follows up. Straight answers on scope and price."
         path="/"
         keywords="web design India, website development India, brand identity India, AI studio India, MSME design studio Karnataka, custom software India, industry apps India, FrameMind AI Studio"
-        ogImageAlt="FrameMind AI Studio: Web Design, Development & AI Solutions"
+        ogImageAlt="FrameMind AI Studio: web design, software and AI studio"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebSite",

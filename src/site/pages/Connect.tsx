@@ -13,7 +13,7 @@ const founderPhoto = "/site/chinmay-portrait.jpg";
 const services = [
   "Website",
   "Brand Guidelines",
-  "Software Solution",
+  "Custom software",
   "Automations",
   "1:1 Personal AI & ML Coaching",
   "AI Books",
@@ -94,16 +94,16 @@ export default function Connect() {
   return (
     <div className="bg-[var(--fm-stone)]">
       <SEO
-        title="Contact Us — Start a Project"
-        description="Tell us what you're building. FrameMind Studio offers a free 20-minute discovery call — no decks, no proposals. Just a direct conversation about your project."
+        title="Contact us and start a project"
+        description="Tell us what you're building. A free 20-minute call, no sales pitch, and a straight answer on scope, time and price."
         path="/connect"
         keywords="hire web designer India, contact design studio India, start a project web design, free discovery call, web development enquiry India, FrameMind contact"
-        ogImageAlt="FrameMind AI Studio — Contact Us & Start a Project"
+        ogImageAlt="FrameMind AI Studio: contact us and start a project"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
           "name": "Contact FrameMind AI Studio",
-          "description": "Start a project with FrameMind AI Studio. Free 20-minute discovery call — no decks, no proposals.",
+          "description": "Start a project with FrameMind AI Studio. A free 20-minute call, no sales pitch, and a straight answer on scope, time and price.",
           "url": "https://www.framemindaistudio.com/connect",
           "publisher": { "@type": "Organization", "name": "FrameMind AI Studio" },
         }}
@@ -145,7 +145,7 @@ export default function Connect() {
 
               {/* Quote + name */}
               <div className="px-5 sm:px-8 pt-2 pb-6 sm:pb-8">
-                <p className="text-[11px] font-mono text-[#C8F135] uppercase tracking-widest mb-4">Founder's Note</p>
+                <p className="text-[11px] font-mono text-[#C8F135] uppercase tracking-widest mb-4">A note from the founder</p>
                 <p className="text-base leading-relaxed text-[#E0E0E0] mb-6">
                   "Every project I take on starts the same way — a real conversation about what you're actually building, not a requirements form. Reach out directly and we'll figure out whether we're a fit."
                 </p>

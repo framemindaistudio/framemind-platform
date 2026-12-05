@@ -130,6 +130,9 @@ export default function Footer() {
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--fm-lime)]" />
               <IndiaClock />
             </p>
+            <p className="mt-6 text-[14px] leading-relaxed text-[#9a9890]">
+              Every small business in India should run on technology as good as a big company&apos;s, built by people who pick up the phone.
+            </p>
           </div>
         </div>
 

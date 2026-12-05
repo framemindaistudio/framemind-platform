@@ -46,16 +46,16 @@ export default function Testimonials() {
   return (
     <div className="bg-[var(--fm-stone)]">
       <SEO
-        title="Client Testimonials — Real Results from Real Businesses"
-        description="What our clients say about working with FrameMind Studio — real feedback from Indian businesses we've helped build their digital presence, brand, and tools."
+        title="What our clients say"
+        description="Words from the businesses and missions FrameMind AI Studio has built for, each one linked to the work itself."
         path="/testimonials"
         keywords="FrameMind reviews, design studio testimonials India, client feedback web design, FrameMind AI Studio reviews, web development reviews India"
-        ogImageAlt="FrameMind AI Studio — Client Testimonials & Reviews"
+        ogImageAlt="FrameMind AI Studio: what our clients say"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          "name": "Client Testimonials — FrameMind AI Studio",
-          "description": "Real feedback from Indian businesses helped by FrameMind AI Studio.",
+          "name": "What our clients say: FrameMind AI Studio",
+          "description": "Words from the businesses and missions FrameMind AI Studio has built for, each one linked to the work itself.",
           "url": "https://www.framemindaistudio.com/testimonials",
           "publisher": { "@type": "Organization", "name": "FrameMind AI Studio" },
         }}

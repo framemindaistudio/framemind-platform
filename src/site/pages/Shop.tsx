@@ -41,8 +41,8 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
   return (
     <div className="bg-[var(--fm-stone)]">
       <SEO
-        title="FrameMind Store: Guides, Presets & Templates"
-        description="Digital downloads from FrameMind AI Studio: Claude Code and vibe coding guides, camera cheat sheets, Lightroom presets, LUTs, carousel templates, colour palettes and freelancer kits. Pay with UPI, download at once."
+        title="FrameMind Store: guides and presets"
+        description="Guides, presets, LUTs, templates and palettes made by FrameMind AI Studio. Pay by UPI and download at once. Most packs include an offline app."
         path="/shop"
         keywords="digital products India, Lightroom presets India, LUTs, Instagram carousel templates, colour palettes, Claude Code guide, vibe coding guide, camera basics guide, PSD mockups, FrameMind store"
         ogImageAlt="FrameMind Store: guides, presets and templates"
@@ -55,7 +55,7 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
       />
 
       <PageHero
-        kicker="FrameMind Store · new drops every week"
+        kicker="FrameMind Store · new packs added regularly"
         lines={["Steal our", <span key="b">shortcuts<span className="text-[var(--fm-lime)]">.</span></span>]}
         lede={
           <>
@@ -134,7 +134,7 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
             ))}
           </div>
         ) : (
-          <p className="py-16 text-center text-muted-foreground">Nothing here yet. New products land every week.</p>
+          <p className="py-16 text-center text-muted-foreground">Nothing here yet. New packs are added regularly.</p>
         )}
       </section>
 

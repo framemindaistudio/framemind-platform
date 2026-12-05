@@ -12,11 +12,11 @@ const ageGroups = [
   {
     id: "10-20",
     range: "Ages 10 – 20",
-    tag: "Students & Young Learners",
+    tag: "Students and young learners",
     accent: "#C8F135",
     accentText: "#171716",
     icon: GraduationCap,
-    headline: "Build your future before everyone else figures out what AI even is.",
+    headline: "Learn to use AI well while you're still studying.",
     subline:
       "You have the biggest advantage: time. Learn to use AI for studies, projects, competitive exams, coding, creativity — and graduate into the world already ahead of it.",
     useCases: [
@@ -27,26 +27,26 @@ const ageGroups = [
       "Use AI for creative work — art, writing, music, design",
       "Build a portfolio that proves you know the future",
     ],
-    highlight: "We teach you how to think with AI, not just click through tools — a skill no school currently teaches.",
+    highlight: "We teach you to think with AI, not just click through tools.",
     personas: ["School students", "College students", "Competitive exam aspirants", "Young creators & coders"],
   },
   {
     id: "21-35",
     range: "Ages 21 – 35",
-    tag: "Working Professionals & Entrepreneurs",
+    tag: "Working professionals and entrepreneurs",
     accent: "#171716",
     accentText: "#C8F135",
     icon: Briefcase,
-    headline: "The most productive version of you exists on the other side of AI fluency.",
+    headline: "Use AI to do your job faster and better.",
     subline:
-      "You're already capable. AI makes you 10x faster, 10x sharper — without switching careers. Learn to use it for your exact job, your real workflows, your actual deliverables.",
+      "You're already good at your job. AI can take the repetitive parts off your plate. Learn it on your real work.",
     useCases: [
       "Automate your most repetitive work tasks",
       "Use AI for reporting, analysis, and presentations",
       "Build internal tools without knowing how to code",
       "Write better — emails, proposals, content, copy",
       "Use AI for business research and competitive intelligence",
-      "Launch or scale a side project using AI leverage",
+      "Start or grow a side project with AI",
     ],
     highlight: "We don't teach generic tools. We map AI to your profession — whether you're a lawyer, designer, marketer, doctor, or founder.",
     personas: ["Corporate professionals", "Freelancers", "Startup founders", "Side-project builders"],
@@ -54,7 +54,7 @@ const ageGroups = [
   {
     id: "36-60",
     range: "Ages 36 – 60",
-    tag: "Experienced Professionals & Leaders",
+    tag: "Experienced professionals and leaders",
     accent: "#C8F135",
     accentText: "#171716",
     icon: Heart,
@@ -66,7 +66,7 @@ const ageGroups = [
       "Delegate research, drafting, and analysis to AI",
       "Understand AI enough to lead teams using it",
       "Stay relevant without reinventing your career",
-      "Use AI for personal productivity and life organization",
+      "Use AI for personal productivity and life organisation",
       "Learn to evaluate and use AI tools confidently",
     ],
     highlight: "No jargon. No overwhelm. We start with where you are, what you do every day, and build from there — at your pace.",
@@ -87,22 +87,22 @@ const whyWorks = [
   },
   {
     icon: Zap,
-    title: "Tangible results by week 2",
-    desc: "Most learners report saving 2–5 hours per week by session 4. The goal isn't to finish the course — it's to start seeing returns immediately.",
+    title: "Results from week 2",
+    desc: "You use it on your own work from week 2. The goal isn't to finish a course. It's to see it help from the start.",
   },
   {
     icon: Clock,
-    title: "90 days — because that's all it takes",
-    desc: "Research shows that consistent focused practice over 90 days is enough to build genuine fluency in any new skill — even from zero. We've structured everything around that.",
+    title: "90 days, one skill at a time",
+    desc: "Three months of steady practice, planned week by week around your work.",
   },
   {
     icon: Brain,
     title: "1-on-1, always",
-    desc: "No cohorts, no group calls, no recordings from 2022. Every session is live with your coach, focused on your questions, your blockers, your next steps.",
+    desc: "No cohorts or group calls. Every session is live with your coach, on your questions and your next steps.",
   },
   {
     icon: BookOpen,
-    title: "Personalized curriculum — not a template",
+    title: "Personalised curriculum, not a template",
     desc: "Your curriculum doesn't exist until we build it for you. A lawyer's 90 days looks completely different from a student's or a founder's.",
   },
 ];
@@ -155,7 +155,7 @@ function CurriculumModal({ group, onClose }: { group: typeof ageGroups[0]; onClo
               {[
                 {
                   step: "Week 1–2",
-                  title: "Profiling & Foundation",
+                  title: "Profiling and foundation",
                   desc: `We map your profession, your daily tasks, your existing tech comfort, and your specific goals for the next 90 days. For ${group.range}: ${
                     group.id === "10-20"
                       ? "this means understanding your current grade/course, exam targets, creative interests, and what kind of work or projects matter most to you."
@@ -166,7 +166,7 @@ function CurriculumModal({ group, onClose }: { group: typeof ageGroups[0]; onClo
                 },
                 {
                   step: "Week 3–6",
-                  title: "Applied Learning — Your Work, Your Tools",
+                  title: "Applied learning: your work, your tools",
                   desc: `This is where 70% of the coaching happens. We pick the 8–12 AI tools and workflows most relevant to your specific context and go deep on each one. Every session uses your actual work as the practice material — not dummy examples. ${
                     group.id === "10-20"
                       ? "Students work on their own assignments, projects, and study materials."
@@ -177,12 +177,12 @@ function CurriculumModal({ group, onClose }: { group: typeof ageGroups[0]; onClo
                 },
                 {
                   step: "Week 7–10",
-                  title: "Building Systems & Habits",
+                  title: "Building systems and habits",
                   desc: "We shift from learning tools to building repeatable systems. You end this phase with workflows, prompts, and routines that run on autopilot — so your AI skills don't fade once coaching ends.",
                 },
                 {
                   step: "Week 11–13",
-                  title: "Mastery & Independence",
+                  title: "Mastery and independence",
                   desc: "Final phase focuses on making you self-sufficient: evaluating new AI tools on your own, adapting your workflows as AI evolves, and handling edge cases without needing a coach. You leave genuinely fluent — not dependent.",
                 },
               ].map((s) => (
@@ -230,16 +230,16 @@ export default function PersonalCoaching() {
   return (
     <div>
       <SEO
-        title="1-on-1 AI Personal Coaching — Learn AI in 90 Days"
-        description="FrameMind Studio's AI personal coaching — tailored for ages 10 to 60. Build real AI skills through structured, one-on-one sessions. Available online and offline across India."
+        title="1:1 AI coaching for ages 10 to 60"
+        description="One-to-one AI coaching from FrameMind AI Studio, planned around your work or studies. Ages 10 to 60, online or in person."
         path="/personal-coaching"
         keywords="AI coaching India, learn artificial intelligence India, AI training for beginners, one on one AI tutor India, AI course students India, AI for professionals India, FrameMind coaching"
-        ogImageAlt="FrameMind AI Studio — 1:1 AI Personal Coaching, Learn AI in 90 Days"
+        ogImageAlt="FrameMind AI Studio: 1:1 AI coaching for ages 10 to 60"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Course",
-          "name": "1-on-1 AI Personal Coaching",
-          "description": "Tailored one-on-one AI coaching for ages 10–60. Build real AI skills in 90 days through structured sessions, available online and offline across India.",
+          "name": "1:1 AI coaching",
+          "description": "One-to-one AI coaching from FrameMind AI Studio, planned around your work or studies. Ages 10 to 60, online or in person.",
           "provider": { "@type": "Organization", "name": "FrameMind AI Studio", "url": "https://www.framemindaistudio.com" },
           "courseMode": ["online", "offline"],
           "educationalLevel": "Beginner to Advanced",
@@ -273,7 +273,7 @@ export default function PersonalCoaching() {
           <div className="flex items-center gap-3 mb-6">
             <span className="font-mono text-xs text-[#C8F135] uppercase tracking-widest">1:1 Personal Coaching</span>
             <span className="w-6 h-px bg-[#C8F135]/40" />
-            <span className="font-mono text-xs text-[#8a8882] uppercase tracking-widest">AI & ML · All Ages</span>
+            <span className="font-mono text-xs text-[#8a8882] uppercase tracking-widest">AI and ML · all ages</span>
           </div>
 
           {/* Headline */}

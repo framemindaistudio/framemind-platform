@@ -236,7 +236,7 @@ export const WEBSITE_SERVICES: ServiceDef[] = [
   },
   {
     id: "software",
-    name: "Software Solutions",
+    name: "Custom Software",
     icon: "Code2",
     unit: "project",
     description: "Custom software built for your exact business process — from a focused MVP to a full-scale platform. Scoped, built and delivered in stages.",
@@ -876,7 +876,7 @@ export const WEBSITE_SERVICES: ServiceDef[] = [
         options: [
           { id: "bs1", label: "Website", desc: "6–10 page custom site with an edit-it-yourself CMS", price: 45000 },
           { id: "bs2", label: "Brand Identity", desc: "3 concepts + standard guidelines + stationery", price: 44000 },
-          { id: "bs3", label: "Software Solution", desc: "Business web app with roles and admin panel", price: 150000 },
+          { id: "bs3", label: "Custom Software", desc: "Business web app with roles and admin panel", price: 150000 },
           { id: "bs4", label: "Automations", desc: "3 connected workflows with AI steps", price: 45000 },
           { id: "bs5", label: "Photography", desc: "Full-day commercial shoot package", price: 28000 },
           { id: "bs6", label: "Videography", desc: "Corporate video package", price: 40000 },
