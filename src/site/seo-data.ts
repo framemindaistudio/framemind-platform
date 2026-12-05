@@ -34,10 +34,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "Vritta — Departmental Activity Record & Newsletter Platform by FrameMind AI Studio"
   },
   "/industries": {
-    "title": "Industry Apps — Ready-made Software for Distributors, Real Estate, Clinics, Restaurants & more",
-    "description": "Ready-made apps for distributors and wholesalers, real estate, clinics, dental clinics, labs, restaurants, gyms, salons and PGs — with your name and logo, live in 3–4 weeks. A one-time setup and a simple monthly plan.",
+    "title": "Ready-made apps for your industry",
+    "description": "Ready-made apps for distributors, real estate, clinics, labs, restaurants, gyms, salons and PGs. Your name and logo, live in 3 to 4 weeks.",
     "keywords": "distributor management software India, wholesale ordering app, clinic app India, real estate CRM India, restaurant QR menu app, gym management app, salon booking app, PG management app, lab software India, dental clinic software, FrameMind industry apps",
-    "ogImageAlt": "FrameMind AI Studio — Industry Apps"
+    "ogImageAlt": "FrameMind AI Studio: industry apps"
   },
   "/real-estate": {
     "title": "Real Estate Digital Platform — Layout Websites & Interactive Plot Maps",

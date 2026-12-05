@@ -31,11 +31,11 @@ export default function Industries({ rates }: { rates?: IndustryRates | null }) 
   return (
     <>
       <SEO
-        title="Industry Apps — Ready-made Software for Distributors, Real Estate, Clinics, Restaurants & more"
-        description="Ready-made apps for distributors and wholesalers, real estate, clinics, dental clinics, labs, restaurants, gyms, salons and PGs — with your name and logo, live in 3–4 weeks. A one-time setup and a simple monthly plan."
+        title="Ready-made apps for your industry"
+        description="Ready-made apps for distributors, real estate, clinics, labs, restaurants, gyms, salons and PGs. Your name and logo, live in 3 to 4 weeks."
         path="/industries"
         keywords="clinic app India, real estate CRM India, restaurant QR menu app, gym management app, salon booking app, PG management app, lab software India, dental clinic software, FrameMind industry apps"
-        ogImageAlt="FrameMind AI Studio — Industry Apps"
+        ogImageAlt="FrameMind AI Studio: industry apps"
       />
       <div className="min-h-screen">
         {/* hero */}
