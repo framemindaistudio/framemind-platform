@@ -11,7 +11,7 @@ export const site = {
   expansion: "FrameMind AI Studio",
   tagline: "Design · Software · AI",
   pillars: ["Websites", "Brand Systems", "Custom Software", "Automations", "Photo & Video", "AI Coaching"],
-  headline: "We build what founders need — actually shipped.",
+  headline: "FrameMind builds the websites, software and AI systems that small businesses run on, and runs its own studio on them first.",
   description:
     "FrameMind AI Studio is a founder-led design and software studio: websites, brand systems, custom software, automations, photography, videography, social media, 1:1 AI coaching and Vritta for institutions.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://www.framemindaistudio.com" : "http://localhost:3011")).replace(/\/+$/, ""),
@@ -40,7 +40,7 @@ export const site = {
       name: "Chinmay R M",
       role: "Founder",
       focus: "Vision · Product · Design · Engineering · Delivery",
-      bio: "Chinmay founded FrameMind AI Studio with one conviction — that great design and real software should be accessible to founders who are actually building something. He leads every project end-to-end, from the first brief to the final handover.",
+      bio: "Chinmay founded FrameMind AI Studio so small businesses get technology as good as a big company's. He leads every project from first brief to handover.",
       initials: "CR",
       photo: "/team/chinmay.jpg",
     },

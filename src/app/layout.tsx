@@ -19,7 +19,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "FrameMind AI Studio", template: "%s | FrameMind AI Studio" },
-  description: "Design, development, and AI solutions for Indian founders and institutions.",
+  description: "Websites, software and AI that does real work, for small businesses in India.",
   applicationName: "FrameMind AI Studio",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
