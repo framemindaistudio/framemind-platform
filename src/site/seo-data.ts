@@ -52,10 +52,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "ogImageAlt": "FrameMind Store: guides, presets and templates"
   },
   "/personal-coaching": {
-    "title": "1-on-1 AI Personal Coaching — Learn AI in 90 Days",
-    "description": "FrameMind Studio's AI personal coaching — tailored for ages 10 to 60. Build real AI skills through structured, one-on-one sessions. Available online and offline across India.",
+    "title": "1:1 AI coaching for ages 10 to 60",
+    "description": "One-to-one AI coaching from FrameMind AI Studio, planned around your work or studies. Ages 10 to 60, online or in person.",
     "keywords": "AI coaching India, learn artificial intelligence India, AI training for beginners, one on one AI tutor India, AI course students India, AI for professionals India, FrameMind coaching",
-    "ogImageAlt": "FrameMind AI Studio — 1:1 AI Personal Coaching, Learn AI in 90 Days"
+    "ogImageAlt": "FrameMind AI Studio: 1:1 AI coaching for ages 10 to 60"
   },
   "/testimonials": {
     "title": "Client Testimonials — Real Results from Real Businesses",
