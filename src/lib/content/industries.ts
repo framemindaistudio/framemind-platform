@@ -17,10 +17,12 @@
  *   pg           ₹299–₹999 (TrackMyPG) · ₹999–₹2,499 (Wonder PG)                              sourceforge.net
  *   realestate   ₹399–₹2,200 per user (Realatic, Telecrm, Zoho, Sell.do)                      sell.do, telecrm.in
  *   coaching     not checked yet: prices below are placeholders copied from gym (closest membership-style app), for the founder to set
+ *   retail       BasketOS (6 Dec 2026): founder set ₹14,999 setup + ₹700 a month to start, rising with customers; Growth–Enterprise
+ *                prices and customer bands are a proposal for the founder to confirm. No commission vs marketplace apps.
  *   distribution ₹1,799–₹3,999 flat (Mulberry Sales) · ₹2,000–₹5,000 per distributor (DMS buyer's guide) · ₹1,500–₹4,000 per user (BeatRoute)   goodfirms.co, aiaccountant.com
  */
 
-export type IndustryId = "distribution" | "realestate" | "clinic" | "dental" | "lab" | "restaurant" | "gym" | "salon" | "pg" | "coaching";
+export type IndustryId = "retail" | "distribution" | "realestate" | "clinic" | "dental" | "lab" | "restaurant" | "gym" | "salon" | "pg" | "coaching";
 export type TierId = "starter" | "growth" | "pro" | "business" | "enterprise";
 
 export interface Industry {
@@ -65,6 +67,8 @@ export interface Industry {
   pitch?: { title: string; detail: string }[];
   /** a dark band under the pitch cards: what this demo stands for and the bigger version we build (TradeOS: a city's own network) */
   bigger?: { eyebrow: string; title: string; detail: string; points: string[]; cta: string };
+  /** customers pay at the door, so the "Online payments" add-on is not offered (BasketOS, founder 6 Dec 2026) */
+  noOnlinePayments?: boolean;
   /** two products in one industry: who each one is for, shown as a choice under the hero */
   chooser?: { self: { who: string; price: string }; other: { who: string; price: string } };
 }
@@ -136,6 +140,46 @@ export const DEDICATED = {
 };
 
 export const INDUSTRIES: Industry[] = [
+  {
+    id: "retail",
+    slug: "retail",
+    name: "Local Shops & Kirana",
+    product: "BasketOS",
+    icon: "ShoppingBasket",
+    tagline: "Your shop's own app: customers order from home, you pack and deliver, they pay cash or UPI at the door.",
+    who: "Kirana, provision and neighbourhood stores",
+    demoBrand: "Annapoorna Provisions",
+    demoUrl: "/apps/basket/",
+    storyUrl: "/apps/basket/story/",
+    badge: "New",
+    pitch: [
+      { title: "Your name on the app", detail: "Your customers open your shop's app, with your name, logo, products and prices. Not a marketplace, and not shared with other shops." },
+      { title: "Orders the way they already order", detail: "From your catalogue, their usual order in one tap, or a list typed as they'd write it on paper. You price it and they see the bill." },
+      { title: "Pay at the door, as today", detail: "No online payment and no gateway fees. Cash or UPI to your QR at the door, or your credit book for trusted customers." },
+    ],
+    noOnlinePayments: true,
+    features: [
+      { title: "Your shop's own catalogue", detail: "Categories, search, offer prices and an in-stock switch for every product. Out-of-stock items show at once." },
+      { title: "Order again in one tap", detail: "Customers repeat their usual order, or type their list the way they write it on paper. You add the items and prices." },
+      { title: "Accept, pack, send out", detail: "Untick what's out of stock before accepting. Your staff tick each item into the bag, and you send it out with your delivery boy." },
+      { title: "Delivery code at the door", detail: "Customers see their order live and give a 4-digit code at the door. The delivery boy marks cash, UPI or credit." },
+      { title: "Credit book (khata)", detail: "Trusted customers buy on credit. Their balance and payments are in the app, not on paper." },
+      { title: "Sales and quiet customers", detail: "Today's sales, cash, UPI and credit, top items, and the regulars who haven't ordered in two weeks, with a reminder." },
+    ],
+    roles: ["Customer (at home)", "Shop owner", "Packing staff", "Delivery boy"],
+    unit: "per shop",
+    monthly: [700, 1199, 1799, 2999, 4999],
+    limits: ["200 customers · 3 staff", "500 customers · 5 staff", "1,500 customers · 10 staff", "4,000 customers · 20 staff", "Unlimited customers · 50 staff"],
+    planRows: [
+      { label: "Customers ordering", values: ["200", "500", "1,500", "4,000", "Unlimited*"] },
+      { label: "Orders a month", values: ["600", "1,500", "4,000", "10,000", "Unlimited*"] },
+      { label: "Products in the catalogue", values: ["300", "1,000", "3,000", "5,000", "Unlimited"] },
+      { label: "Staff logins (packing, delivery)", values: ["3", "5", "10", "20", "50"] },
+    ],
+    overage: "Extra 100 customers ₹149/month · extra staff login ₹99/month",
+    market: "Marketplace apps take a commission on every order and own the customer. Your own BasketOS app has no commission, and the customers stay yours. It runs on your own hosting and database accounts (free tiers cover a small shop), and customers pay cash or UPI at the door.",
+    onQuote: ["Bigger catalogues (500+ products)", "More than one shop"],
+  },
   {
     id: "distribution",
     slug: "distribution",

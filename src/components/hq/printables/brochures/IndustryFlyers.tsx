@@ -242,7 +242,7 @@ function Flyer({
           <p className="text-[7pt] font-semibold uppercase tracking-[0.22em] text-blueprint">Add-ons (one-time)</p>
           <table className="mt-[1.5mm] w-full">
             <tbody>
-              {INDUSTRY_ADD_ONS.map((a) => (
+              {INDUSTRY_ADD_ONS.filter((a) => !(ind.noOnlinePayments && a.id === "payments")).map((a) => (
                 <tr key={a.id} className="border-b border-dashed border-graphite/20">
                   <td className="py-[1mm] pr-2">{a.label}</td>
                   <td className="py-[1mm] text-right font-semibold tabular-nums">{formatINR(addOnPriceOf(rates, a.id))}</td>

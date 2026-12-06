@@ -62,17 +62,20 @@ export function IndustryPosters({ q }: { q: Q }) {
             </p>
           </header>
 
-          <section className="mt-[7mm] grid flex-1 grid-cols-2 grid-rows-5 gap-[5mm]">
-            {list.map((ind) => {
+          <section className={`mt-[7mm] grid flex-1 grid-cols-2 gap-[4.5mm] ${list.length > 10 ? "grid-rows-6" : "grid-rows-5"}`}>
+            {list.map((ind, n) => {
               const b = brandOf(ind.id);
               return (
-                <div key={ind.id} style={brandVars(b)} className="relative flex items-center gap-[5mm] overflow-hidden rounded-[4mm] border border-[var(--b-primary)]/12 bg-white p-[5mm]">
+                <div key={ind.id} style={brandVars(b)} className={`relative flex items-center gap-[5mm] overflow-hidden rounded-[4mm] border border-[var(--b-primary)]/12 bg-white p-[4.5mm] ${n === 0 && list.length % 2 === 1 ? "col-span-2" : ""}`}>
                   <span className="absolute inset-y-0 left-0 w-[2.2mm] bg-[var(--b-accent)]" />
                   <div className="flex min-w-0 flex-1 flex-col self-stretch justify-between pl-[2mm]">
                     <div>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={b.logo} alt={`FrameMind ${b.name}`} className="h-[11mm] w-auto" />
-                      <p className="mt-[3mm] text-[13pt] font-extrabold leading-tight">{ind.name}</p>
+                      <p className="mt-[3mm] text-[13pt] font-extrabold leading-tight">
+                        {ind.name}
+                        {ind.badge === "New" ? <span className="ml-[2mm] rounded-full bg-[var(--b-accent)] px-[2mm] py-[0.5mm] align-middle text-[7pt] font-bold uppercase tracking-wider text-[var(--b-on-accent)]">New</span> : null}
+                      </p>
                       <p className="mt-[1mm] text-[8.5pt] leading-snug text-[var(--b-primary)]/70">{b.tagline}</p>
                     </div>
                     <p className="mt-[2mm] inline-flex w-fit rounded-full bg-[var(--b-surface)] px-[3mm] py-[1mm] text-[7.5pt] font-semibold text-[var(--b-accent-ink)]">
@@ -81,7 +84,7 @@ export function IndustryPosters({ q }: { q: Q }) {
                   </div>
                   <div className="shrink-0 text-center">
                     <div className="rounded-[2.5mm] bg-white p-[1.5mm] ring-1 ring-[var(--b-primary)]/10">
-                      <div className="size-[30mm] [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qrs[urlOf(ind)] ?? "" }} />
+                      <div className={`[&>svg]:h-full [&>svg]:w-full ${list.length > 10 ? "size-[27mm]" : "size-[30mm]"}`} dangerouslySetInnerHTML={{ __html: qrs[urlOf(ind)] ?? "" }} />
                     </div>
                     <p className="mt-[1.5mm] text-[6.5pt] font-bold uppercase tracking-[0.16em] text-[var(--b-accent-ink)]">{ind.demoUrl ? "Live demo" : "Scan for details"}</p>
                   </div>

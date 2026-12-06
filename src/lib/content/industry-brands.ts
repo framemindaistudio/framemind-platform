@@ -34,6 +34,7 @@ const NAVY = "#000B2D";
 const fam = (accent: string, secondary: string, surface: string, background: string) => ({ primary: NAVY, accent, secondary, surface, background });
 
 const RAW: Record<IndustryId, Raw> = {
+  retail: { app: "basket", name: "BasketOS", tagline: "Your shop, one tap from every home.", colors: fam("#4D7C0F", "#AFC493", "#E8EEE0", "#F9FAF7") },
   distribution: { app: "trade", name: "TradeOS", tagline: "The B2B Ordering Network for Distributors & Retailers.", colors: fam("#5B4BFF", "#A7BBFA", "#EBE0FF", "#F7FBFF") },
   restaurant: { app: "table", name: "TableOS", tagline: "Table to kitchen to bill, in one app.", colors: fam("#E5482F", "#F3ADA1", "#FCE7E4", "#FEF9F8") },
   gym: { app: "fit", name: "FitOS", tagline: "Members in, renewals on time.", colors: fam("#F26A00", "#F9BC8C", "#FDECDE", "#FFFAF6") },

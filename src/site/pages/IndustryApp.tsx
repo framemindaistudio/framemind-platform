@@ -335,7 +335,7 @@ export default function IndustryApp({ industry: ind, rates, studio }: { industry
                 <div>
                   <p className="text-sm font-semibold mb-2">Add-ons (one-time)</p>
                   <div className="space-y-2">
-                    {INDUSTRY_ADD_ONS.map((a) => {
+                    {INDUSTRY_ADD_ONS.filter((a) => !(ind.noOnlinePayments && a.id === "payments")).map((a) => {
                       const on = extras.includes(a.id);
                       return (
                         <label key={a.id} className={`flex items-start gap-3 rounded-xl border px-3 py-2.5 cursor-pointer bg-[#f3f2ee] ${on ? "border-[var(--b-accent)]" : "border-[var(--b-primary)]/12"}`}>
