@@ -41,11 +41,11 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
   return (
     <div className="bg-[var(--fm-stone)]">
       <SEO
-        title="FrameMind Store: guides and presets"
-        description="Guides, presets, LUTs, templates and palettes made by FrameMind AI Studio. Pay by UPI and download at once. Most packs include an offline app."
+        title="FrameMind Store: guides, templates and mockups"
+        description="Guides, templates, mockups and palettes made by FrameMind AI Studio. Pay by UPI and download at once. Most packs include an offline app."
         path="/shop"
-        keywords="digital products India, Lightroom presets India, LUTs, Instagram carousel templates, colour palettes, Claude Code guide, vibe coding guide, camera basics guide, PSD mockups, FrameMind store"
-        ogImageAlt="FrameMind Store: guides, presets and templates"
+        keywords="digital products India, packaging mockups, font pairing, Instagram carousel templates, colour palettes, Claude Code guide, vibe coding guide, camera basics guide, PSD mockups, FrameMind store"
+        ogImageAlt="FrameMind Store: guides, templates and mockups"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ItemList",
@@ -59,7 +59,7 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
         lines={["Steal our", <span key="b">shortcuts<span className="text-[var(--fm-lime)]">.</span></span>]}
         lede={
           <>
-            Guides, presets and templates from the studio&apos;s own workflow. <b className="font-medium text-[#eceae4]">Most packs include an app that works offline.</b> From ₹49, instant download.
+            Guides, templates and mockups from the studio&apos;s own workflow. <b className="font-medium text-[#eceae4]">Most packs include an app that works offline.</b> From ₹49, instant download.
           </>
         }
         actions={
@@ -92,7 +92,7 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
           <div className="flex w-max animate-[fm-marquee_38s_linear_infinite] gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] motion-reduce:animate-none">
             {[0, 1].map((k) => (
               <span key={k} className="flex gap-8">
-                {["Claude Code", "Vibe coding", "Lightroom presets", "Cinematic LUTs", "Carousel templates", "Colour palettes", "Camera basics", "Freelancer kit"].map((t) => (
+                {["Claude Code", "Vibe coding", "PSD mockups", "Packaging kit", "Carousel templates", "Colour palettes", "Camera basics", "Freelancer kit"].map((t) => (
                   <span key={t} className="flex items-center gap-8">
                     {t} <span className="h-2 w-2 rounded-full bg-[#171716]" />
                   </span>

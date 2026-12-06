@@ -100,20 +100,20 @@ export const SHOWCASE: Record<string, Showcase> = {
       { text: "Free tools, published free", mark: "underline" },
     ],
   },
-  "lightroom-presets": {
-    promise: "Give portraits, travel and food photos a finished look in one tap, on phone or computer.",
+  "creator-starter-bundle": {
+    promise: "Everything a new creator needs to shoot, design and post, together for less.",
     points: [
-      { text: "12 looks, phone and desktop", mark: "circle" },
-      { text: "Every preset's grade explained", mark: "highlight" },
-      { text: "Install guide included", mark: "underline" },
+      { text: "5 creator packs, each with its app", mark: "circle" },
+      { text: "Camera, Reels, carousels, colour, prompts", mark: "highlight" },
+      { text: "Less than buying them one by one", mark: "underline" },
     ],
   },
-  "cinematic-luts": {
-    promise: "Ten film looks for your edit, with before-and-after frames so you pick the right one fast.",
+  "ai-builder-bundle": {
+    promise: "Go from no code to your first working apps with Claude Code, vibe coding and ready prompts.",
     points: [
-      { text: "10 LUTs, 33-point .cube", mark: "circle" },
-      { text: "Before-and-after for every look", mark: "highlight" },
-      { text: "Log footage workflow", mark: "underline" },
+      { text: "3 AI packs, 8 guided projects", mark: "circle" },
+      { text: "Coach, Vibe Planner and Prompt Studio", mark: "highlight" },
+      { text: "Less than buying them one by one", mark: "underline" },
     ],
   },
   "psd-mockups": {

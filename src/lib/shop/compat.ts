@@ -59,8 +59,6 @@ export const COMPAT: Record<string, string[]> = {
   "ai-prompts-creators": ["chatgpt", "claude", "googlegemini", "notion"],
   "camera-basics": ["anycamera", "iphone", "android"],
   "phone-cinematography": ["iphone", "android", "edits", "vn", "inshot", "blackmagic"],
-  "lightroom-presets": ["lightroom", "lrclassic", "cameraraw"],
-  "cinematic-luts": ["premiere", "davinciresolve", "finalcut", "photoshop"],
   "carousel-templates": ["photoshop", "photopea", "canva", "powerpoint", "googleslides"],
   "psd-mockups": ["photoshop", "photopea"],
   "colour-palettes": ["photoshop", "illustrator", "indesign", "procreate", "figma", "canva", "gimp", "krita"],
