@@ -29,7 +29,7 @@ export interface Ctx {
 }
 
 /** The object that stands for each industry, drawn where a slide would otherwise be empty. */
-const HERO: Record<IndustryId, PropId> = { retail: "box", distribution: "box", restaurant: "plate", gym: "dumbbell", pg: "bed", coaching: "books", realestate: "house", clinic: "token", dental: "tooth", lab: "tube", salon: "scissors" };
+const HERO: Record<IndustryId, PropId> = { retail: "basket", distribution: "box", restaurant: "plate", gym: "dumbbell", pg: "bed", coaching: "books", realestate: "house", clinic: "token", dental: "tooth", lab: "tube", salon: "scissors" };
 
 const lookOf = (c: Ctx, who: "a" | "b" | "c"): Look => (c.people[who] ?? c.people.a) as Look;
 

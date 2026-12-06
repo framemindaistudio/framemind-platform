@@ -321,7 +321,7 @@ export function Halftone({ id, color, opacity = 0.25, gap = 22, r = 4 }: { id: s
 
 export type PropId =
   | "box" | "truck" | "plate" | "ticket" | "dumbbell" | "bed" | "key" | "books" | "board" | "house" | "token" | "chair"
-  | "tooth" | "tube" | "scissors" | "mirror" | "paper" | "clock" | "rupee" | "calendar" | "phone" | "register" | "bell" | "chart" | "heart" | "star";
+  | "tooth" | "tube" | "scissors" | "mirror" | "paper" | "clock" | "rupee" | "calendar" | "phone" | "register" | "bell" | "chart" | "heart" | "star" | "basket";
 
 /** An object about 160 px across, centred on (x, y). */
 export function Prop({ id, x, y, s = 1, accent, soft }: { id: PropId; x: number; y: number; s?: number; accent: string; soft: string }) {
@@ -402,6 +402,18 @@ export function Prop({ id, x, y, s = 1, accent, soft }: { id: PropId; x: number;
             <rect x={-100} y={-70} width={200} height={120} rx={8} fill="#2F5D50" />
             <path d="M-70 -36 h70 M-70 -10 h110 M-70 16 h50" fill="none" stroke="#fff" strokeWidth={5} />
             <path d="M-40 50 l-20 40 M40 50 l20 40" fill="none" />
+          </g>
+        );
+      case "basket":
+        // the BasketOS mark: a basket whose handle is a roof, groceries peeking out
+        return (
+          <g {...k}>
+            <path d="M-62 -18 L0 -78 L62 -18" fill="none" strokeWidth={10} />
+            <circle cx={-22} cy={-30} r={16} fill="#F2A541" />
+            <path d="M8 -54 q22 -6 28 22 q-26 6 -28 -22 z" fill="#2F9E44" />
+            <rect x={-84} y={-22} width={168} height={22} rx={11} fill={accent} />
+            <path d="M-70 0 h140 l-14 62 q-2 12 -14 12 h-84 q-12 0 -14 -12 z" fill={soft} />
+            <path d="M-34 14 v42 M0 14 v42 M34 14 v42" fill="none" />
           </g>
         );
       case "house":

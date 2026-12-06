@@ -1,8 +1,9 @@
-/** Every carousel story, in the industries' order: 10 industries × 5 styles. */
+/** Every carousel story: BasketOS first (newest), then the original ten, 5 styles each. */
 import { CLASS, DORM, FIT, TABLE, TRADE } from "./stories-a";
 import { DEAL, GLOW, SAMPLE, SMILE, TOKEN } from "./stories-b";
+import { BASKET } from "./stories-c";
 import type { IndustryStories } from "./types";
 
-export const CAROUSELS: IndustryStories[] = [TRADE, TABLE, FIT, DORM, CLASS, DEAL, TOKEN, SMILE, SAMPLE, GLOW];
+export const CAROUSELS: IndustryStories[] = [BASKET, TRADE, TABLE, FIT, DORM, CLASS, DEAL, TOKEN, SMILE, SAMPLE, GLOW];
 
 export * from "./types";
