@@ -39,10 +39,13 @@ export default function TeamRail({ members }: { members?: RailMember[] }) {
       tone: TONES[i % TONES.length],
       image: m.photo || "/brand/kit/preview/framemind-icon-4k.webp",
       bio: m.bio || undefined,
-      links: [
-        { label: "Email", href: "mailto:framemindaistudio@gmail.com" },
-        { label: "WhatsApp", href: "https://wa.me/918073087576" },
-      ],
+      // only founders' badges carry the studio's email and WhatsApp; everyone else's back shows their bio alone
+      links: /founder/i.test(m.role)
+        ? [
+            { label: "Email", href: "mailto:framemindaistudio@gmail.com" },
+            { label: "WhatsApp", href: "https://wa.me/918073087576" },
+          ]
+        : [],
     })),
     {
       id: "you",
