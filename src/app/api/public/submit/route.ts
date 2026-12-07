@@ -5,11 +5,13 @@ import { apiError, clientIp, rateLimit } from "@/lib/hq/api";
 import { site } from "@/lib/site";
 import { appliedFor, cleanApplication } from "@/lib/content/careers";
 import { StoreReadOnlyError } from "@/lib/store";
+import { turnstileOk } from "@/lib/turnstile";
 
 /**
  * Website enquiry forms → HQ "Enquiries" (data/leads.json).
  * POST { kind, name, phone, email, organisation, role, city, services[], budget, timeline, ageTrack, message, page, application (careers form),
- *        config (the pricing page's selections per service), estimate (its total before GST), quoteNo, website(honeypot) }
+ *        config (the pricing page's selections per service), estimate (its total before GST), quoteNo, website(honeypot),
+ *        turnstile (Cloudflare's proof that a person sent it; checked only when TURNSTILE_SECRET_KEY is set, src/lib/turnstile.ts) }
  *
  * The studio website lives on another address, so the browser asks first (OPTIONS): only the website's own origin
  * (NEXT_PUBLIC_WEBSITE_URL) and this portal may post.
@@ -44,6 +46,9 @@ export async function POST(req: Request) {
   }
   // honeypot: real people never fill the hidden "website" field
   if (body.website) return reply({ ok: true });
+  if (!(await turnstileOk(body.turnstile, ip))) {
+    return reply({ error: "We couldn't confirm you're a person. Please refresh the page and send it again, or WhatsApp us on +91 80730 87576." }, 400);
+  }
 
   const str = (k: string, max = 200) => (typeof body[k] === "string" ? (body[k] as string).trim().slice(0, max) : "");
   const kind = KINDS.includes(str("kind")) ? str("kind") : "contact";

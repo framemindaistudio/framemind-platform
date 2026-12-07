@@ -23,7 +23,7 @@ const SECTIONS: [string, string[]][] = [
     [
       "Enquiry, coaching, careers and contact forms: the details you type, such as your name, email, phone number, organisation, city, the services you're interested in and your message (and, for job applications, your answers).",
       "Store purchases: your name, email and optional phone number, the product you bought, the amount, any coupon used and the payment reference Razorpay gives us.",
-      "Website analytics: Google Analytics records pages visited, approximate location, device and browser, using cookies. It does not give us your name or contact details.",
+      "Website analytics: only if you accept cookies in the banner, Google Analytics records pages visited, approximate location, device and browser. It does not give us your name or contact details. You can change your choice at any time from 'Cookie settings' at the bottom of every page.",
     ],
   ],
   ["What we don't collect", ["We never see or store your card number, UPI PIN, bank login or other payment credentials. Payments are made on Razorpay's secure checkout, and Razorpay handles that information under its own privacy policy."]],
@@ -56,7 +56,7 @@ export default function Page() {
     <LegalDoc
       kicker="FrameMind AI Studio"
       title={["Privacy", <span key="b" className="text-[#9a9890]">policy.</span>]}
-      lede="What we collect through this website and store, why, and what you can ask us to do with it. Last updated 17 November 2026."
+      lede="What we collect through this website and store, why, and what you can ask us to do with it. Last updated 7 December 2026."
       items={SECTIONS.map(([title, paras]) => ({ title, body: paras.map((t) => <p key={t}>{t}</p>) }))}
       after={
         <p>
