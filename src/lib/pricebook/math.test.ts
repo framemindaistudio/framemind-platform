@@ -60,9 +60,9 @@ test("an industry app: setup once, the yearly plan exactly, and other retainers 
   assert.equal(m.taxable, 19998 + 52490 + 30000);
 });
 
-test("every app has the same ₹14,999 setup and five plans", async () => {
+test("BasketOS leads; every app has the same ₹14,999 setup and five plans", async () => {
   const { priceIndustry, INDUSTRIES } = await import("../content/industries.ts");
-  assert.equal(INDUSTRIES[0].id, "distribution", "wholesale & distributors comes first");
+  assert.equal(INDUSTRIES[0].id, "retail", "BasketOS (kirana and retail) comes first since 6 Dec 2026");
   const t = priceIndustry(null, "distribution", "growth", "monthly", 1, []);
   assert.equal(t.setup, 14999);
   assert.equal(t.firstPayment, 14999 + 1299);

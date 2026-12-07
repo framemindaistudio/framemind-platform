@@ -1,3 +1,5 @@
+import { turnstileToken } from "@/site/turnstile";
+
 /**
  * Website forms → HQ Enquiries. Posts to /api/public/submit (same deployment), which files the lead in the private
  * data repository as a "Website form" enquiry, ready to convert into a client in the CRM.
@@ -26,10 +28,12 @@ export interface LeadInput {
 
 export async function submitLead(lead: LeadInput): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
+    // the hidden field is filled only by bots: skip the human check for them
+    const turnstile = lead.website ? "" : await turnstileToken();
     const res = await fetch("/api/public/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...lead, page: typeof window === "undefined" ? "" : window.location.pathname }),
+      body: JSON.stringify({ ...lead, turnstile, page: typeof window === "undefined" ? "" : window.location.pathname }),
     });
     const j = (await res.json().catch(() => ({}))) as { error?: string };
     return res.ok ? { ok: true } : { ok: false, error: j.error || "Something went wrong. Please try again, or write to framemindaistudio@gmail.com." };

@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Link } from "@/site/router";
 import { scrollToTarget } from "@/site/components/SmoothScroll";
+import { COOKIE_SETTINGS_EVENT } from "@/site/components/Analytics";
 
 /*
  * The footer: large numbered links (13g.fr), the ventures each with their own colour, contact, and a giant solid
@@ -142,6 +143,9 @@ export default function Footer() {
             <Link to="/privacy" className="hover:text-white">Privacy</Link>
             <Link to="/shop/terms" className="hover:text-white">Store terms</Link>
             <Link to="/industries/terms" className="hover:text-white">App terms</Link>
+            <button type="button" onClick={() => window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT))} className="hover:text-white">
+              Cookie settings
+            </button>
             <button type="button" onClick={() => scrollToTarget(0)} className="inline-flex items-center gap-1.5 rounded-full bg-[#2a2a27] px-3 py-1.5 text-[#eceae4] hover:bg-[#34342f]" aria-label="Back to top">
               <ArrowUp size={12} /> Top
             </button>
