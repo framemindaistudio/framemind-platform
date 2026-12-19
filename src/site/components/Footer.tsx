@@ -29,6 +29,7 @@ const VENTURES = [
 ];
 
 const MORE = [
+  { to: "/#work", label: "Our work" },
   { to: "/real-estate", label: "Real estate platform" },
   { to: "/testimonials", label: "Testimonials" },
 ];

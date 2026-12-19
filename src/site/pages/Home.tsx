@@ -11,6 +11,7 @@ import { ProductCard } from "@/site/components/shop/ShopBits";
 import type { PublicProduct } from "@/lib/shop/types";
 import { ArrowLink, Kicker, Marked, MaskLines, PillLink, Rise, ScrollWords } from "@/site/components/ui/motion-bits";
 import TeamRail, { type RailMember } from "@/site/components/TeamRail";
+import WorkSection from "@/site/components/WorkSection";
 
 /*
  * The home page (Nov 2026 redesign). Matte graphite and warm stone with a paper grain, one lime accent, smooth scroll.
@@ -473,7 +474,7 @@ function Store({ products }: { products: PublicProduct[] }) {
                 <b className="font-medium text-[var(--fm-lime)]">Apps that work offline</b> in most packs
               </span>
               <span className="rounded-full border border-[#1b1b19]/15 px-4 py-2">Made in India, priced in ₹</span>
-              <span className="rounded-full border border-[#1b1b19]/15 px-4 py-2">Instant download</span>
+              <span className="rounded-full border border-[#1b1b19]/15 px-4 py-2">{products.some((p) => p.buyable) ? "Instant download" : "Launching soon"}</span>
             </div>
           </div>
           <PillLink to="/shop" tone="ink">
@@ -589,6 +590,7 @@ export default function Home({ products = [], rates, team, starts }: { products?
       <Wordmark />
       <Marquee />
       <Services starts={starts} />
+      <WorkSection />
       <IndustryIndex rates={rates} />
       <Store products={products} />
       <Process />
