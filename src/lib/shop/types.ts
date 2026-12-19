@@ -1,10 +1,10 @@
 /**
- * FrameMind Store — the digital products sold at /shop (guides, presets, templates, palettes).
+ * FrameMind Store — the digital products sold at /shop (guides, templates, mockups, palettes).
  * Shared by the website, the checkout API and HQ → Digital Store. Nothing here is secret.
  */
 
 /** The drawn cover designs (src/site/components/shop/Covers.tsx). */
-export const COVER_STYLES = ["terminal", "viewfinder", "split", "stack", "swatch", "specimen", "paper", "brutal"] as const;
+export const COVER_STYLES = ["terminal", "viewfinder", "stack", "swatch", "specimen", "paper", "brutal"] as const;
 export type CoverStyle = (typeof COVER_STYLES)[number];
 
 export interface ShopCategory {

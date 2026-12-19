@@ -14,7 +14,6 @@ import { toPublic } from "@/lib/shop/logic";
 export const STYLE_FOR_CATEGORY: Record<string, CoverStyle> = {
   ai: "terminal",
   camera: "viewfinder",
-  presets: "split",
   templates: "stack",
   colour: "swatch",
   business: "paper",
@@ -163,50 +162,6 @@ function cornerBorders(r: string): CSSProperties {
   if (r === "tr") return { borderTopWidth: w, borderRightWidth: w };
   if (r === "bl") return { borderBottomWidth: w, borderLeftWidth: w };
   return { borderBottomWidth: w, borderRightWidth: w };
-}
-
-/* ─────────────── Presets & LUTs: before / after slider ─────────────── */
-function Split({ p, accent }: { p: PublicProduct; accent: string }) {
-  const scene = (
-    <svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-      <defs>
-        <linearGradient id={`sky-${p.id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={accent} />
-          <stop offset="0.55" stopColor="#FFB38A" />
-          <stop offset="1" stopColor="#3A1C4A" />
-        </linearGradient>
-      </defs>
-      <rect width="100" height="125" fill={`url(#sky-${p.id})`} />
-      <circle cx="62" cy="48" r="13" fill="#FFF1C9" opacity="0.95" />
-      <path d="M0 78 L22 60 L40 72 L58 54 L80 70 L100 58 L100 125 L0 125 Z" fill="#2B1638" opacity="0.85" />
-      <path d="M0 92 L30 80 L55 90 L78 78 L100 86 L100 125 L0 125 Z" fill="#160B1F" />
-    </svg>
-  );
-  return (
-    <Frame bg="#111" grain={0.28}>
-      <div className="absolute inset-0">{scene}</div>
-      <div className="absolute inset-y-0 left-0 w-1/2 overflow-hidden" style={{ filter: "grayscale(0.85) contrast(0.8) brightness(0.95)" }}>
-        <div className="absolute inset-y-0 left-0 w-[200%]">{scene}</div>
-      </div>
-      <div className="absolute inset-y-0 left-1/2 w-[0.6cqw] -translate-x-1/2 bg-white" />
-      <div className="absolute left-1/2 top-[42%] flex -translate-x-1/2 items-center justify-center rounded-full bg-white text-[#111] shadow-xl" style={{ width: cq(11), height: cq(11), fontSize: cq(3.4) }}>
-        ◂▸
-      </div>
-      <Chip bg="rgba(0,0,0,.55)" color="#fff" style={{ position: "absolute", left: cq(5), top: cq(5) }}>
-        Before
-      </Chip>
-      <Chip bg="#fff" color="#111" style={{ position: "absolute", right: cq(5), top: cq(5) }}>
-        After
-      </Chip>
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent" style={{ padding: `${cq(16)} ${cq(6)} ${appsFor(p).length ? cq(15) : cq(6)}` }}>
-        <Title text={p.title} size={10.5} className="text-white" />
-        <p className={`${mono} mt-[2.5cqw] text-white/70`} style={{ fontSize: cq(2.6) }}>
-          {p.formats.join(" · ")} · one tap
-        </p>
-      </div>
-      <AppRow p={p} style={{ left: cq(6), bottom: cq(5) }} />
-    </Frame>
-  );
 }
 
 /* ─────────────── Templates: the real slides and scenes ─────────────── */
@@ -456,8 +411,6 @@ export function DrawnCover({ product }: { product: PublicProduct }) {
       return <Terminal p={product} accent={accent} />;
     case "viewfinder":
       return <Viewfinder p={product} accent={accent} />;
-    case "split":
-      return <Split p={product} accent={accent} />;
     case "stack":
       return <Stack p={product} accent={accent} />;
     case "swatch":

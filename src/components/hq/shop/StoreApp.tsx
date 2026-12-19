@@ -105,7 +105,7 @@ export function StoreApp() {
         eyebrow="Coaching & Products"
         title="Digital Store"
         icon="ShoppingBag"
-        description="Guides, presets and templates sold at /shop. Payments by Razorpay; files delivered by signed download links."
+        description="Guides, templates and mockups sold at /shop. Payments by Razorpay; files delivered by signed download links."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="secondary" size="sm" href="/shop" external>
