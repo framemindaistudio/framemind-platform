@@ -324,7 +324,6 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
   const seed = React.useMemo(() => hash(`${item.id}:${item.name}`), [item.id, item.name]);
   const qr = React.useMemo(() => qrPath(seed), [seed]);
   const bars = React.useMemo(() => barcode(seed), [seed]);
-  const digits = String(seed % 1000000000).padStart(9, "0");
   const [failed, setFailed] = React.useState(false);
   const tags = (item.tags ?? []).slice(0, 3);
   const links = (item.links ?? []).slice(0, 3);
@@ -346,7 +345,6 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
           <svg aria-hidden="true" viewBox={`0 0 ${bars.width} 20`} preserveAspectRatio="none" className="block h-[1.6em] w-full text-foreground/80">
             <path d={bars.d} fill="currentColor" />
           </svg>
-          <span className="mt-[0.25em] block text-center font-mono text-[0.52em] tracking-[0.32em] text-muted-foreground">{digits}</span>
         </span>
         <Finish />
       </span>

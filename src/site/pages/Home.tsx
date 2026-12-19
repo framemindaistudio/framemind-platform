@@ -23,7 +23,7 @@ import TeamRail, { type RailMember } from "@/site/components/TeamRail";
  *   2. the giant FrameMind wordmark with the logo dropping into it, then the one-team statement
  *   3. a marquee of services
  *   4. services as an orbit: the one in the spotlight explains itself
- *   5. the ten industry apps on a 3D ring
+ *   5. the industry apps on a 3D ring
  *   6. the store, with its three real advantages marked
  *   7. how a project runs
  *   8. the team on a lanyard rail
@@ -72,7 +72,7 @@ function Hero() {
         <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[1fr_auto] md:items-end">
           <Rise delay={0.55} y={16}>
             <p className="max-w-md text-[17px] leading-relaxed text-[#bcbab2]">
-              One studio designs it, builds it, launches it and looks after it. Ready-made apps for ten industries, or something built only for you.
+              One studio designs it, builds it, launches it and looks after it. Ready-made apps for {INDUSTRIES.length} industries, or something built only for you.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {WHAT.map(({ icon: Icon, label, to }) => (
@@ -133,7 +133,7 @@ function Wordmark() {
           />
           <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9a9890]">
             <span>
-              <b className="mr-2 text-2xl font-normal tracking-normal text-[#eceae4]">10</b>ready-made industry apps
+              <b className="mr-2 text-2xl font-normal tracking-normal text-[#eceae4]">{INDUSTRIES.length}</b>ready-made industry apps
             </span>
             <span>
               <b className="mr-2 text-2xl font-normal tracking-normal text-[#eceae4]">₹</b>prices on the website
@@ -172,10 +172,12 @@ function Marquee() {
 
 /* ─────────────────────────── 4. services: orbiting spotlight ─────────────────────────── */
 
-const SERVICES = [
+/** `price` is the fallback; a service with a `rateId` shows its starting price from HQ's live rate card instead. */
+const SERVICES: { icon: typeof Globe; title: string; rateId?: string; outcome: string; bullets: string[]; price: string; to: string }[] = [
   {
     icon: Globe,
     title: "Websites",
+    rateId: "websites",
     outcome: "Your business looks credible before you say a word.",
     bullets: ["Designed from scratch, no templates", "Fast, found on Google, built to get enquiries", "Handed over with training and support"],
     price: "From ₹25,000",
@@ -184,6 +186,7 @@ const SERVICES = [
   {
     icon: Palette,
     title: "Brand systems",
+    rateId: "brand",
     outcome: "Your brand works without you having to explain it.",
     bullets: ["Logo, colour and type as one system", "Guidelines your team actually uses", "The same look on every touchpoint"],
     price: "From ₹15,000",
@@ -193,7 +196,7 @@ const SERVICES = [
     icon: LayoutGrid,
     title: "Industry apps",
     outcome: "Your industry's app, already built, with your name on it.",
-    bullets: ["Ten ready-made apps with live demos", "Live in 3 to 4 weeks", "One-time setup, then a simple monthly plan"],
+    bullets: [`${INDUSTRIES.length} ready-made apps with live demos`, "Live in 3 to 4 weeks", "One-time setup, then a simple monthly plan"],
     price: "Monthly plans",
     to: "/industries",
   },
@@ -208,6 +211,7 @@ const SERVICES = [
   {
     icon: Zap,
     title: "Automations",
+    rateId: "automations",
     outcome: "Hours back every week, without hiring anyone.",
     bullets: ["We map the manual work and automate it", "WhatsApp flows, CRM sync, invoices, follow-ups", "Built on the tools that fit you"],
     price: "From ₹12,000",
@@ -223,7 +227,7 @@ const SERVICES = [
   },
 ];
 
-function Services() {
+function Services({ starts }: { starts?: Record<string, number> }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
@@ -309,7 +313,7 @@ function Services() {
                 </ul>
                 <div className="mt-8 flex flex-wrap items-center gap-5">
                   <PillLink to={svc.to} tone="ink">
-                    {svc.price}
+                    {svc.rateId && starts?.[svc.rateId] ? `From ${inr(starts[svc.rateId])}` : svc.price}
                   </PillLink>
                   <div className="flex gap-1.5" role="tablist" aria-label="Services">
                     {SERVICES.map((s, i) => (
@@ -565,7 +569,7 @@ function FinalCta() {
 
 /* ─────────────────────────── page ─────────────────────────── */
 
-export default function Home({ products = [], rates, team }: { products?: PublicProduct[]; rates?: IndustryRates | null; team?: RailMember[] }) {
+export default function Home({ products = [], rates, team, starts }: { products?: PublicProduct[]; rates?: IndustryRates | null; team?: RailMember[]; starts?: Record<string, number> }) {
   return (
     <div className="overflow-x-clip bg-[var(--fm-stone)]">
       <SEO
@@ -584,7 +588,7 @@ export default function Home({ products = [], rates, team }: { products?: Public
       <Hero />
       <Wordmark />
       <Marquee />
-      <Services />
+      <Services starts={starts} />
       <IndustryIndex rates={rates} />
       <Store products={products} />
       <Process />

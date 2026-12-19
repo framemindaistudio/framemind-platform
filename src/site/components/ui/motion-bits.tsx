@@ -10,8 +10,16 @@ import { Link } from "@/site/router";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Fades and lifts its children in once, when they scroll into view. */
-export function Rise({ children, delay = 0, className, y = 28 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
+export function Rise({ children, delay = 0, className, y = 28, instant }: { children: ReactNode; delay?: number; className?: string; y?: number; instant?: boolean }) {
   const reduce = useReducedMotion();
+  // above the fold: the same rise in CSS, so it shows without waiting for JavaScript (globals.css, .fm-rise)
+  if (instant) {
+    return (
+      <div className={`fm-rise ${className ?? ""}`} style={{ animationDelay: `${delay}s`, ["--fm-rise-y" as string]: `${y}px` }}>
+        {children}
+      </div>
+    );
+  }
   return (
     <motion.div
       className={className}
@@ -31,6 +39,21 @@ export function Rise({ children, delay = 0, className, y = 28 }: { children: Rea
  */
 export function MaskLines({ lines, className, lineClass, delay = 0, as = "h2" }: { lines: ReactNode[]; className?: string; lineClass?: string; delay?: number; as?: "h1" | "h2" | "p" }) {
   const reduce = useReducedMotion();
+  // A page's main headline animates in CSS (globals.css, .fm-mask-line), so it plays from the first paint and never
+  // waits for JavaScript: on a slow phone the hero would otherwise sit empty until the scripts load.
+  if (as === "h1") {
+    return (
+      <h1 className={className}>
+        {lines.map((line, i) => (
+          <span key={i} className="block overflow-hidden pb-[0.1em]">
+            <span className={`fm-mask-line block ${lineClass ?? ""}`} style={{ animationDelay: `${delay + i * 0.09}s` }}>
+              {line}
+            </span>
+          </span>
+        ))}
+      </h1>
+    );
+  }
   const Tag = { h1: motion.h1, h2: motion.h2, p: motion.p }[as];
   return (
     <Tag

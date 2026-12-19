@@ -41,13 +41,13 @@ export default function ShopProduct({ product, category, related, inBundle, paym
                 {product.level ? ` · ${product.level}` : ""}
               </Kicker>
               <MaskLines as="h1" className="mt-5 text-[clamp(2.4rem,5.4vw,4.8rem)] font-normal leading-[0.98] tracking-[-0.05em]" lines={[product.title]} />
-              <Rise delay={0.25} y={12}>
+              <Rise delay={0.25} y={12} instant>
                 <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-[#bcbab2]">{show?.promise ?? product.tagline}</p>
               </Rise>
 
               <ul className="mt-9 space-y-5">
                 {points.map((p, i) => (
-                  <Rise key={p.text} delay={0.3 + i * 0.08} y={12}>
+                  <Rise key={p.text} delay={0.3 + i * 0.08} y={12} instant>
                     <li className="flex items-baseline gap-4 text-[clamp(1.15rem,1.9vw,1.45rem)] leading-snug tracking-[-0.015em]">
                       <span className="font-mono text-[11px] text-[#7d7b74]">0{i + 1}</span>
                       <Marked mark={p.mark}>{p.text}</Marked>
@@ -67,7 +67,7 @@ export default function ShopProduct({ product, category, related, inBundle, paym
               </div>
             </div>
 
-            <Rise delay={0.2} y={24}>{show?.app ? <AppStage product={product} show={show} /> : <CoverStage product={product} />}</Rise>
+            <Rise delay={0.2} y={24} instant>{show?.app ? <AppStage product={product} show={show} /> : <CoverStage product={product} />}</Rise>
           </div>
         </div>
       </section>

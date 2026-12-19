@@ -1,12 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { Kicker, MaskLines, PillLink, Rise } from "@/site/components/ui/motion-bits";
 
 /* The building blocks every inner page shares, so the whole site reads as one: a matte hero, section titles, a closing panel. */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
  * The top of an inner page: graphite, runs under the floating navbar, a headline that slides up line by line,
@@ -30,29 +28,28 @@ export function PageHero({
   /** the colour of the soft light in the corner (a venture's own colour, for example) */
   accent?: string;
 }) {
-  const reduce = useReducedMotion();
   return (
     <section className="fm-dark relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(60% 55% at 88% 0%, color-mix(in oklab, ${accent} 16%, transparent), transparent 70%)` }} />
       <div className={`relative mx-auto grid max-w-[1320px] gap-12 px-5 pb-16 pt-36 sm:px-8 md:pb-24 md:pt-44 ${aside ? "lg:grid-cols-[1.35fr_1fr] lg:items-end" : ""}`}>
         <div>
-          <motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}>
+          <div className="fm-rise" style={{ ["--fm-rise-y" as string]: "10px" }}>
             <Kicker className="text-[#d6d4cd]">{kicker}</Kicker>
-          </motion.div>
+          </div>
           <MaskLines as="h1" className="mt-6 text-[clamp(2.6rem,7vw,6.6rem)] font-normal leading-[0.95] tracking-[-0.05em]" lines={lines} delay={0.1} />
           {lede && (
-            <Rise delay={0.35} y={14}>
+            <Rise delay={0.35} y={14} instant>
               <div className="mt-7 max-w-xl text-[17px] leading-relaxed text-[#bcbab2]">{lede}</div>
             </Rise>
           )}
           {actions && (
-            <Rise delay={0.45} y={14}>
+            <Rise delay={0.45} y={14} instant>
               <div className="mt-9 flex flex-wrap items-center gap-3">{actions}</div>
             </Rise>
           )}
         </div>
         {aside && (
-          <Rise delay={0.3} y={20}>
+          <Rise delay={0.3} y={20} instant>
             {aside}
           </Rise>
         )}

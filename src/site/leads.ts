@@ -51,5 +51,12 @@ export const SERVICE_IDS: Record<string, string> = {
   "Software Solution": "software",
   Automations: "automations",
   "1:1 Personal AI & ML Coaching": "coaching",
+  "Industry app": "industry",
+  Photography: "photography",
+  Videography: "videography",
+  "Social media": "social",
+  "Vritta (school & college records)": "vritta",
+  "Store / digital products": "other",
+  Other: "other",
   "AI Books": "other",
 };

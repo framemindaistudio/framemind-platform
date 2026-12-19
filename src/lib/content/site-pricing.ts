@@ -876,8 +876,8 @@ export const WEBSITE_SERVICES: ServiceDef[] = [
         options: [
           { id: "bs1", label: "Website", desc: "6–10 page custom site with an edit-it-yourself CMS", price: 45000 },
           { id: "bs2", label: "Brand Identity", desc: "3 concepts + standard guidelines + stationery", price: 44000 },
-          { id: "bs3", label: "Custom Software", desc: "Business web app with roles and admin panel", price: 150000 },
-          { id: "bs4", label: "Automations", desc: "3 connected workflows with AI steps", price: 45000 },
+          { id: "bs3", label: "Custom Software", desc: "Business web app with roles and admin panel", price: 175000 },
+          { id: "bs4", label: "Automations", desc: "3 connected workflows with AI steps", price: 47000 },
           { id: "bs5", label: "Photography", desc: "Full-day commercial shoot package", price: 28000 },
           { id: "bs6", label: "Videography", desc: "Corporate video package", price: 40000 },
           { id: "bs7", label: "Social Media", desc: "Growth package — first month", price: 30000 },

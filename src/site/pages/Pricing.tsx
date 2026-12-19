@@ -53,6 +53,36 @@ function bundlePct(count: number, steps: BundleStep[]) {
  * founders saved them. The page's own icons, tab names and "What's included" notes stay; without a rate card the
  * published price list (src/lib/content/site-pricing.ts) is shown.
  */
+/**
+ * What each Studio Bundle choice is made of, as configurator options (service → option ids), so its "standard
+ * engagement" price is the configurator's own total for the same build and can never drift from it.
+ */
+const BUNDLE_BUILDS: Record<string, Record<string, string[]>> = {
+  bs1: { websites: ["p2", "c2"] }, // 6–10 pages + edit-it-yourself CMS
+  bs2: { brand: ["l2", "g2", "co1", "co2"] }, // 3 concepts + standard guidelines + business card + letterhead
+  bs3: { software: ["at5", "cf2", "cf3"] }, // business web app + roles + admin panel
+  bs4: { automations: ["w2", "wc4"] }, // 3 workflows with AI-assisted steps
+  bs5: { photography: ["pk3"] }, // full-day commercial shoot
+  bs6: { videography: ["pk2"] }, // corporate video
+  bs7: { social: ["pk2"] }, // Growth package, first month
+};
+
+/** The configurator total for a bundle choice, or null when the rate card lacks one of its options. */
+function bundlePrice(optionId: string, rates: PublicRates): number | null {
+  const build = BUNDLE_BUILDS[optionId];
+  if (!build) return null;
+  let total = 0;
+  for (const [sid, ids] of Object.entries(build)) {
+    const opts = rates.services.find((x) => x.id === sid)?.groups.flatMap((g) => g.options) ?? [];
+    for (const id of ids) {
+      const o = opts.find((x) => x.id === id);
+      if (!o) return null;
+      total += o.price;
+    }
+  }
+  return total;
+}
+
 function servicesFrom(rates: PublicRates | null | undefined): ServiceDef[] {
   if (!rates) return WEBSITE_SERVICES;
   const steps = rates.bundleSteps.length ? rates.bundleSteps : DEFAULT_STEPS;
@@ -63,7 +93,11 @@ function servicesFrom(rates: PublicRates | null | undefined): ServiceDef[] {
       return {
         ...page,
         description: `Pick any combination of our services and get a bundle discount — up to ${top}% off.`,
-        groups: page.groups.map((g) => ({ ...g, subtitle: `Prices reflect a standard engagement for each service. ${text} off` })),
+        groups: page.groups.map((g) => ({
+          ...g,
+          subtitle: `Prices reflect a standard engagement for each service. ${text} off`,
+          options: g.options.map((o) => ({ ...o, price: bundlePrice(o.id, rates) ?? o.price })),
+        })),
       };
     }
     const card = rates.services.find((x) => x.id === page.id);
@@ -710,10 +744,10 @@ export default function Pricing({ rates = null, gstOn = null }: { rates?: Public
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-[66px] font-semibold text-[#eceae4] tracking-[-0.05em] leading-[1.0] mb-6">
                 Your project.<br />
-                <em className="not-italic text-[#C8F135]">Your exact price.</em>
+                <em className="not-italic text-[#C8F135]">Your price, upfront.</em>
               </h1>
               <p className="text-base text-[#666] leading-relaxed max-w-lg mb-8">
-                Choose your service, configure exactly what you need, and get an instant quote. Add your name and download it as a PDF — with our contact details and a full breakdown.
+                Choose your service, configure what you need, and see an estimate straight away. Download it as a PDF with a full breakdown; we confirm the final price after a 20-minute call on scope.
               </p>
               <div className="flex flex-wrap gap-2">
                 {SERVICES.map(s => {
