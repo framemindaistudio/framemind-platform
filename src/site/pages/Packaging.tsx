@@ -236,7 +236,7 @@ export default function Packaging({ rates = null, kit = null }: { rates?: Packag
               <img src="/packaging/scene-01.webp" alt="Stand-up pouch photo mockup from the kit" loading="lazy" className="absolute bottom-0 right-0 w-[46%] rotate-[3deg] rounded-[14px] border-[6px] border-white shadow-[0_30px_60px_-24px_rgba(27,25,22,0.55)]" />
               <img src="/packaging/dieline-sutra.webp" alt="Serum carton dieline from the kit" loading="lazy" className="absolute -bottom-[4%] left-[6%] w-[34%] -rotate-[4deg] rounded-[12px] border-[6px] border-white bg-white shadow-[0_30px_60px_-24px_rgba(27,25,22,0.5)]" />
               <span className="absolute right-[4%] top-0 rotate-[6deg] rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] shadow-lg" style={{ background: "#1b1916", color: C.brass2 }}>
-                {kit.mrp && kit.mrp > kit.price ? `${Math.round((1 - kit.price / kit.mrp) * 100)}% off` : "Instant download"}
+                {kit.status === "live" && kit.buyable ? (kit.mrp && kit.mrp > kit.price ? `${Math.round((1 - kit.price / kit.mrp) * 100)}% off` : "Instant download") : "Launching soon"}
               </span>
             </div>
             <div>

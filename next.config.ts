@@ -46,6 +46,9 @@ const nextConfig: NextConfig = {
       { source: "/360vue/:path*", destination: "https://www.360vue.website", permanent: true },
       { source: "/jove", destination: "https://jove.website", permanent: true },
       { source: "/jove/:path*", destination: "https://jove.website", permanent: true },
+      // addresses people guess from the product names
+      { source: "/shop/50-trending-colour-palettes", destination: "/shop/trending-colour-palettes", permanent: true },
+      { source: "/shop/freelancer-starter-kit", destination: "/shop/freelancer-business-kit", permanent: true },
     ];
   },
   async rewrites() {

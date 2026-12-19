@@ -854,7 +854,7 @@ export default function Vritta({ rates = null }: { rates?: VrittaRates | null })
         <div className="border-t border-[#1f1f1d] bg-[#141413]">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-6">
             <p className="text-[11px] text-[#6f6d66] leading-relaxed">
-              Vritta is a working product name and may be adapted to the studio's own branding. All figures are in Indian rupees. No GST is charged at present; see Part 08. This rate card is a commercial proposal document; it is not a contract, and it does not constitute legal, tax or financial advice. Licence terms take effect only through an executed agreement, which should be reviewed by a qualified professional before signature. Third-party hosting costs quoted in Part 04 are estimates based on typical single-institution volumes and are subject to the relevant provider's own pricing. © 2026 FrameMind AI Studio.
+              All figures are in Indian rupees. No GST is charged at present; see Part 08. This rate card is a commercial proposal document; it is not a contract, and it does not constitute legal, tax or financial advice. Licence terms take effect only through an executed agreement, which should be reviewed by a qualified professional before signature. Third-party hosting costs quoted in Part 04 are estimates based on typical single-institution volumes and are subject to the relevant provider's own pricing. © 2026 FrameMind AI Studio.
             </p>
           </div>
         </div>

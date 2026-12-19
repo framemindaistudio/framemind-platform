@@ -27,7 +27,7 @@ const ageGroups = [
       "Use AI for creative work — art, writing, music, design",
       "Build a portfolio that proves you know the future",
     ],
-    highlight: "We teach you to think with AI, not just click through tools.",
+    highlight: "We teach you to think with AI, not just click through tools. Under 18? Join with a parent or guardian's permission.",
     personas: ["School students", "College students", "Competitive exam aspirants", "Young creators & coders"],
   },
   {
@@ -183,7 +183,7 @@ function CurriculumModal({ group, onClose }: { group: typeof ageGroups[0]; onClo
                 {
                   step: "Week 11–13",
                   title: "Mastery and independence",
-                  desc: "Final phase focuses on making you self-sufficient: evaluating new AI tools on your own, adapting your workflows as AI evolves, and handling edge cases without needing a coach. You leave genuinely fluent — not dependent.",
+                  desc: "Final phase focuses on making you self-sufficient: evaluating new AI tools on your own, adapting your workflows as AI evolves, and handling edge cases without needing a coach. The aim is that you leave able to work on your own, not dependent on a coach.",
                 },
               ].map((s) => (
                 <div key={s.step} className="flex gap-5 border border-border rounded-xl p-5">
@@ -278,8 +278,8 @@ export default function PersonalCoaching() {
 
           {/* Headline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-[#eceae4] tracking-[-0.05em] leading-[1.0] mb-6 max-w-4xl">
-            Learn AI completely.{" "}
-            <span className="text-[#C8F135]">In 90 days.</span>
+            Learn AI properly.{" "}
+            <span className="text-[#C8F135]">Over 90 days.</span>
             <br />
             Starting from zero.
           </h1>
@@ -290,14 +290,14 @@ export default function PersonalCoaching() {
               <Sparkles size={10} className="text-[#171716]" />
             </div>
             <p className="text-base text-[#888] leading-relaxed">
-              Research has proven that with consistent, focused practice, you can achieve genuine fluency in any new skill within 90 days — even if you are starting with absolutely zero prior knowledge. We have built the entire coaching structure around exactly that.
+              The coaching runs as 90 days of steady, focused practice, planned week by week around your work or studies. You can start from zero: the aim is that you finish able to use AI on your own, without needing a coach.
             </p>
           </div>
 
           {/* Stats */}
           <div className="flex flex-wrap gap-x-8 sm:gap-x-12 gap-y-5 mb-10 md:mb-12">
             {[
-              { n: "90", unit: "Days", label: "To full AI fluency" },
+              { n: "90", unit: "Days", label: "Of planned, steady practice" },
               { n: "1:1", unit: "", label: "Always personal, never group" },
               { n: "3", unit: "+", label: "Age-group tracks" },
               { n: "100%", unit: "", label: "Built around your profession" },

@@ -10,13 +10,21 @@ import { PageHero } from "@/site/components/ui/page-bits";
 import { PillLink } from "@/site/components/ui/motion-bits";
 const founderPhoto = "/site/chinmay-portrait.jpg";
 
+/** Every service the website sells today; each maps to an HQ service id in src/site/leads.ts (SERVICE_IDS). */
 const services = [
   "Website",
   "Brand Guidelines",
+  "Packaging Design",
   "Custom software",
+  "Industry app",
   "Automations",
+  "Photography",
+  "Videography",
+  "Social media",
+  "Vritta (school & college records)",
   "1:1 Personal AI & ML Coaching",
-  "AI Books",
+  "Store / digital products",
+  "Other",
   "Not sure yet",
 ];
 
@@ -75,7 +83,7 @@ export default function Connect() {
     setError("");
     const service = SERVICE_IDS[form.service];
     const result = await submitLead({
-      kind: service === "coaching" ? "coaching" : form.service ? "project" : "contact",
+      kind: service === "coaching" ? "coaching" : service === "vritta" ? "vritta" : form.service ? "project" : "contact",
       name: form.name,
       email: form.email,
       phone: form.phone,
@@ -178,7 +186,7 @@ export default function Connect() {
                 <div className="w-8 h-8 border border-border rounded-xl flex items-center justify-center group-hover:border-foreground/30 transition-colors">
                   <Linkedin size={14} />
                 </div>
-                linkedin
+                Chinmay R M (founder) on LinkedIn
               </a>
             </div>
 

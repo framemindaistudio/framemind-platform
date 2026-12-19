@@ -41,13 +41,13 @@ export default function ShopProduct({ product, category, related, inBundle, paym
                 {product.level ? ` · ${product.level}` : ""}
               </Kicker>
               <MaskLines as="h1" className="mt-5 text-[clamp(2.4rem,5.4vw,4.8rem)] font-normal leading-[0.98] tracking-[-0.05em]" lines={[product.title]} />
-              <Rise delay={0.25} y={12}>
+              <Rise delay={0.25} y={12} instant>
                 <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-[#bcbab2]">{show?.promise ?? product.tagline}</p>
               </Rise>
 
               <ul className="mt-9 space-y-5">
                 {points.map((p, i) => (
-                  <Rise key={p.text} delay={0.3 + i * 0.08} y={12}>
+                  <Rise key={p.text} delay={0.3 + i * 0.08} y={12} instant>
                     <li className="flex items-baseline gap-4 text-[clamp(1.15rem,1.9vw,1.45rem)] leading-snug tracking-[-0.015em]">
                       <span className="font-mono text-[11px] text-[#7d7b74]">0{i + 1}</span>
                       <Marked mark={p.mark}>{p.text}</Marked>
@@ -60,14 +60,14 @@ export default function ShopProduct({ product, category, related, inBundle, paym
                 <BuyBox product={product} paymentsOn={paymentsOn} whatsapp={site.contact.whatsapp} />
                 <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[#9a9890]">
                   <span className="inline-flex items-center gap-1.5">
-                    <FileDown className="h-3.5 w-3.5 text-[var(--fm-lime)]" /> Instant download
+                    <FileDown className="h-3.5 w-3.5 text-[var(--fm-lime)]" /> {product.buyable ? "Instant download" : "Download on launch"}
                   </span>
                   <span>{product.formats.join(" · ")}</span>
                 </p>
               </div>
             </div>
 
-            <Rise delay={0.2} y={24}>{show?.app ? <AppStage product={product} show={show} /> : <CoverStage product={product} />}</Rise>
+            <Rise delay={0.2} y={24} instant>{show?.app ? <AppStage product={product} show={show} /> : <CoverStage product={product} />}</Rise>
           </div>
         </div>
       </section>
@@ -119,7 +119,7 @@ export default function ShopProduct({ product, category, related, inBundle, paym
               </div>
               <div className="rounded-[20px] bg-[#f3f2ee] p-5">
                 <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Delivery</dt>
-                <dd className="mt-2 text-[15px]">Instant download, link by email</dd>
+                <dd className="mt-2 text-[15px]">{product.buyable ? "Instant download, link by email" : "Launching soon. Once it's out: instant download, link by email"}</dd>
               </div>
               {product.level && (
                 <div className="rounded-[20px] bg-[#f3f2ee] p-5">
@@ -145,7 +145,7 @@ export default function ShopProduct({ product, category, related, inBundle, paym
 
       {product.compare && product.compare.rows.length > 0 && <Compare product={product} />}
 
-      <Faq hasApp={!!show?.app} />
+      <Faq hasApp={!!show?.app} buyable={product.buyable} />
 
       {inBundle.length > 0 && (
         <section className="bg-[var(--fm-stone)]">
@@ -342,8 +342,9 @@ function Compare({ product }: { product: PublicProduct }) {
 
 /* ─────────────── questions ─────────────── */
 
-function Faq({ hasApp }: { hasApp: boolean }) {
+function Faq({ hasApp, buyable }: { hasApp: boolean; buyable: boolean }) {
   const qa = [
+    ...(buyable ? [] : [{ q: "When can I buy it?", a: "The Store is launching soon. Tap “Notify me on WhatsApp” and we'll message you the day this pack is out. Everything below is how it will work then." }]),
     { q: "How do I get the files?", a: "Your download page opens as soon as the payment is confirmed, and the link is emailed to you. If anything goes wrong, the “Lost your download?” page or a WhatsApp message gets you a fresh link." },
     ...(hasApp
       ? [{ q: "What is the HTML app, and do I need the internet?", a: "It's a single file that opens in Chrome, Edge, Safari or any browser, on a computer or a phone. Once downloaded it works offline, and what you type stays in your browser." }]

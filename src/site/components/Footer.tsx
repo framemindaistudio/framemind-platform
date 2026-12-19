@@ -29,13 +29,14 @@ const VENTURES = [
 ];
 
 const MORE = [
+  { to: "/#work", label: "Our work" },
   { to: "/real-estate", label: "Real estate platform" },
   { to: "/testimonials", label: "Testimonials" },
 ];
 
 const SOCIAL = [
   { href: "https://www.instagram.com/framemind_ai_studio/", label: "Instagram" },
-  { href: "https://www.linkedin.com/in/chinmay-rm/", label: "LinkedIn" },
+  { href: "https://www.linkedin.com/in/chinmay-rm/", label: "Founder on LinkedIn" },
   { href: "https://wa.me/918073087576", label: "WhatsApp" },
 ];
 

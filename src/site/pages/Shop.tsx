@@ -8,6 +8,7 @@ import { CtaPanel, PageHero } from "@/site/components/ui/page-bits";
 import { ProductCard, CategoryIcon, ProductCover } from "@/site/components/shop/ShopBits";
 import type { PublicShop } from "@/site/shop";
 
+/** While nothing in the catalogue can be bought (HQ → Digital Store), the page says the Store is launching soon. */
 const STEPS = [
   { icon: Smartphone, title: "Pay with UPI", desc: "GPay, PhonePe, Paytm, cards or netbanking through Razorpay." },
   { icon: Download, title: "Download at once", desc: "Your files open on the next screen. No waiting, no DMs." },
@@ -29,6 +30,7 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
   }, [shop.products]);
   const shown = cat === "all" ? shop.products : shop.products.filter((p) => p.category === cat);
   const current = shop.categories.find((c) => c.id === cat);
+  const open = shop.products.some((p) => p.buyable);
 
   const pick = (id: string) => {
     setCat(id);
@@ -42,7 +44,11 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
     <div className="bg-[var(--fm-stone)]">
       <SEO
         title="FrameMind Store: guides, templates and mockups"
-        description="Guides, templates, mockups and palettes made by FrameMind AI Studio. Pay by UPI and download at once. Most packs include an offline app."
+        description={
+          open
+            ? "Guides, templates, mockups and palettes made by FrameMind AI Studio. Pay by UPI and download at once. Most packs include an offline app."
+            : "Guides, templates, mockups and palettes made by FrameMind AI Studio, launching soon. Most packs include an offline app. Get a WhatsApp message the day they're out."
+        }
         path="/shop"
         keywords="digital products India, packaging mockups, font pairing, Instagram carousel templates, colour palettes, Claude Code guide, vibe coding guide, camera basics guide, PSD mockups, FrameMind store"
         ogImageAlt="FrameMind Store: guides, templates and mockups"
@@ -55,16 +61,17 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
       />
 
       <PageHero
-        kicker="FrameMind Store · new packs added regularly"
+        kicker={open ? "FrameMind Store · new packs added regularly" : "FrameMind Store · launching soon"}
         lines={["Steal our", <span key="b">shortcuts<span className="text-[var(--fm-lime)]">.</span></span>]}
         lede={
           <>
-            Guides, templates and mockups from the studio&apos;s own workflow. <b className="font-medium text-[#eceae4]">Most packs include an app that works offline.</b> From ₹49, instant download.
+            Guides, templates and mockups from the studio&apos;s own workflow. <b className="font-medium text-[#eceae4]">Most packs include an app that works offline.</b>{" "}
+            {open ? "From ₹49, instant download." : "From ₹49. The Store is launching soon: open any pack and tap “Notify me on WhatsApp” to hear the day it's out."}
           </>
         }
         actions={
           <div className="flex flex-wrap gap-2 text-[13px]">
-            {["UPI · GPay · PhonePe", "Instant download", "Made in India"].map((t) => (
+            {(open ? ["UPI · GPay · PhonePe", "Instant download", "Made in India"] : ["Launching soon", "Priced in ₹", "Made in India"]).map((t) => (
               <span key={t} className="rounded-full border border-white/12 px-4 py-2 text-[#d6d4cd]">
                 {t}
               </span>
@@ -141,7 +148,7 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
       {/* How it works */}
       <section className="rounded-t-[36px] bg-[#171716] text-[#eceae4] md:rounded-t-[56px]">
         <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-28">
-          <p className="mb-12 text-[clamp(2rem,4vw,3.4rem)] leading-none tracking-[-0.045em]">How buying works.</p>
+          <p className="mb-12 text-[clamp(2rem,4vw,3.4rem)] leading-none tracking-[-0.045em]">{open ? "How buying works." : "How buying will work, at launch."}</p>
           <div className="grid gap-8 md:grid-cols-3">
             {STEPS.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="rounded-[24px] border border-white/[0.07] bg-[#1f1f1d] p-7">
@@ -153,7 +160,7 @@ export default function Shop({ shop, initialCategory }: { shop: PublicShop; init
           </div>
           <div className="mt-12 flex flex-col gap-4 border-t border-[#222] pt-8 text-sm text-[#999] md:flex-row md:items-center md:justify-between">
             <p className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#C8F135]" /> Payments are processed by Razorpay. We never see your card or UPI PIN.
+              <ShieldCheck className="h-4 w-4 text-[#C8F135]" /> {open ? "Payments are processed by Razorpay." : "Payments will be processed by Razorpay."} We never see your card or UPI PIN.
             </p>
             <div className="flex gap-5">
               <Link to="/shop/downloads" className="hover:text-[#eceae4]">

@@ -450,3 +450,19 @@ html.lenis, html.lenis body { height: auto; }
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+
+/* Above-the-fold reveals that run in CSS from the first paint, so a hero never waits for JavaScript on a slow phone
+   (MaskLines as="h1", Rise instant, PageHero). */
+@keyframes fm-mask-up {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes fm-rise-in {
+  from { opacity: 0; transform: translateY(var(--fm-rise-y, 14px)); }
+  to { opacity: 1; transform: none; }
+}
+.fm-mask-line { animation: fm-mask-up 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.fm-rise { animation: fm-rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .fm-mask-line, .fm-rise { animation: none; }
+}
