@@ -61,7 +61,8 @@ function Hero() {
           lines={[
             <>We build the</>,
             <>
-              <span className="text-[#9a9890]">websites, apps</span> &amp; AI
+              {/* brighter below md: on phones these words sit on the tan corner glow (≈8.5:1 there, vs 5.3:1 at #9a9890) */}
+              <span className="text-[#c4c1b8] md:text-[#9a9890]">websites, apps</span> &amp; AI
             </>,
             <>
               your business <span className="fm-mark inline-block whitespace-nowrap py-[0.04em] leading-[0.92] text-[#171716]">runs on.</span>
