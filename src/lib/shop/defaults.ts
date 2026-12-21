@@ -3,7 +3,8 @@ import type { ShopCatalog } from "./types";
 /**
  * The store's starting catalogue, used until a catalogue is saved in HQ → Digital Store (data/shop/catalog.json).
  * Every product starts as "soon": it goes live in HQ once its files are uploaded. Prices are the launch prices
- * approved with the plan on 17 Nov 2026; HQ can change them.
+ * approved by the founder on 21 Dec 2026; HQ can change them. Only bundles carry an mrp (the sum of their items):
+ * a struck-through price nobody was ever charged is not shown on single products.
  */
 export const DEFAULT_CATALOG: ShopCatalog = {
   categories: [
@@ -22,7 +23,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "Install it, stay in control, and build five real projects. No coding background needed.",
       category: "ai",
       price: 149,
-      mrp: 299,
       status: "soon",
       description:
         "A plain-English guide to Claude Code for designers, students, shop owners and founders. Start with the desktop app (no commands to type) or the terminal on Windows or Mac, learn the three keys that keep you in control, and how to ask so you get what you meant.\n\nThen build five real projects, each with a starter folder, step-by-step prompts, checks after every step and a finished version to compare with: a portfolio you publish free, a café menu that takes orders on WhatsApp, a trip splitter with UPI links, a photo organiser that never deletes anything, and a sales report from a messy spreadsheet. Includes an offline Coach for your phone, a one-page cheat sheet and a beginner-safe CLAUDE.md. Checked against Anthropic's documentation in November 2026.",
@@ -116,7 +116,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "Describe an app, let AI build it, and make it good. Free tools, three evening projects, published free.",
       category: "ai",
       price: 149,
-      mrp: 299,
       status: "soon",
       description:
         "Vibe coding means building software by describing it to AI. This guide is for people who have never coded: start with free tools in your browser (nothing to install), write a one-page brief, build one small step at a time, check everything, fix bugs calmly and put your app online for free.\n\nThen build three evening projects, each with a start folder, step-by-step prompts, checks and a finished version: an invite page with RSVP on WhatsApp, a tuition fee tracker with reminders, and exam flashcards that learn with you. The offline Vibe Planner app turns your idea into a brief and the exact prompts to send. Tool facts checked on each tool's own pages in November 2026.",
@@ -209,7 +208,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "Prompts that know your niche, your city and your voice.",
       category: "ai",
       price: 99,
-      mrp: 199,
       status: "soon",
       description:
         "Most prompt packs hand you a list, and the answers come back generic because the AI knows nothing about you. This one starts with a 10-question brief: your niche, audience, city, second language, offer and voice. Fill it once and every prompt is about you.\n\n100 prompts for ideas, hooks, Reel and Shorts scripts, captions, repurposing, comments, DMs and sales. Each one shows what a good answer looks like and the follow-up question to ask next. Made for India: mixed-language hooks, festival planning, WhatsApp broadcasts, rupee pricing. Includes Prompt Studio, an offline app for your phone where all 100 prompts fill in from your brief, a weekly system, and a checker that highlights words that make captions sound AI-written. Example outputs were written by AI from a fictional example brief.",
@@ -301,7 +299,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "See what every camera setting does, then shoot with it.",
       category: "camera",
       price: 129,
-      mrp: 199,
       status: "soon",
       description:
         "Aperture, shutter speed, ISO, lenses and white balance, each shown side by side on the same scene so you see the difference instead of reading about it. Then the settings to start from in ten situations you actually shoot in India: golden-hour portraits, products, indoor weddings, streets, landscapes, city nights, food, kids and sport, diyas and stage performances.\n\nIncludes a Settings Simulator that works offline on your phone (move f-number, shutter and ISO and watch blur, brightness, shake and grain change), a table of what Sony, Canon, Nikon, Fujifilm and phone Pro modes call each setting, video settings for 50 Hz light, a practice weekend, and a pocket cheat card to print or keep as a wallpaper. Example photos are AI-generated illustrations; the exposure, white balance and ISO comparisons are computed from them.",
@@ -394,7 +391,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "40 shots that make phone video look filmed.",
       category: "camera",
       price: 149,
-      mrp: 199,
       status: "soon",
       description:
         "A shot-by-shot field guide for Reels and short films on any phone. Every one of the 40 shots has an example frame, a camera diagram, how to move, where it goes in the edit, and the lens, frame rate and hold time to use.\n\nSet up for India: 25 and 50 fps to avoid flicker under 50 Hz lights, editing apps that are legal here (Edits, VN, InShot), and three Reel recipes for a café, a product drop and a weekend in Hampi. Includes an offline Shot Explorer that builds and prints your shot list, and a sample Reel. Example frames and the sample Reel are AI-generated illustrations of each shot.",
@@ -486,7 +482,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "46 carousel slides in 8 formats. Edit in Photoshop, Canva, PowerPoint or our offline studio.",
       category: "templates",
       price: 299,
-      mrp: 599,
       status: "soon",
       description:
         "Eight carousel formats that cover what creators and small brands actually post: a step-by-step guide, myth vs fact, before and after, a top list, a text thread, a seamless panorama, a product offer with ₹ prices and a festive sale in Hindi and English.\n\nEvery slide comes in 4:5 and the new 3:4 grid size, three ways: layered PSDs for Photoshop or free Photopea, PowerPoint files that also import into Canva, and Carousel Studio, an offline editor where you set your colours, fonts and handle once and download every slide as PNG.",
@@ -577,8 +572,7 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       title: "PSD Mockups + Packaging Kit",
       tagline: "18 photo mockups, 40 print-ready pack designs for 7 brands, a browser studio and every pack in 3D.",
       category: "templates",
-      price: 199,
-      mrp: 499,
+      price: 499,
       status: "soon",
       description:
         "Eighteen layered mockup scenes with a matte, cinematic finish: stand-up pouch, serum carton and dropper, achaar jar, coffee bag, mithai box, drink cans, paper bag, business cards, stationery, poster, book, magazine, tee, tote, mug, phone, laptop and a skincare set. Double-click the smart object, paste your design, save: the product's own shadows and highlights sit on top. No Photoshop? The offline Mockup Studio puts your design on any scene with true perspective and the curve of cans, jars and mugs.\n\nThe packaging kit is the part most packs skip: 40 print-ready designs for seven sample brands across tea, coffee, skincare, sweets, drinks, pickles and homeware, as editable SVG and true-size PDF with cut, fold, bleed and safe-area lines, live text and the full Indian legal panel (placeholders to replace). Every size of every pack, from a 100 g pouch to a 500 ml can, also turns in 3D in Brand Stories, a cinematic chapter per brand with its vision, voice, palette and type.",
@@ -661,7 +655,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "Hand-built palettes with tested contrast, print CMYK and every file you need.",
       category: "colour",
       price: 49,
-      mrp: 149,
       status: "soon",
       description:
         "Fifty five-colour palettes, each with a fixed job for every colour (text, primary, secondary, surface and background) and measured contrast, so they work the moment you use them. Grouped by mood: earthy, bold, pastel, luxury, tech (with dark-mode sets) and festive Indian.\n\nEvery palette has its own page in a 62-page book with HEX, RGB, HSL and print CMYK (FOGRA39), six contrast scores, a nine-step interface scale and examples on a business card, an Instagram post and a website. Import straight into Photoshop, Illustrator, InDesign, Procreate, GIMP, Figma or your code.",
@@ -773,7 +766,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "40 free font pairs for Indian brands, measured, set in real layouts, with every font included.",
       category: "colour",
       price: 199,
-      mrp: 399,
       status: "soon",
       description:
         "Forty font pairs chosen by a designer and checked with measurements from the font files: 24 pairs in six moods, from editorial to loud, and 16 bilingual pairs for Hindi, Marathi, Kannada, Tamil, Telugu, Bengali, Gujarati, Malayalam and Punjabi.\n\nEvery pair is set on a website, a social post and a business card, with its x-heights, a ready type scale and CSS. We also checked every font for the rupee sign (many popular fonts don't have it). All 80 font families are free for commercial use and included in the pack, so there is nothing else to download.",
@@ -865,7 +857,6 @@ export const DEFAULT_CATALOG: ShopCatalog = {
       tagline: "Eleven templates from first enquiry to final payment, built for Indian freelancers.",
       category: "business",
       price: 299,
-      mrp: 499,
       status: "soon",
       description:
         "Everything between “can you do this?” and money in your account: a client brief, proposal, quotation, project agreement, change request, handover note and copyright assignment deed in Word, plus an invoice, a business tracker and a rate calculator in Excel.\n\nIt is built for India. The invoice switches between GST, non-GST and export (LUT) invoices and picks CGST + SGST or IGST from the two States. The agreement follows the Copyright Act and the MSMED Act, with a note explaining every clause. The tracker follows TDS and the April to March year. Every document comes filled in as an example, and the offline tools draw a UPI QR with the amount on each invoice.\n\nPractical guidance, not legal or tax advice; for large contracts and tax filing, ask a lawyer or CA.",

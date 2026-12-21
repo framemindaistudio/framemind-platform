@@ -37,6 +37,7 @@ export function PriceTag({ product, large }: { product: Pick<PublicProduct, "pri
       <span className={`font-semibold tabular-nums ${large ? "text-3xl" : "text-base"}`}>{inr(product.price)}</span>
       {off > 0 && <span className={`tabular-nums text-muted-foreground line-through ${large ? "text-base" : "text-xs"}`}>{inr(product.mrp!)}</span>}
       {off > 0 && large && <span className="rounded-full bg-[#C8F135] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#171716]">{off}% off</span>}
+      {off === 0 && large && <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Launch price</span>}
     </span>
   );
 }
