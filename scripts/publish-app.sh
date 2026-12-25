@@ -5,11 +5,11 @@
 #   scripts/publish-app.sh --remove <id>   delete public/apps/<id>/ (unpublish)
 #
 # The site then serves it at /apps/<id>/ through the afterFiles rewrites in next.config.ts (no proxy, no functions).
-# Set FM_APPS_DIR to use a different checkout of the apps repo. Run from Git Bash; builds one app at a time.
+# Default: D:/FrameMind-Apps-v2 (the live redesign; D:/FrameMind-Apps is the old look). Set FM_APPS_DIR to use a different checkout of the apps repo. Run from Git Bash; builds one app at a time.
 set -euo pipefail
 
 HQ_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APPS_DIR="${FM_APPS_DIR:-D:/FrameMind-Apps}"
+APPS_DIR="${FM_APPS_DIR:-D:/FrameMind-Apps-v2}"
 
 usage() { echo "usage: scripts/publish-app.sh [--remove] <id>   (id: trade, table, fit, … or _starter)" >&2; exit 2; }
 
