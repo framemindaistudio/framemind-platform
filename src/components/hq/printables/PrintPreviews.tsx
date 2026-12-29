@@ -57,7 +57,107 @@ const Booklet = ({ label }: { label: string }) => (
   </Frame>
 );
 
+/** The standard phone in small: same proportions as PhoneMockup, with its island. */
+const Phone = ({ x, y, w }: { x: number; y: number; w: number }) => {
+  const h = w * 2.086;
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={w * 0.17} fill="var(--color-paper-50, #fbf9f4)" strokeWidth={w * 0.05} />
+      <rect x={x + w * 0.39} y={y + w * 0.075} width={w * 0.22} height={w * 0.085} rx={w * 0.0425} fill="currentColor" stroke="none" />
+      <path d={`M${x + w * 0.16} ${y + w * 0.36}h${w * 0.4}`} strokeWidth={w * 0.07} />
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={x + w * 0.16} y={y + w * (0.54 + i * 0.44)} width={w * 0.68} height={w * 0.32} rx={w * 0.05} strokeWidth={w * 0.03} opacity="0.6" />
+      ))}
+    </g>
+  );
+};
+
+/** A QR code in small: three corner squares and a few dots. */
+const Qr = ({ x, y, s }: { x: number; y: number; s: number }) => {
+  const u = s / 11;
+  const dots = [[4, 0], [6, 1], [5, 3], [4, 5], [0, 5], [2, 4], [6, 5], [8, 4], [10, 5], [5, 7], [7, 7], [9, 8], [4, 9], [6, 10], [8, 10], [10, 9], [10, 7]];
+  return (
+    <g fill="currentColor" stroke="none">
+      <rect x={x - u} y={y - u} width={s + u * 2} height={s + u * 2} rx={u} fill="var(--color-paper-50, #fbf9f4)" />
+      {[[0, 0], [8, 0], [0, 8]].map(([a, b]) => (
+        <g key={`${a}-${b}`}>
+          <rect x={x + (a + 0.25) * u} y={y + (b + 0.25) * u} width={u * 2.5} height={u * 2.5} fill="none" stroke="currentColor" strokeWidth={u * 0.5} />
+          <rect x={x + (a + 1) * u} y={y + (b + 1) * u} width={u} height={u} />
+        </g>
+      ))}
+      {dots.map(([a, b]) => (
+        <rect key={`${a}-${b}`} x={x + a * u} y={y + b * u} width={u} height={u} />
+      ))}
+    </g>
+  );
+};
+
 const previews: Record<string, () => React.ReactNode> = {
+  "industry-flyers": () => (
+    <Frame label="Flyer sketch: front with three phones and a QR code, back with features and prices">
+      <Page x={8} />
+      <path d="M8 86V7.5a1.5 1.5 0 0 1 1.5-1.5h65a1.5 1.5 0 0 1 1.5 1.5V86z" fill="currentColor" opacity="0.9" stroke="none" />
+      <path d="M14 14h12" stroke={PAPER} strokeWidth="1.4" />
+      <path d="M14 23h38M14 29h28" stroke={PAPER} strokeWidth="3" />
+      <Phone x={13} y={47} w={16} />
+      <Phone x={55} y={47} w={16} />
+      <Phone x={31.5} y={37} w={21} />
+      <Qr x={14} y={91} s={10} />
+      <path d="M30 94h18" strokeWidth="1.6" />
+      <path d="M30 99h26" strokeWidth="0.8" opacity="0.6" />
+      <Page x={84} />
+      <path d="M90 14h34" strokeWidth="2.4" />
+      <Lines x={90} y={22} w={26} n={5} gap={5} />
+      <Lines x={121} y={22} w={25} n={5} gap={5} />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect x={90 + i * 19.5} y="54" width="17" height="30" rx="1.5" strokeWidth="0.8" fill={i === 1 ? "currentColor" : "none"} />
+          <g stroke={i === 1 ? PAPER : "currentColor"}>
+            <path d={`M${93 + i * 19.5} 60h7`} strokeWidth="0.8" />
+            <path d={`M${93 + i * 19.5} 67h11`} strokeWidth="2" />
+            <path d={`M${93 + i * 19.5} 74h11M${93 + i * 19.5} 78h8`} strokeWidth="0.7" opacity="0.6" />
+          </g>
+        </g>
+      ))}
+      <path d="M90 94h30M90 98h20" strokeWidth="0.8" opacity="0.6" />
+    </Frame>
+  ),
+  "industry-sheet": () => (
+    <Frame label="A3 sheet sketch: every industry app in its own box with a phone and a QR code">
+      <Page x={44} w={72} />
+      <path d="M49 11.5h24" strokeWidth="1.8" />
+      {Array.from({ length: 11 }, (_, i) => {
+        const wide = i === 0;
+        const x = wide || i % 2 ? 48 : 81;
+        const y = wide ? 16 : 32.5 + Math.floor((i - 1) / 2) * 14.4;
+        const dark = i % 4 === 0 || i % 4 === 3;
+        return (
+          <g key={i}>
+            <rect x={x} y={y} width={wide ? 64 : 31} height={wide ? 15 : 12.9} rx="1" strokeWidth="0.6" fill={dark ? "currentColor" : "none"} />
+            <path d={`M${x + 2.5} ${y + 3.5}h${wide ? 18 : 9}`} stroke={dark ? PAPER : "currentColor"} strokeWidth="1.1" />
+            <path d={`M${x + 2.5} ${y + 6.5}h${wide ? 13 : 6.5}`} stroke={dark ? PAPER : "currentColor"} strokeWidth="0.6" opacity="0.6" />
+            <Phone x={x + (wide ? 34 : 14)} y={y + 1.6} w={wide ? 5.7 : 4.7} />
+            <Qr x={x + (wide ? 51 : 22)} y={y + (wide ? 2.8 : 3)} s={wide ? 9.4 : 7} />
+          </g>
+        );
+      })}
+    </Frame>
+  ),
+  "industry-qr-posters": () => (
+    <Frame label="Poster sketch: headline, one phone and a large QR code">
+      <rect x="52" y="8" width="68" height="96" rx="1.5" fill="var(--color-paper-50, #fbf9f4)" transform="rotate(5 86 56)" />
+      <rect x="46" y="6" width="68" height="100" rx="1.5" fill="currentColor" stroke="none" />
+      <g stroke={PAPER}>
+        <path d="M52 14h12" strokeWidth="1.4" />
+        <path d="M52 23h44M52 29.5h32" strokeWidth="3.2" />
+        <path d="M82 80h24" strokeWidth="1.8" />
+        <path d="M82 85h20" strokeWidth="0.8" opacity="0.7" />
+        <path d="M52 99h56" strokeWidth="0.6" opacity="0.6" />
+      </g>
+      <Phone x={52} y={41} w={25} />
+      <Qr x={84} y={49} s={22} />
+    </Frame>
+  ),
   "booklet-pricing": () => <Booklet label="₹ Prices" />,
   "booklet-studio": () => <Booklet label="Studio profile" />,
   "rate-card": () => (
@@ -142,7 +242,16 @@ const previews: Record<string, () => React.ReactNode> = {
   ),
 };
 
+/** For a printable with no sketch of its own yet, so its card is never empty. */
+const PlainPage = () => (
+  <Frame label="Page sketch">
+    <Page />
+    <path d="M52 16h28" strokeWidth="2.4" />
+    <Lines x={52} y={28} w={56} n={14} gap={5} />
+  </Frame>
+);
+
 export function PrintPreview({ id }: { id: string }) {
   const render = previews[id];
-  return <div className="h-full w-full text-graphite">{render ? render() : null}</div>;
+  return <div className="h-full w-full text-graphite">{render ? render() : <PlainPage />}</div>;
 }
