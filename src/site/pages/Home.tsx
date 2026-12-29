@@ -10,7 +10,6 @@ import { brandOf } from "@/lib/content/industry-brands";
 import { ProductCard } from "@/site/components/shop/ShopBits";
 import type { PublicProduct } from "@/lib/shop/types";
 import { ArrowLink, Kicker, Marked, MaskLines, PillLink, Rise, ScrollWords } from "@/site/components/ui/motion-bits";
-import TeamRail, { type RailMember } from "@/site/components/TeamRail";
 import ServicesBoard from "@/site/components/ServicesBoard";
 import WorkSection from "@/site/components/WorkSection";
 import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSection";
@@ -405,7 +404,7 @@ function FinalCta() {
 
 /* ─────────────────────────── page ─────────────────────────── */
 
-export default function Home({ products = [], rates, team, starts }: { products?: PublicProduct[]; rates?: IndustryRates | null; team?: RailMember[]; starts?: Record<string, number> }) {
+export default function Home({ products = [], rates, starts }: { products?: PublicProduct[]; rates?: IndustryRates | null; starts?: Record<string, number> }) {
   return (
     <div className="overflow-x-clip bg-[var(--fm-stone)]">
       <SEO
@@ -431,7 +430,6 @@ export default function Home({ products = [], rates, team, starts }: { products?
       <IndustryIndex rates={rates} />
       <Store products={products} />
       <Process />
-      <TeamRail members={team} />
       <FinalCta />
     </div>
   );
