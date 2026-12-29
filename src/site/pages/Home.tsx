@@ -12,7 +12,7 @@ import type { PublicProduct } from "@/lib/shop/types";
 import { ArrowLink, Kicker, Marked, MaskLines, PillLink, Rise, ScrollWords } from "@/site/components/ui/motion-bits";
 import TeamRail, { type RailMember } from "@/site/components/TeamRail";
 import WorkSection from "@/site/components/WorkSection";
-import SamplesSection from "@/site/components/SamplesSection";
+import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSection";
 
 /*
  * The home page (Nov 2026 redesign). Matte graphite and warm stone with a paper grain, one lime accent, smooth scroll.
@@ -593,6 +593,7 @@ export default function Home({ products = [], rates, team, starts }: { products?
       <Marquee />
       <Services starts={starts} />
       <WorkSection />
+      <OwnProjectsSection />
       <SamplesSection />
       <IndustryIndex rates={rates} />
       <Store products={products} />
