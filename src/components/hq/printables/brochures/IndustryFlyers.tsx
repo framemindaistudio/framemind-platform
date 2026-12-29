@@ -118,10 +118,10 @@ function FlyerFront({ ind, preparedFor, contact, codes, url }: { ind: Industry; 
           <p className="mt-[4mm] max-w-[150mm] text-[11.5pt] leading-snug text-[var(--l-soft)]">{ind.tagline === b.tagline ? `${ind.who}.` : ind.tagline} With your name, logo and colours, live in 3–4 weeks.</p>
           {preparedFor && <p className="mt-[2.5mm] text-[11pt] font-bold">Prepared for {preparedFor}</p>}
           <div className="mb-[7mm] mt-auto flex items-end justify-center gap-[4mm] pt-[6mm]">
-            {[left, middle, right].map(([file, who], i) => (
-              <figure key={file} className="flex flex-col items-center">
-                <PhoneShot app={b.app} file={file} widthMm={i === 1 ? 66 : 52} />
-                <figcaption className="mt-[2.5mm] text-[9.5pt] font-semibold">{who}</figcaption>
+            {[left, middle, right].map((shot, i) => (
+              <figure key={shot[0]} className="flex flex-col items-center">
+                <PhoneShot app={b.app} look={look} shot={shot} widthMm={i === 1 ? 64 : 50} />
+                <figcaption className="mt-[2.5mm] text-[9.5pt] font-semibold">{shot[1]}</figcaption>
               </figure>
             ))}
           </div>
