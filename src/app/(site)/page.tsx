@@ -2,7 +2,6 @@ import Home from "@/site/pages/Home";
 import { publicRateCard } from "@/site/rates";
 import { pageMetadata } from "@/site/seo";
 import { publicShop } from "@/site/shop";
-import { publicTeam } from "@/site/team";
 import { startingPrice } from "@/lib/decks/shared";
 import type { RateCard } from "@/lib/pricebook/types";
 
@@ -16,7 +15,7 @@ export const dynamic = "force-static";
 export const revalidate = 86400;
 
 export default async function Page() {
-  const [shop, card, team] = await Promise.all([publicShop().catch(() => null), publicRateCard().catch(() => null), publicTeam().catch(() => [])]);
+  const [shop, card] = await Promise.all([publicShop().catch(() => null), publicRateCard().catch(() => null)]);
   const products = shop?.products ?? [];
   // ones that can be bought today first, featured ones first among those; four at most
   const picked = [...products]
@@ -25,5 +24,5 @@ export default async function Page() {
     .slice(0, 4);
   // the homepage's "From ₹…" prices, computed from the same rate card the pricing page uses
   const starts = Object.fromEntries(["websites", "brand", "automations"].map((id) => [id, startingPrice(id, card ? ({ services: card.services } as RateCard) : null)]));
-  return <Home products={picked} rates={card?.industries} team={team} starts={starts} />;
+  return <Home products={picked} rates={card?.industries} starts={starts} />;
 }
