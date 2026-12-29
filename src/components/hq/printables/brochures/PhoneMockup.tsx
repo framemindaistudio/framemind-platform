@@ -22,6 +22,8 @@ export const PHONE = {
 /** iPhone screens are 402 points wide. App pictures are 390 x 844 with the demo's own role row (48) at the top. */
 const POINT = PHONE.screen.w / 402;
 const SHOT = { w: 390, h: 844, roles: 48 };
+/** The role row leaves a faint line in the first pixels under it, so this much more is hidden behind the header colour. */
+const TRIM = 3;
 /** What is left above the app once its picture fills the width: 54 points, the strip the island and the clock sit in. */
 const STATUS = PHONE.screen.h - (PHONE.screen.w * (SHOT.h - SHOT.roles)) / SHOT.w;
 
@@ -58,9 +60,9 @@ export function PhoneMockup({ src, widthMm, barColor, crop }: { src: string; wid
         />
         <span className="absolute bg-black" style={{ inset: mm(edge), borderRadius: mm(corner - edge) }} />
         <span className="absolute block overflow-hidden" style={{ left: mm(side), top: mm(top), width: mm(screen.w), height: mm(screen.h), borderRadius: mm(corner - side), background: barColor }}>
-          <span className="absolute inset-x-0 bottom-0 block overflow-hidden" style={{ top: mm(STATUS) }}>
+          <span className="absolute inset-x-0 bottom-0 block overflow-hidden" style={{ top: mm(STATUS + (TRIM * PHONE.screen.w) / SHOT.w) }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" className="absolute left-0 top-0 w-full max-w-none" style={{ transform: `translateY(-${(SHOT.roles / SHOT.h) * 100}%)` }} />
+            <img src={src} alt="" className="absolute left-0 top-0 w-full max-w-none" style={{ transform: `translateY(-${((SHOT.roles + TRIM) / SHOT.h) * 100}%)` }} />
           </span>
           <svg aria-hidden viewBox={`0 0 ${screen.w} ${STATUS}`} className="absolute left-0 top-0 block" style={{ width: mm(screen.w), height: mm(STATUS) }}>
             <text x={12.7} y={midY + 1.02} textAnchor="middle" fontSize={17 * POINT} fontWeight={600} fill={ink} style={{ fontFamily: "Inter, 'Helvetica Neue', Arial, sans-serif", letterSpacing: 0 }}>9:41</text>
