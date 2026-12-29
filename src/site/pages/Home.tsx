@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Bot, Brain, Check, Code2, Globe, LayoutGrid, Palette, Zap } from "lucide-react";
+import { ArrowUpRight, Bot, Code2, Globe, LayoutGrid } from "lucide-react";
 import { Link } from "@/site/router";
 import SEO from "@/site/components/SEO";
 import { INDUSTRIES, tierPrice, type IndustryRates } from "@/lib/content/industries";
@@ -11,6 +11,7 @@ import { ProductCard } from "@/site/components/shop/ShopBits";
 import type { PublicProduct } from "@/lib/shop/types";
 import { ArrowLink, Kicker, Marked, MaskLines, PillLink, Rise, ScrollWords } from "@/site/components/ui/motion-bits";
 import TeamRail, { type RailMember } from "@/site/components/TeamRail";
+import ServicesBoard from "@/site/components/ServicesBoard";
 import WorkSection from "@/site/components/WorkSection";
 import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSection";
 
@@ -24,7 +25,7 @@ import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSec
  *   1. hero: what we build, in one line, with the four things as pills
  *   2. the giant FrameMind wordmark with the logo dropping into it, then the one-team statement
  *   3. a marquee of services
- *   4. services as an orbit: the one in the spotlight explains itself
+ *   4. services: all six on one screen, each tile showing the thing itself (ServicesBoard)
  *   5. the industry apps on a 3D ring
  *   6. the store, with its three real advantages marked
  *   7. how a project runs
@@ -170,174 +171,6 @@ function Marquee() {
         </div>
       </div>
     </div>
-  );
-}
-
-/* ─────────────────────────── 4. services: orbiting spotlight ─────────────────────────── */
-
-/** `price` is the fallback; a service with a `rateId` shows its starting price from HQ's live rate card instead. */
-const SERVICES: { icon: typeof Globe; title: string; rateId?: string; outcome: string; bullets: string[]; price: string; to: string }[] = [
-  {
-    icon: Globe,
-    title: "Websites",
-    rateId: "websites",
-    outcome: "Your business looks credible before you say a word.",
-    bullets: ["Designed from scratch, no templates", "Fast, found on Google, built to get enquiries", "Handed over with training and support"],
-    price: "From ₹25,000",
-    to: "/pricing",
-  },
-  {
-    icon: Palette,
-    title: "Brand systems",
-    rateId: "brand",
-    outcome: "Your brand works without you having to explain it.",
-    bullets: ["Logo, colour and type as one system", "Guidelines your team actually uses", "The same look on every touchpoint"],
-    price: "From ₹15,000",
-    to: "/pricing",
-  },
-  {
-    icon: LayoutGrid,
-    title: "Industry apps",
-    outcome: "Your industry's app, already built, with your name on it.",
-    bullets: [`${INDUSTRIES.length} ready-made apps with live demos`, "Live in 3 to 4 weeks", "One-time setup, then a simple monthly plan"],
-    price: "Monthly plans",
-    to: "/industries",
-  },
-  {
-    icon: Code2,
-    title: "Custom software",
-    outcome: "A tool built exactly for how your business works.",
-    bullets: ["Scoped to what you need, nothing extra", "Clean code and real documentation", "Internal tools to customer platforms"],
-    price: "Custom quote",
-    to: "/pricing",
-  },
-  {
-    icon: Zap,
-    title: "Automations",
-    rateId: "automations",
-    outcome: "Hours back every week, without hiring anyone.",
-    bullets: ["We map the manual work and automate it", "WhatsApp flows, CRM sync, invoices, follow-ups", "Built on the tools that fit you"],
-    price: "From ₹12,000",
-    to: "/pricing",
-  },
-  {
-    icon: Brain,
-    title: "1:1 AI coaching",
-    outcome: "AI fluency built around your work, one coach, every session.",
-    bullets: ["A plan built for your profession", "Online or in person, ages 10 to 60", "Not a course: a coach"],
-    price: "Ask us",
-    to: "/personal-coaching",
-  },
-];
-
-function Services({ starts }: { starts?: Record<string, number> }) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
-  const n = SERVICES.length;
-
-  useEffect(() => {
-    if (paused || reduce) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % n), 4200);
-    return () => clearInterval(id);
-  }, [paused, reduce, n]);
-
-  const svc = SERVICES[active]!;
-  const Icon = svc.icon;
-
-  return (
-    <section className="relative overflow-hidden pb-24 pt-28 md:pb-32 md:pt-40">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Kicker>What we do</Kicker>
-            <MaskLines className="mt-5 text-[clamp(2.4rem,5.6vw,5.2rem)] font-normal leading-[0.98] tracking-[-0.045em]" lines={["Everything your business", <>needs, <span className="text-[#64635d]">under one roof.</span></>]} />
-          </div>
-          <ArrowLink to="/pricing">All services and prices</ArrowLink>
-        </div>
-
-        <div className="mt-14 grid items-center gap-10 lg:mt-20 lg:grid-cols-[1.1fr_1fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          {/* the orbit */}
-          <div className="relative mx-auto aspect-square w-full max-w-[540px]">
-            <div className="absolute inset-[6%] rounded-full border border-[#1b1b19]/12" />
-            <div className="absolute inset-[24%] rounded-full border border-dashed border-[#1b1b19]/15" />
-            <motion.div className="absolute inset-0" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 90, ease: "linear", repeat: Infinity }} style={{ rotate: 0 }}>
-              {SERVICES.map((s, i) => {
-                const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-                const SIcon = s.icon;
-                const on = i === active;
-                return (
-                  <div key={s.title} className="absolute" style={{ left: `${50 + 44 * Math.cos(a)}%`, top: `${50 + 44 * Math.sin(a)}%`, transform: "translate(-50%,-50%)" }}>
-                    <motion.button
-                      type="button"
-                      onClick={() => setActive(i)}
-                      aria-pressed={on}
-                      aria-label={s.title}
-                      animate={reduce ? undefined : { rotate: -360 }}
-                      transition={{ duration: 90, ease: "linear", repeat: Infinity }}
-                      className={`flex h-14 w-14 items-center justify-center rounded-full border transition-[background-color,box-shadow,color,border-color] duration-500 sm:h-16 sm:w-16 ${
-                        on ? "border-transparent bg-[#171716] text-[var(--fm-lime)] shadow-[0_0_0_6px_rgba(200,241,53,0.35),0_18px_30px_-10px_rgba(0,0,0,0.45)]" : "border-[#1b1b19]/15 bg-[#f3f2ee] text-[#1b1b19] hover:border-[#1b1b19]/40"
-                      }`}
-                    >
-                      <SIcon size={22} />
-                    </motion.button>
-                  </div>
-                );
-              })}
-            </motion.div>
-            {/* centre panel */}
-            <div className="absolute inset-[27%] flex flex-col items-center justify-center rounded-full bg-[#171716] text-center text-[#eceae4] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),0_30px_60px_-25px_rgba(0,0,0,0.6)]">
-              <AnimatePresence mode="wait">
-                <motion.div key={active} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, ease: EASE }} className="px-4">
-                  <Icon size={22} className="mx-auto text-[var(--fm-lime)]" />
-                  <p className="mt-2 text-[clamp(1.1rem,2.4vw,1.6rem)] leading-tight tracking-[-0.02em]">{svc.title}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a9890]">
-                    {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* the detail of the one in the spotlight */}
-          <div className="min-h-[300px]">
-            <AnimatePresence mode="wait">
-              <motion.div key={active} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.5, ease: EASE }}>
-                <p className="text-[clamp(1.7rem,3vw,2.6rem)] leading-[1.1] tracking-[-0.03em]">{svc.outcome}</p>
-                <ul className="mt-7 space-y-3 border-t border-[#1b1b19]/12 pt-6">
-                  {svc.bullets.map((b) => (
-                    <li key={b} className="flex gap-3 text-[15px] text-[#3f3e3a]">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#171716] text-[var(--fm-lime)]">
-                        <Check size={12} />
-                      </span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8 flex flex-wrap items-center gap-5">
-                  <PillLink to={svc.to} tone="ink">
-                    {svc.rateId && starts?.[svc.rateId] ? `From ${inr(starts[svc.rateId])}` : svc.price}
-                  </PillLink>
-                  <div className="flex gap-1.5" role="tablist" aria-label="Services">
-                    {SERVICES.map((s, i) => (
-                      <button
-                        key={s.title}
-                        type="button"
-                        role="tab"
-                        aria-selected={i === active}
-                        aria-label={s.title}
-                        onClick={() => setActive(i)}
-                        className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-8 bg-[#171716]" : "w-3 bg-[#1b1b19]/20"}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -591,7 +424,7 @@ export default function Home({ products = [], rates, team, starts }: { products?
       <Hero />
       <Wordmark />
       <Marquee />
-      <Services starts={starts} />
+      <ServicesBoard starts={starts} />
       <WorkSection />
       <OwnProjectsSection />
       <SamplesSection />
