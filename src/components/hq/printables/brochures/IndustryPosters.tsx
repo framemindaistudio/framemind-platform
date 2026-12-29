@@ -9,6 +9,7 @@ import { brandOf } from "@/lib/content/industry-brands";
 import { site } from "@/lib/site";
 import { Wordmark } from "../PrintBits";
 import type { Q } from "../util";
+import { PHONE } from "./PhoneMockup";
 import { LookBackdrop, LookFonts, LookName, PhoneShot, QrTile, lookOf, lookVars } from "./looks";
 
 /**
@@ -75,8 +76,8 @@ export function IndustryPosters({ q }: { q: Q }) {
                       <p className="text-[8.5pt] font-semibold leading-snug">{ind.name}</p>
                     </div>
                     <div className="flex shrink-0 gap-[4mm] self-end">
-                      {(wide ? look.shots : [look.shots[1]]).map(([file]) => (
-                        <PhoneShot key={file} app={brandOf(ind.id).app} file={file} widthMm={31} crop={1.52} />
+                      {(wide ? look.shots : [look.shots[1]]).map((shot) => (
+                        <PhoneShot key={shot[0]} app={brandOf(ind.id).app} look={look} shot={shot} widthMm={32} crop={106} />
                       ))}
                     </div>
                     <div className="flex shrink-0 flex-col items-center justify-center">
@@ -112,12 +113,13 @@ export function IndustryPosters({ q }: { q: Q }) {
                 <LookName ind={ind} mm={16} />
                 <h1 className="print-head mt-[11mm]" style={{ fontSize: `calc(${b.tagline.length > 45 ? 38 : 50}pt * var(--l-scale))` }}>{b.tagline}</h1>
                 <div className="mt-auto flex items-center justify-between gap-[8mm] pb-[9mm] pt-[9mm]">
-                  <PhoneShot app={b.app} file={look.shots[1][0]} widthMm={82} />
+                  {/* the real size of the phone, so a poster on a wall shows the app as it is in the hand */}
+                  <PhoneShot app={b.app} look={look} shot={look.shots[1]} widthMm={PHONE.w} />
                   <div className="w-[84mm]">
                     <span className={`block w-fit rounded-[4mm] ${look.cloth ? "border-[0.6mm] border-[var(--l-deep)]" : ""}`}><QrTile svg={qrs[urlOf(ind)] ?? ""} mm={84} /></span>
                     <p className="print-head mt-[6mm]" style={{ fontSize: "calc(23pt * var(--l-scale))" }}>Scan to try {b.name}</p>
                     <p className="mt-[2.5mm] text-[12pt] leading-snug text-[var(--l-soft)]">{ind.demoUrl ? "The live demo, on your own phone. Sample data, every role." : "See what it does and book a demo."}</p>
-                    <p className="mt-[5mm] text-[11pt] font-bold">{web}/industries/{ind.slug}</p>
+                    <p className="mt-[5mm] text-[11pt] font-bold">{web}<wbr />/industries/{ind.slug}</p>
                   </div>
                 </div>
                 <p className="border-t border-current pt-[3.5mm] text-[10.5pt] font-semibold">Your app, with your name, logo and colours. {ind.name}.</p>
