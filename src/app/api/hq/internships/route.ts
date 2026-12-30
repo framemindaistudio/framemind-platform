@@ -3,12 +3,12 @@ import { apiEditor, apiUser } from "@/lib/hq/auth";
 import { apiError } from "@/lib/hq/api";
 import { LEADERSHIP } from "@/lib/hq/roles";
 import { DevError, GitHubError } from "@/lib/dev/server";
-import { allInternships, answerHandIn, openStage } from "@/lib/internship/server";
+import { allInternships, answerDiary, answerHandIn, openStage } from "@/lib/internship/server";
 
 /** Opening a project writes its repository's documents one by one. */
 export const maxDuration = 120;
 
-/** Founder and admin: every internship · POST { action } → open (a project) | answer (a to-do handed in without code). */
+/** Founder and admin: every internship · POST { action } → open (a project) | answer (a to-do handed in without code) | diary (approve entries, or send one back). */
 export async function GET() {
   const { error } = await apiUser(LEADERSHIP);
   if (error) return error;
@@ -27,6 +27,7 @@ export async function POST(req: Request) {
     let result: object = {};
     if (b.action === "open") result = await openStage(String(b.internship ?? ""), Number(b.stage), user);
     else if (b.action === "answer") await answerHandIn(String(b.task ?? ""), b.ok === true, String(b.comment ?? ""), user);
+    else if (b.action === "diary") await answerDiary(String(b.internship ?? ""), Array.isArray(b.ids) ? [...new Set(b.ids.map(String))] : [], b.ok === true, String(b.comment ?? ""), user);
     else return NextResponse.json({ error: "Unknown action" }, { status: 400 });
     return NextResponse.json({ ...result, internships: await allInternships() });
   } catch (e) {

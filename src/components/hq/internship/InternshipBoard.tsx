@@ -9,7 +9,9 @@ import { Field, Input, Textarea } from "@/components/ui/form";
 import { Panel } from "@/components/hq/ui";
 import { Notice } from "@/components/hq/sales/bits";
 import { DevStatusBadge, DevTaskDrawer, type Rec, type RepoInfo } from "@/components/hq/dev/DevTask";
+import type { DiaryEntry } from "@/lib/internship/diary";
 import { cn, formatDate } from "@/lib/utils";
+import { Diary } from "./Diary";
 
 export interface StageView {
   n: number;
@@ -39,6 +41,7 @@ export interface Internship {
   total: number;
   today: string;
   githubUsername: string;
+  diary: DiaryEntry[];
   stages: StageView[];
 }
 type Review = { by: string; decision: string; at: string; comment?: string };
@@ -137,6 +140,8 @@ export function InternshipBoard({ data, founder = false, act, reload }: { data: 
           )}
         </Panel>
       </div>
+
+      <Diary data={data} founder={founder} act={act} reload={reload} />
 
       <section aria-label="Roadmap" className="space-y-3">
         {data.stages.map((st) => {

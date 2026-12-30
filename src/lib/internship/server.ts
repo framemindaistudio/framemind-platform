@@ -1,9 +1,10 @@
 import "server-only";
-import { getRecord, listRecords, upsertRecord } from "@/lib/hq/records";
+import { getRecord, listRecords, mutateCollection, upsertRecord } from "@/lib/hq/records";
 import type { BaseRecord } from "@/lib/hq/collections";
 import type { SessionUser } from "@/lib/hq/roles";
 import { DevError, setupRepo } from "@/lib/dev/server";
 import { addCollaborator, createBranch, githubUserExists, type Repo } from "@/lib/dev/github";
+import { cleanEntry, entryProblem, forDownload, needsApproval, type DiaryEntry } from "./diary";
 import { dayOf, githubLogin, handInProblem, safeLink, startProblem, todayInIndia, type Stage } from "./rules";
 
 /*
@@ -24,8 +25,10 @@ const ev = (by: string, action: string, note?: string) => ({ at: now(), by, acti
 const TODO_KEYS = ["id", "title", "taskKey", "projectId", "dueDate", "description", "acceptance", "devStatus", "status", "assigneeId", "assignee", "branch", "startedAt", "plain", "noAi", "review", "handIn", "pr", "checks", "reviews", "commits", "lastCommit", "previewUrl", "devHistory"];
 const pick = (r: Rec, keys: string[]) => Object.fromEntries(keys.filter((k) => r[k] !== undefined).map((k) => [k, r[k]])) as Rec;
 
+const DIARY_KEYS = ["id", "internshipId", "date", "kind", "hours", "summary", "links", "skills", "learnings", "blockers", "status", "needsApproval", "comment", "approvedBy", "downloadedAt"];
+
 async function view(i: Rec) {
-  const [projects, tasks, team] = await Promise.all([listRecords("projects"), listRecords("tasks"), listRecords("team")]);
+  const [projects, tasks, team, diary] = await Promise.all([listRecords("projects"), listRecords("tasks"), listRecords("team"), listRecords("diaryEntries")]);
   const person = team.find((m) => m.id === s(i.teamId));
   const mine = tasks.filter((t) => s(t.internshipId) === i.id);
   return {
@@ -39,6 +42,10 @@ async function view(i: Rec) {
     ...dayOf(s(i.startDate), s(i.endDate), todayInIndia()),
     today: todayInIndia(),
     githubUsername: s(person?.githubUsername),
+    diary: diary
+      .filter((d) => s(d.internshipId) === i.id)
+      .sort((a, b) => s(b.date).localeCompare(s(a.date)))
+      .map((d) => pick(d, DIARY_KEYS) as unknown as DiaryEntry),
     stages: stagesOf(i).map((st) => {
       const p = projects.find((x) => x.id === st.projectId);
       return {
@@ -133,7 +140,101 @@ export async function saveGithub(user: SessionUser, input: string) {
   return { failed: await invite(i, login) };
 }
 
+/* ───────────────────────────── diary ───────────────────────────── */
+
+type Entry = DiaryEntry & Rec;
+/** One entry per internship and day: the ID is made from both, so saving a day twice updates the same entry. */
+const entryId = (internshipId: string, date: string) => `dia_${internshipId}_${date}`;
+
+/** Change diary entries in one commit. The rules run on the latest copy, inside the retry, so two people can't cross. */
+const changeDiary = (change: (list: Entry[]) => Entry[], message: string, by: string) => mutateCollection<Entry>("diaryEntries", change, message, by);
+
+/** The intern writes or corrects a day. Only their own text is taken from the browser; every mark is set here. */
+export async function saveEntry(user: SessionUser, raw: Record<string, unknown>) {
+  const i = await mine(user);
+  const { entry, badLinks } = cleanEntry(raw);
+  if (badLinks.length) throw new DevError(`This link doesn't work: ${badLinks[0].slice(0, 80)}. Links start with https://`);
+  const today = todayInIndia();
+  const id = entryId(i.id, entry.date);
+  await changeDiary(
+    (list) => {
+      const at = list.findIndex((e) => e.id === id);
+      const old = at < 0 ? null : list[at];
+      const problem = entryProblem(entry, { start: s(i.startDate), end: s(i.endDate), today }, old);
+      if (problem) throw new DevError(problem, old?.status === "approved" ? 409 : 400);
+      const saved = {
+        ...entry,
+        id,
+        internshipId: i.id,
+        status: "saved",
+        needsApproval: needsApproval(entry.date, today, old),
+        createdAt: old?.createdAt ?? now(),
+        createdBy: old?.createdBy ?? user.name,
+        updatedAt: now(),
+        updatedBy: user.name,
+      } as Entry;
+      if (old) list[at] = saved;
+      else list.push(saved);
+      return list;
+    },
+    `Diary: ${entry.date}`,
+    user.name,
+  );
+}
+
+/** The intern removes a day written by mistake: only before it was approved, sent back or downloaded. */
+export async function removeEntry(user: SessionUser, date: string) {
+  const i = await mine(user);
+  const id = entryId(i.id, date);
+  await changeDiary(
+    (list) => {
+      const e = list.find((x) => x.id === id);
+      if (!e) throw new DevError("There is no entry for that day.", 404);
+      if (e.status !== "saved" || e.downloadedAt) throw new DevError("This entry can't be removed any more. Ask the founder.", 409);
+      return list.filter((x) => x.id !== id);
+    },
+    `Diary: removed ${date}`,
+    user.name,
+  );
+}
+
+/** The intern's entries for the Excel file. They are marked as downloaded, so "new" means new next time. */
+export async function downloadDiary(user: SessionUser, want: { onlyNew?: boolean; from?: string; to?: string }): Promise<DiaryEntry[]> {
+  const i = await mine(user);
+  const own = (list: Entry[]) => forDownload(list.filter((e) => e.internshipId === i.id), want);
+  if (!own(await listRecords<Entry>("diaryEntries")).length) throw new DevError(want.onlyNew ? "There are no new entries to download." : "There are no finished entries between those dates.", 409);
+  let picked: DiaryEntry[] = [];
+  await changeDiary(
+    (list) => {
+      picked = own(list);
+      const ids = new Set(picked.map((e) => e.id));
+      return list.map((e) => (ids.has(e.id) ? { ...e, downloadedAt: now() } : e));
+    },
+    `Diary: downloaded by ${user.name}`,
+    user.name,
+  );
+  return picked.map((e) => pick(e as Entry, DIARY_KEYS) as unknown as DiaryEntry);
+}
+
 /* ───────────────────────────── founder ───────────────────────────── */
+
+/** The founder approves entries, or sends one back with a comment. */
+export async function answerDiary(internshipId: string, ids: string[], ok: boolean, comment: string, user: SessionUser) {
+  const text = comment.trim().slice(0, 1000);
+  if (!ids.length) throw new DevError("Choose an entry first.");
+  if (!ok && !text) throw new DevError("Say what needs changing.");
+  await changeDiary(
+    (list) => {
+      const want = new Set(ids);
+      const found = list.filter((e) => want.has(e.id) && e.internshipId === internshipId);
+      if (found.length !== want.size) throw new DevError("Diary entry not found. Reload the page.", 404);
+      if (ok && found.some((e) => e.status === "changes")) throw new DevError("An entry is still being corrected. Reload the page.", 409);
+      return list.map((e) => (found.includes(e) ? { ...e, status: ok ? "approved" : "changes", comment: ok ? "" : text, approvedBy: ok ? user.name : "", updatedAt: now(), updatedBy: user.name } : e)) as Entry[];
+    },
+    `Diary: ${ok ? "approved" : "sent back"} ${ids.length} ${ids.length === 1 ? "entry" : "entries"}`,
+    user.name,
+  );
+}
 
 /** Open a stage: create its repository (or reconnect it), refresh its documents and invite the intern. Safe to repeat. */
 export async function openStage(internshipId: string, n: number, user: SessionUser) {
