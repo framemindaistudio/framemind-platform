@@ -12,10 +12,13 @@ import { ClientHasInvoices, deleteClient } from "@/lib/hq/client-delete";
 import { autoPortalOnPayment } from "@/lib/portal/invite";
 import { ensurePayrollExpense } from "@/lib/hq/payroll-expense";
 
+/** Collections whose records can belong to an internship. */
+const INTERNSHIP_MARKED = ["projects", "tasks"];
+
 type Ctx = { params: Promise<{ name: string }> };
 
 /** GET /api/hq/collections/:name → { records, store } */
-export async function GET(_req: Request, ctx: Ctx) {
+export async function GET(req: Request, ctx: Ctx) {
   const { name } = await ctx.params;
   const def = getCollection(name);
   if (!def) return NextResponse.json({ error: "Unknown collection" }, { status: 404 });
@@ -23,6 +26,9 @@ export async function GET(_req: Request, ctx: Ctx) {
   if (error) return error;
   try {
     let records = await listRecords(name);
+    // internship projects and to-dos live on the Internships page, so they never count as client work, delivery or
+    // income; only the leadership's backup download (?export=1) includes them
+    if (INTERNSHIP_MARKED.includes(name) && !(can(user, LEADERSHIP) && new URL(req.url).searchParams.has("export"))) records = records.filter((r) => !r.internshipId);
     // pay details stay with leadership, and amounts with the roles that see Finance, even where the rest of the record is open
     // …and the shared interns login gets neither contact numbers and internal notes nor the records nobody chose to show it
     const shared = def.internsOnlyIf;

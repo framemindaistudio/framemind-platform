@@ -8,6 +8,7 @@
 
 import { CLAUDE_BUILD_WORKFLOW, CLAUDE_PLAN_WORKFLOW, CLAUDE_REVIEW_WORKFLOW } from "./workflows";
 import { claudeOnGitHub } from "./mode";
+import { internshipDocs } from "./internship-docs";
 
 type Rec = Record<string, unknown>;
 const s = (v: unknown) => (v === undefined || v === null ? "" : String(v)).trim();
@@ -259,6 +260,13 @@ ${field("Organisation", s(sub.company) || s(client?.name))}${field("About", sub.
 }
 
 export function repoFiles(input: DocInput): { path: string; content: string; owned: boolean }[] {
+  if (s(input.project.internshipId))
+    return [
+      ...internshipDocs(input),
+      { path: "docs/Tasks.md", content: tasksMd(input), owned: true },
+      { path: ".github/workflows/ci.yml", content: CI_WORKFLOW, owned: true },
+      { path: ".github/pull_request_template.md", content: PR_TEMPLATE, owned: false },
+    ];
   const claude = claudeOnGitHub();
   return [
     { path: "docs/FOUNDER_SUMMARY.md", content: founderSummary(input), owned: true },

@@ -1,7 +1,7 @@
 import "server-only";
 import crypto from "node:crypto";
 import { store, StoreConflictError } from "@/lib/store";
-import { ALL, MANAGED_ROLES, type Role, type SessionUser } from "./roles";
+import { EVERY_ROLE, MANAGED_ROLES, type Role, type SessionUser } from "./roles";
 
 /**
  * HQ logins that the founders manage inside HQ (Settings → Logins), next to the built-in ones in the HQ_USERS
@@ -103,7 +103,7 @@ const CACHE_MS = 20_000;
 
 function clean(list: unknown): StoredAccount[] {
   if (!Array.isArray(list)) return [];
-  return list.filter((a): a is StoredAccount => !!a && typeof a.username === "string" && typeof a.password === "string" && (a.builtInOverride || ALL.includes(a.role)));
+  return list.filter((a): a is StoredAccount => !!a && typeof a.username === "string" && typeof a.password === "string" && (a.builtInOverride || EVERY_ROLE.includes(a.role)));
 }
 
 /** The managed accounts. On a read failure the last good copy is used (or none), so HQ_USERS logins always work. */

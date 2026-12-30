@@ -1,4 +1,4 @@
-import { ALL, DELIVERY_SIDE, LEADERSHIP, MEDIA_SIDE, OPS, SALES_SIDE, STAFF, type Role } from "./roles";
+import { ALL, DELIVERY_SIDE, EVERY_ROLE, LEADERSHIP, MEDIA_SIDE, OPS, SALES_SIDE, STAFF, type Role } from "./roles";
 
 export interface HqNavItem {
   label: string;
@@ -19,6 +19,7 @@ export const hqNav: HqNavGroup[] = [
     title: "Overview",
     items: [
       { label: "Command Center", href: "/hq", icon: "LayoutDashboard", roles: ALL, description: "Pipeline, projects, cash and what's next" },
+      { label: "My Internship", href: "/hq/my-internship", icon: "GraduationCap", roles: ["intern"], description: "Roadmap, to-dos, repositories and feedback" },
       { label: "Tasks", href: "/hq/tasks", icon: "ListChecks", roles: ALL, description: "Shared to-do board" },
       { label: "My Incentives", href: "/hq/my-incentives", icon: "Trophy", roles: STAFF, description: "Your leads, commission and bonus statements, reviews" },
       { label: "Activity Log", href: "/hq/activity", icon: "History", roles: LEADERSHIP, description: "Every change, who made it, when" },
@@ -63,6 +64,7 @@ export const hqNav: HqNavGroup[] = [
       { label: "Rate Card", href: "/hq/prices", icon: "BadgeIndianRupee", roles: OPS, description: "Every service, option and price the studio quotes" },
       { label: "Team & Payroll", href: "/hq/team", icon: "Users", roles: STAFF, description: "People, salaries, freelance pay, payslips" },
       { label: "Team Incentives", href: "/hq/incentives", icon: "HandCoins", roles: LEADERSHIP, description: "Quarterly bonus, 5% commission, payouts, reviews" },
+      { label: "Internships", href: "/hq/internships", icon: "GraduationCap", roles: LEADERSHIP, description: "Each intern's roadmap, monthly projects and repositories" },
       { label: "Business Planner", href: "/hq/planner", icon: "Calculator", roles: OPS, description: "Monthly costs, targets, revenue streams" },
     ],
   },
@@ -81,8 +83,8 @@ export const hqNav: HqNavGroup[] = [
     title: "Knowledge",
     items: [
       { label: "Presentations", href: "/hq/presentations", icon: "Presentation", roles: ALL, description: "Studio pitch, Vritta and coaching decks" },
-      { label: "Operations Library", href: "/hq/docs", icon: "FolderOpen", roles: ALL, description: "SOPs, playbooks, policies — versioned" },
-      { label: "Brand Kit", href: "/hq/brand", icon: "Palette", roles: ALL, description: "4K logo and icon, colours and type" },
+      { label: "Operations Library", href: "/hq/docs", icon: "FolderOpen", roles: EVERY_ROLE, description: "SOPs, playbooks, policies — versioned" },
+      { label: "Brand Kit", href: "/hq/brand", icon: "Palette", roles: EVERY_ROLE, description: "4K logo and icon, colours and type" },
       { label: "Printables", href: "/hq/printables", icon: "Printer", roles: ALL, description: "Letterhead, cards, ID cards, forms, brochures" },
       { label: "File Vault", href: "/hq/files", icon: "Archive", roles: STAFF, description: "Receipts, signed papers, assets" },
     ],

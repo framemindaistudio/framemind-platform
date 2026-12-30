@@ -3,7 +3,7 @@ import { apiEditor, apiUser } from "@/lib/hq/auth";
 import { canReadPath } from "@/lib/hq/access";
 import { apiError } from "@/lib/hq/api";
 import { store } from "@/lib/store";
-import { ALL, LEADERSHIP, OPS_MEDIA } from "@/lib/hq/roles";
+import { EVERY_ROLE, LEADERSHIP, OPS_MEDIA } from "@/lib/hq/roles";
 
 const TEXT_EXT = /\.(md|markdown|txt|csv|json)$/i;
 
@@ -14,7 +14,7 @@ const TEXT_EXT = /\.(md|markdown|txt|csv|json)$/i;
  * DELETE ?path=...              → delete file
  */
 export async function GET(req: Request) {
-  const { user, error } = await apiUser(ALL);
+  const { user, error } = await apiUser(EVERY_ROLE);
   if (error) return error;
   const url = new URL(req.url);
   const denied = () => NextResponse.json({ error: "You don't have access to this" }, { status: 403 });

@@ -53,7 +53,7 @@ async function loadAll(defs: CollectionDef[], onProgress: (done: number) => void
     while (next < defs.length) {
       const d = defs[next++];
       try {
-        const j = await api<{ records: BaseRecord[] }>(`/api/hq/collections/${d.name}`);
+        const j = await api<{ records: BaseRecord[] }>(`/api/hq/collections/${d.name}?export=1`);
         out[d.name] = j.records;
       } catch {
         failed.push(d.label);

@@ -1,5 +1,5 @@
 import { readAccounts } from "./accounts";
-import { ALL, type Role, type SessionUser } from "./roles";
+import { EVERY_ROLE, type Role, type SessionUser } from "./roles";
 import { passwordStamp, type Session } from "./session";
 
 /** Shared by proxy.ts and server code. */
@@ -23,7 +23,7 @@ export function configuredUsers(): ConfiguredUser[] {
     const arr = JSON.parse(raw);
     if (!Array.isArray(arr)) return [];
     return arr
-      .filter((u) => u && u.username && u.password && ALL.includes(u.role))
+      .filter((u) => u && u.username && u.password && EVERY_ROLE.includes(u.role))
       .map((u) => ({ username: String(u.username).toLowerCase(), name: String(u.name || u.username), role: u.role as Role, password: String(u.password), builtIn: true }));
   } catch {
     return [];

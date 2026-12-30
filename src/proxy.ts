@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/hq/session";
 import { EDITORS, VIEW_ONLY_MESSAGE } from "@/lib/hq/roles";
 import { liveUser } from "@/lib/hq/users";
+import { INTERN_HOME, internMayOpen } from "@/lib/hq/access";
 
 /**
  * Two websites, one deployment:
@@ -18,6 +19,8 @@ const OWN_PASSWORD_API = "/api/hq/account/password";
 const OWN_INCENTIVES_API = "/api/hq/incentives/me";
 /** Everyone may open the PR for their own task and review as a code reviewer (the route checks the rest). */
 const OWN_DEV_API = "/api/hq/dev/me";
+/** A project intern may start and hand in their own to-dos (the route checks the rest). */
+const OWN_INTERNSHIP_API = "/api/hq/internship";
 /** All a login with a one-time password may reach until it chooses its own. */
 const FIRST_SIGN_IN_PATHS = ["/hq/account", OWN_PASSWORD_API, "/api/hq/me"];
 
@@ -46,7 +49,12 @@ export async function proxy(req: NextRequest) {
       url.search = "?first=1";
       return NextResponse.redirect(url);
     }
-    if (isHqApi && !["GET", "HEAD", "OPTIONS"].includes(req.method) && !EDITORS.includes(user.role) && pathname !== OWN_PASSWORD_API && pathname !== OWN_INCENTIVES_API && pathname !== OWN_DEV_API) {
+    // a project intern reaches only the pages and APIs on their list, whatever the page itself checks
+    if (user.role === "intern" && !internMayOpen(pathname)) {
+      if (isHqApi) return NextResponse.json({ error: "You don't have access to this" }, { status: 403 });
+      return NextResponse.redirect(new URL(INTERN_HOME, req.url));
+    }
+    if (isHqApi && !["GET", "HEAD", "OPTIONS"].includes(req.method) && !EDITORS.includes(user.role) && pathname !== OWN_PASSWORD_API && pathname !== OWN_INCENTIVES_API && pathname !== OWN_DEV_API && pathname !== OWN_INTERNSHIP_API) {
       return NextResponse.json({ error: VIEW_ONLY_MESSAGE, viewOnly: true }, { status: 403 });
     }
     const res = NextResponse.next();

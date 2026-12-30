@@ -1,5 +1,5 @@
 /** HQ access roles. Configure the founders' own logins in the HQ_USERS env var (see .env.example). */
-export type Role = "founder" | "admin" | "ops" | "studio" | "media" | "viewer";
+export type Role = "founder" | "admin" | "ops" | "studio" | "media" | "viewer" | "intern";
 
 export const roleLabels: Record<Role, string> = {
   founder: "Founder",
@@ -8,6 +8,7 @@ export const roleLabels: Record<Role, string> = {
   studio: "Studio (design · dev · coaching)",
   media: "Media (photo · video · social)",
   viewer: "Intern (view only)",
+  intern: "Project intern",
 };
 
 /*
@@ -18,6 +19,10 @@ export const roleLabels: Record<Role, string> = {
  * "viewer" is the shared interns login. It sees the delivery and learning side only: projects (without amounts),
  * production, certificates, feedback, the playbooks and printables. Nothing about sales, money, people, private
  * files, settings or the activity log.
+ * "intern" is one person's own login for a project internship. It opens My Internship, the brand kit and the design and
+ * development playbooks, and nothing else: no client, project list, money or people. internMayOpen in access.ts is the
+ * complete list of what it can reach, checked in proxy.ts before any page or API runs. It is left out of ALL on purpose,
+ * so a new module is closed to interns until someone opens it.
  */
 export const LEADERSHIP: Role[] = ["founder", "admin"];
 export const OPS: Role[] = ["founder", "admin", "ops"];
@@ -26,6 +31,8 @@ export const OPS_STUDIO: Role[] = ["founder", "admin", "ops", "studio"];
 /** Everyone with a job in the studio — not the interns login. */
 export const STAFF: Role[] = ["founder", "admin", "ops", "studio", "media"];
 export const ALL: Role[] = ["founder", "admin", "ops", "studio", "media", "viewer"];
+/** Every role that exists, project interns included: for checking that a role is real, and the few pages open to them. */
+export const EVERY_ROLE: Role[] = [...ALL, "intern"];
 /** Production, content plan, feedback and testimonials: the media side, plus interns. */
 export const MEDIA_SIDE: Role[] = ["founder", "admin", "ops", "media", "viewer"];
 /** Coaching and certificates: the studio side, plus interns. */
@@ -40,10 +47,11 @@ export const SALES_SIDE: Role[] = ["founder", "admin", "ops", "studio", "media"]
 export const EDITORS: Role[] = ["founder", "admin"];
 
 /** The roles a founder may give from Settings → Logins. Founder logins stay in HQ_USERS. */
-export const MANAGED_ROLES: Role[] = ["viewer", "studio", "media", "ops", "admin"];
+export const MANAGED_ROLES: Role[] = ["intern", "viewer", "studio", "media", "ops", "admin"];
 
 /** One line on each role a founder may give, for the Logins panel. */
 export const ROLE_HELP: Partial<Record<Role, string>> = {
+  intern: "For an intern with their own projects. My Internship (roadmap, to-dos, repositories, feedback), brand kit and the design and development playbooks. Nothing about clients, money or other people.",
   viewer: "For interns. Projects (no amounts), production, coaching, certificates, playbooks, presentations and printables. View and print only.",
   studio: "For designers, developers and coaches. Projects, coaching, clients and quotes, gear, the team list (no pay), playbooks and certificates. View and print only.",
   media: "For photographers, editors and social. Clients and quotes, projects, shoots, Production and Social Studio, feedback, gear. View and print only.",
