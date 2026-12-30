@@ -10,7 +10,7 @@ export function internshipDocs({ project, repoUrl }: DocInput): { path: string; 
   const title = s(project.title);
   return [
     { path: "docs/Brief.md", owned: true, content: `# Brief: ${title}\n\n> Set by the founder in FrameMind HQ. HQ rewrites this file; don't edit it here.\n\n${s(project.brief)}\n` },
-    { path: "docs/Research.md", owned: false, content: `# Research: ${title}\n\n## What I studied\n\n## People I spoke to\n<!-- No names or phone numbers. "Hall owner, Gadag" is enough. -->\n\n## What I learned\n\n## The user and their main tasks\n` },
+    { path: "docs/Research.md", owned: false, content: `# Research: ${title}\n\n## What I studied\n\n## People I spoke to\n<!-- No names or phone numbers. "A customer, Hubballi" is enough. -->\n\n## What I learned\n\n## The user and their main tasks\n` },
     { path: "docs/Design.md", owned: false, content: `# Design: ${title}\n\n- **Figma file:** \n- **Prototype:** \n\n## Type\n\n## Colour\n\n## Spacing\n\n## Decisions\n<!-- What I chose, what I rejected, and why. Export key screens into docs/screens/. -->\n` },
     { path: "docs/Case-Study.md", owned: false, content: `# Case study: ${title}\n\n## The problem\n\n## What I found\n\n## What I designed, and why\n\n## What testing changed\n\n## Result\n<!-- Only results you measured. -->\n\n## What I'd do differently\n` },
     {
@@ -20,7 +20,7 @@ export function internshipDocs({ project, repoUrl }: DocInput): { path: string; 
 
 - Press **Start** on a to-do in FrameMind HQ (My Internship). HQ makes its branch. Work only on that branch.
 - Never push to \`main\`. It is the live site, and the founder merges to it from HQ.
-- Start every commit message with the to-do's ID, for example \`WH-104: Add the home page wireframe\`.
+- Start every commit message with the to-do's ID, for example \`MT-104: Add the home page wireframe\`.
 - Research and design work goes into \`docs/\` the same way: notes, exported screens and the Figma link.
 - When everything under "Acceptance criteria" is true, open the pull request from HQ. Say what changed, why, and how to test it.
 - No passwords, API keys, \`.env\` files, client information, or real people's names and phone numbers.

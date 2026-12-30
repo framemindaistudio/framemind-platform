@@ -38,7 +38,6 @@ export function MyInternship() {
       ) : (
         <div className="space-y-5">
           {!data.githubUsername && <GithubForm onSaved={setData} />}
-          <Notice>The VTU diary opens on this page soon. Until then, write a short note each working day: what you did, hours, what you learned and any problems.</Notice>
           <InternshipBoard data={data} act={act} reload={load} />
         </div>
       )}
