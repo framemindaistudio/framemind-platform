@@ -884,6 +884,28 @@ export const collections: CollectionDef[] = [
     ],
   },
   {
+    name: "internships",
+    label: "Internships",
+    singular: "Internship",
+    description: "Each project intern's dates and monthly projects. Changes go through HQ → Internships.",
+    icon: "GraduationCap",
+    titleField: "title",
+    sortField: "startDate",
+    sortDir: "desc",
+    idPrefix: "int",
+    read: LEADERSHIP,
+    write: LEADERSHIP,
+    managed: true,
+    fields: [
+      { key: "title", label: "Internship", type: "text", required: true, table: true },
+      { key: "teamId", label: "Intern", type: "ref", ref: "team", required: true, table: true },
+      { key: "mentor", label: "Mentor", type: "text" },
+      { key: "startDate", label: "First day", type: "date", required: true, table: true },
+      { key: "endDate", label: "Last day", type: "date", required: true, table: true },
+      // the monthly projects are kept on the record as `stages` (lib/internship/rules.ts)
+    ],
+  },
+  {
     name: "incentivePolicies",
     label: "Incentive policies",
     singular: "Incentive policy",

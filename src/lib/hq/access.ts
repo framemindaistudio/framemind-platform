@@ -12,6 +12,20 @@ import type { CompanySettings } from "./settings";
 /** Operations Library folders about money, people, contracts and management: visible to the roles that also see Finance. */
 export const MANAGEMENT_FOLDERS = ["13_FINANCE", "14_LEGAL", "15_HR_TEAM", "17_IT_SYSTEMS", "18_MEETINGS_REVIEWS", "19_BUSINESS_PLAN"];
 
+/**
+ * Everything a project intern's login can reach. proxy.ts refuses every other HQ page and API for that role before it
+ * runs, so a page that only checks "is signed in" is still closed to them. Their own data is checked again by each API.
+ */
+export const INTERN_HOME = "/hq/my-internship";
+const INTERN_PAGES = [INTERN_HOME, "/hq/brand", "/hq/docs", "/hq/account"];
+const INTERN_APIS = ["/api/hq/me", "/api/hq/account/password", "/api/hq/auth/login", "/api/hq/auth/logout", "/api/hq/docs", "/api/hq/docs/raw", "/api/hq/history", "/api/hq/dev/me", "/api/hq/internship"];
+export const internMayOpen = (pathname: string) => {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  return INTERN_PAGES.includes(p) || INTERN_APIS.includes(p);
+};
+/** The library folders a project intern may read: brand, design and development. */
+export const INTERN_FOLDERS = ["01_BRAND", "04_DESIGN_PLAYBOOK", "05_DEV_PLAYBOOK"];
+
 /** What the interns login may open in the library: the craft and delivery material. Every other folder is staff-only. */
 export const VIEWER_FOLDERS = ["01_BRAND", "03_SOP", "04_DESIGN_PLAYBOOK", "05_DEV_PLAYBOOK", "06_AUTOMATIONS", "07_PHOTO_VIDEO", "08_SOCIAL_MEDIA", "09_AI_COACHING", "12_CASE_STUDIES"];
 /** …except these documents inside them, which are about selling, money, hiring or suppliers (matched by file-name start). */
@@ -45,6 +59,7 @@ export function canReadPath(role: Role, path: string): boolean {
   switch ((parts[0] ?? "").toLowerCase()) {
     case "operations": {
       const folder = (parts[1] ?? "").toUpperCase();
+      if (role === "intern") return parts.length === 1 || INTERN_FOLDERS.includes(folder);
       if (role !== "viewer") return MANAGEMENT_FOLDERS.includes(folder) ? OPS.includes(role) : true;
       if (parts.length <= 2 && !VIEWER_FOLDERS.includes(folder)) return parts.length === 1 || /\.[a-z0-9]+$/i.test(parts[1]); // the root and its own files
       if (!VIEWER_FOLDERS.includes(folder)) return false;

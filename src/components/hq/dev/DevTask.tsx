@@ -38,11 +38,14 @@ export function ChecksBadge({ checks }: { checks: unknown }) {
 export function startCommand(task: Rec, repo: RepoInfo) {
   const key = s(task.taskKey);
   const title = s(task.title).replace(/^[A-Z0-9]+-\d+:\s*/, "").replace(/"/g, "'");
-  return [`git clone ${repo.url}.git   # first time only`, `cd ${repo.name}; git fetch origin; git switch ${s(task.branch)}`, `claude "Work on ${key}: ${title}. Read CLAUDE.md, then the ${key} section of docs/Tasks.md, and implement it on this branch. Commit with '${key}: ...' messages and push when the acceptance criteria are met."`].join("\n");
+  const begin = [`git clone ${repo.url}.git   # first time only`, `cd ${repo.name}; git fetch origin; git switch ${s(task.branch)}`];
+  // an internship to-do marked "without AI" is built by hand
+  if (task.noAi) return begin.join("\n");
+  return [...begin, `claude "Work on ${key}: ${title}. Read CLAUDE.md, then the ${key} section of docs/Tasks.md, and implement it on this branch. Commit with '${key}: ...' messages and push when the acceptance criteria are met."`].join("\n");
 }
 
 /** One development task: start command, pull request, checks, reviews, and the merge gate. */
-export function DevTaskDrawer({ task, repo, team, requireClaude = false, claudeOn = false, onClose, onChanged }: { task: Rec; repo: RepoInfo | null; team: { id: string; name: string; codeReviewer: boolean }[]; requireClaude?: boolean; /** Claude on GitHub is switched on (lib/dev/mode.ts) */ claudeOn?: boolean; onClose: () => void; onChanged: () => Promise<unknown> | void }) {
+export function DevTaskDrawer({ task, repo, team, requireClaude = false, claudeOn = false, notStarted, onClose, onChanged }: { task: Rec; repo: RepoInfo | null; team: { id: string; name: string; codeReviewer: boolean }[]; requireClaude?: boolean; /** Claude on GitHub is switched on (lib/dev/mode.ts) */ claudeOn?: boolean; /** shown in place of the commands and pull request while an internship to-do has no branch yet */ notStarted?: React.ReactNode; onClose: () => void; onChanged: () => Promise<unknown> | void }) {
   const { user } = useHq();
   const [comment, setComment] = useState("");
   const [busy, setBusy] = useState("");
@@ -93,7 +96,7 @@ export function DevTaskDrawer({ task, repo, team, requireClaude = false, claudeO
           <p className="flex items-center gap-1.5 sm:col-span-2">
             <GitBranch className="size-3.5 text-blueprint" />
             <code className="font-mono text-xs">{s(task.branch)}</code>
-            {repo && (
+            {repo && !notStarted && (
               <a className="text-xs underline" href={`${repo.url}/tree/${s(task.branch)}`} target="_blank" rel="noreferrer">
                 on GitHub
               </a>
@@ -121,10 +124,12 @@ export function DevTaskDrawer({ task, repo, team, requireClaude = false, claudeO
           </div>
         )}
 
-        {repo && !["merged", "closed"].includes(status) && (
+        {notStarted}
+
+        {!notStarted && repo && !["merged", "closed"].includes(status) && (
           <div className="rounded-[var(--radius-sm)] bg-graphite p-3 text-paper">
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-wider text-lime">Start coding in Claude Code</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-lime">{task.noAi ? "Start on your laptop (without AI)" : "Start coding in Claude Code"}</p>
               <button
                 className="inline-flex items-center gap-1 text-xs text-paper/80 hover:text-paper"
                 onClick={() => {
@@ -137,11 +142,11 @@ export function DevTaskDrawer({ task, repo, team, requireClaude = false, claudeO
               </button>
             </div>
             <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-paper/90">{startCommand(task, repo)}</pre>
-            <p className="mt-2 text-[11px] text-paper/60">Paste into a terminal. Claude Code opens on the task&apos;s branch with the project&apos;s rules and the task loaded.</p>
+            <p className="mt-2 text-[11px] text-paper/60">{task.noAi ? "Paste into a terminal, then open the folder in your editor. Build this one by hand." : "Paste into a terminal. Claude Code opens on the task's branch with the project's rules and the task loaded."}</p>
           </div>
         )}
 
-        <section className="rounded-[var(--radius-sm)] border border-graphite/10 p-3">
+        {!notStarted && <section className="rounded-[var(--radius-sm)] border border-graphite/10 p-3">
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <GitPullRequest className="size-4" />
             <span className="font-semibold">Pull request</span>
@@ -199,7 +204,7 @@ export function DevTaskDrawer({ task, repo, team, requireClaude = false, claudeO
               )}
             </p>
           ) : null}
-        </section>
+        </section>}
 
         {claudeOn && leader && !["merged", "closed"].includes(status) && (
           <section className="flex flex-wrap items-center gap-3 rounded-[var(--radius-sm)] border border-graphite/10 p-3">

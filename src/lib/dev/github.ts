@@ -205,6 +205,9 @@ export async function ensureWebhook(repo: Repo, url: string) {
   else await gh(`/repos/${enc(repo.owner)}/${enc(repo.name)}/hooks`, { method: "POST", body: JSON.stringify({ name: "web", config, events, active: true }) });
 }
 
+/** Whether a GitHub account with this username exists. */
+export const githubUserExists = async (username: string) => (await gh(`/users/${enc(username)}`, {}, true)) !== null;
+
 /** Invite a GitHub user to the repository (push: can create branches and PRs; triage: QA, read and comment). */
 export async function addCollaborator(repo: Repo, username: string, permission: "push" | "triage" | "maintain") {
   await gh(`/repos/${enc(repo.owner)}/${enc(repo.name)}/collaborators/${enc(username)}`, { method: "PUT", body: JSON.stringify({ permission }) });

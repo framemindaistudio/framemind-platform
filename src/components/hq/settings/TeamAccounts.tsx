@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { hqNav } from "@/lib/hq/nav";
-import { ALL, EDITORS, roleLabels } from "@/lib/hq/roles";
+import { EDITORS, EVERY_ROLE, roleLabels } from "@/lib/hq/roles";
 import { LoginsPanel } from "./LoginsPanel";
 import { CodeBlock, SettingsSection, StatusPill, Subhead } from "./shared";
 import type { SystemInfo } from "./useSystemInfo";
@@ -14,7 +14,7 @@ import type { SystemInfo } from "./useSystemInfo";
 export function TeamAccounts({ sys, isFounder }: { sys: SystemInfo; isFounder: boolean }) {
   const roleModules = useMemo(() => {
     const items = hqNav.flatMap((g) => g.items);
-    return ALL.map((r) => ({ role: r, labels: items.filter((i) => i.roles.includes(r)).map((i) => i.label) }));
+    return EVERY_ROLE.map((r) => ({ role: r, labels: items.filter((i) => i.roles.includes(r)).map((i) => i.label) }));
   }, []);
 
   return (
