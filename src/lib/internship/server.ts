@@ -3,8 +3,10 @@ import { getRecord, listRecords, mutateCollection, upsertRecord } from "@/lib/hq
 import type { BaseRecord } from "@/lib/hq/collections";
 import type { SessionUser } from "@/lib/hq/roles";
 import { DevError, setupRepo } from "@/lib/dev/server";
-import { addCollaborator, createBranch, githubUserExists, type Repo } from "@/lib/dev/github";
+import { addCollaborator, createBranch, getFileText, githubUserExists, type Repo } from "@/lib/dev/github";
 import { cleanEntry, entryProblem, forDownload, needsApproval, type DiaryEntry } from "./diary";
+import type { CaseStudy } from "./report";
+import { cleanReview, reviewProblem, type StageReview } from "./review";
 import { dayOf, githubLogin, handInProblem, safeLink, startProblem, todayInIndia, type Stage } from "./rules";
 
 /*
@@ -22,12 +24,16 @@ const hist = (t: Rec) => (Array.isArray(t.devHistory) ? (t.devHistory as unknown
 const ev = (by: string, action: string, note?: string) => ({ at: now(), by, action, ...(note ? { note } : {}) });
 
 /** What the page needs of a to-do. Anything else on the record stays on the server. */
-const TODO_KEYS = ["id", "title", "taskKey", "projectId", "dueDate", "description", "acceptance", "devStatus", "status", "assigneeId", "assignee", "branch", "startedAt", "plain", "noAi", "review", "handIn", "pr", "checks", "reviews", "commits", "lastCommit", "previewUrl", "devHistory"];
+const TODO_KEYS = ["id", "title", "taskKey", "projectId", "dueDate", "description", "acceptance", "devStatus", "status", "assigneeId", "assignee", "branch", "startedAt", "plain", "noAi", "review", "handIn", "pr", "checks", "reviews", "commits", "lastCommit", "previewUrl", "devHistory", "mergedAt"];
 const pick = (r: Rec, keys: string[]) => Object.fromEntries(keys.filter((k) => r[k] !== undefined).map((k) => [k, r[k]])) as Rec;
 
 const DIARY_KEYS = ["id", "internshipId", "date", "kind", "hours", "summary", "links", "skills", "learnings", "blockers", "status", "needsApproval", "comment", "approvedBy", "downloadedAt"];
 
-async function view(i: Rec) {
+type DirectPush = { sha: string; at: string; message: string; seenAt?: string };
+const pushesOf = (p: Rec | null | undefined) => (Array.isArray(p?.directPushes) ? (p.directPushes as DirectPush[]) : []);
+
+/** `founder` adds what the intern must not see: a review still being written, and the notes about direct pushes. */
+async function view(i: Rec, founder: boolean) {
   const [projects, tasks, team, diary] = await Promise.all([listRecords("projects"), listRecords("tasks"), listRecords("team"), listRecords("diaryEntries")]);
   const person = team.find((m) => m.id === s(i.teamId));
   const mine = tasks.filter((t) => s(t.internshipId) === i.id);
@@ -46,10 +52,12 @@ async function view(i: Rec) {
       .filter((d) => s(d.internshipId) === i.id)
       .sort((a, b) => s(b.date).localeCompare(s(a.date)))
       .map((d) => pick(d, DIARY_KEYS) as unknown as DiaryEntry),
-    stages: stagesOf(i).map((st) => {
+    stages: stagesOf(i).map(({ review, ...st }) => {
       const p = projects.find((x) => x.id === st.projectId);
       return {
         ...st,
+        ...(review && (founder || review.state === "shared") ? { review } : {}),
+        ...(founder ? { directPushes: pushesOf(p).filter((x) => !x.seenAt) } : {}),
         brief: s(p?.brief),
         repo: repoOf(p),
         liveUrl: s(p?.liveUrl),
@@ -71,8 +79,8 @@ async function mine(user: SessionUser) {
   return i;
 }
 
-export const myInternship = async (user: SessionUser) => view(await mine(user));
-export const allInternships = async () => Promise.all((await listRecords("internships")).map(view));
+export const myInternship = async (user: SessionUser) => view(await mine(user), false);
+export const allInternships = async () => Promise.all((await listRecords("internships")).map((i) => view(i, true)));
 
 /** An intern's to-do and its stage, only when both belong to that intern. */
 async function myTodo(user: SessionUser, taskId: string) {
@@ -236,6 +244,76 @@ export async function answerDiary(internshipId: string, ids: string[], ok: boole
   );
 }
 
+/** Change one stage on the latest copy of the record, so opening a project and saving a review can't undo each other. */
+async function changeStage(internshipId: string, n: number, change: (st: Stage) => Stage, what: string, by: string) {
+  const list = await mutateCollection<Rec>(
+    "internships",
+    (all) => {
+      const i = all.find((x) => x.id === internshipId);
+      if (!i || !stagesOf(i).some((x) => x.n === n)) throw new DevError("Internship project not found.", 404);
+      return all.map((x) => (x === i ? { ...i, stages: stagesOf(i).map((st) => (st.n === n ? change(st) : st)), updatedAt: now(), updatedBy: by } : x));
+    },
+    `Internship: project ${n} ${what}`,
+    by,
+  );
+  return list.find((x) => x.id === internshipId)!;
+}
+
+/** The founder saves a month's review as a private draft, or shares it. A shared review stays shared when it is corrected. */
+export async function saveReview(internshipId: string, n: number, raw: Record<string, unknown>, share: boolean, user: SessionUser) {
+  const input = cleanReview(raw);
+  await changeStage(
+    internshipId,
+    n,
+    (st) => {
+      const shared = share || st.review?.state === "shared";
+      const problem = reviewProblem(input, st, shared);
+      if (problem) throw new DevError(problem);
+      const review: StageReview = { ...input, state: shared ? "shared" : "draft", by: user.name, updatedAt: now(), ...(shared ? { sharedAt: st.review?.sharedAt || now() } : {}) };
+      return { ...st, review };
+    },
+    share ? "review shared" : "review saved",
+    user.name,
+  );
+}
+
+/** The founder has looked at the direct pushes on a project: their alert goes away, the record stays. */
+export async function seePushes(internshipId: string, n: number, shas: string[], user: SessionUser) {
+  const i = await getRecord("internships", internshipId);
+  const st = i && stagesOf(i).find((x) => x.n === n);
+  if (!st) throw new DevError("Internship project not found.", 404);
+  await mutateCollection<Rec>("projects", (all) => all.map((p) => (p.id === st.projectId ? { ...p, directPushes: pushesOf(p).map((x) => (shas.includes(x.sha) && !x.seenAt ? { ...x, seenAt: now(), seenBy: user.name } : x)) } : p)), "Internship: direct push checked", user.name);
+}
+
+/* ───────────────────────────── final report ───────────────────────────── */
+
+/** The case study of each open project, from its live branch: only merged work counts. */
+async function caseStudies(i: Rec): Promise<CaseStudy[]> {
+  const projects = await listRecords("projects");
+  return Promise.all(
+    stagesOf(i)
+      .filter((st) => st.open && !st.noRepo)
+      .map(async (st): Promise<CaseStudy> => {
+        const repo = repoOf(projects.find((p) => p.id === st.projectId));
+        if (!repo) return { n: st.n, state: "missing", text: "" };
+        try {
+          const text = await getFileText(repo, "docs/Case-Study.md", repo.defaultBranch);
+          return text === null ? { n: st.n, state: "missing", text: "" } : { n: st.n, state: "ok", text: text.slice(0, 60_000) };
+        } catch (e) {
+          console.error("[internship report]", repo.name, e instanceof Error ? e.message : e);
+          return { n: st.n, state: "error", text: "" };
+        }
+      }),
+  );
+}
+
+export const myReport = async (user: SessionUser) => caseStudies(await mine(user));
+export async function reportFor(internshipId: string) {
+  const i = await getRecord("internships", internshipId);
+  if (!i) throw new DevError("Internship not found.", 404);
+  return caseStudies(i);
+}
+
 /** Open a stage: create its repository (or reconnect it), refresh its documents and invite the intern. Safe to repeat. */
 export async function openStage(internshipId: string, n: number, user: SessionUser) {
   const i = await getRecord("internships", internshipId);
@@ -243,8 +321,7 @@ export async function openStage(internshipId: string, n: number, user: SessionUs
   if (!i || !st) throw new DevError("Internship project not found.", 404);
   let webhook = "";
   if (!st.noRepo) webhook = (await setupRepo(st.projectId, user.name)).webhook;
-  const fresh = (await getRecord("internships", internshipId))!;
-  const saved = await upsertRecord("internships", { ...fresh, stages: stagesOf(fresh).map((x) => (x.n === n ? { ...x, open: true, openedAt: x.openedAt || now() } : x)) }, user.name);
+  const saved = await changeStage(internshipId, n, (x) => ({ ...x, open: true, openedAt: x.openedAt || now() }), "opened", user.name);
   const person = await getRecord("team", s(i.teamId));
   const login = s(person?.githubUsername);
   return { webhook, invited: !!login, failed: login ? await invite(saved, login) : [] };

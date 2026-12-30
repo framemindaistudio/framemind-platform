@@ -6,7 +6,8 @@ import { getCollection } from "@/lib/hq/collections";
 import { can, type SessionUser } from "@/lib/hq/roles";
 import { AREA_LABEL, AREA_SOURCE, buildReminders, countByLevel, type Reminder, type ReminderArea, type ReminderLevel, type SignsOf } from "@/lib/hq/reminders";
 import { cn } from "@/lib/utils";
-import { useCollection, useHq } from "@/components/hq/data";
+import type { AlertInternship } from "@/lib/internship/alerts";
+import { api, useCollection, useHq } from "@/components/hq/data";
 import { Widget, WidgetEmpty, WidgetSkeleton } from "./Widget";
 
 /** Collection name if the signed-in role may read it, else a never-fetched placeholder. */
@@ -64,11 +65,25 @@ export function TodayReminders({ index, today }: { index: string; today: string 
     };
   }, [seesPapers]);
 
+  // internships are read whole from their own API, which is for founders and admins
+  const [internships, setInternships] = useState<AlertInternship[] | undefined>(undefined);
+  const seesInternships = can(user, getCollection("internships")?.read ?? []);
+  useEffect(() => {
+    if (!seesInternships) return;
+    let alive = true;
+    api<{ internships: AlertInternship[] }>("/api/hq/internships")
+      .then((r) => alive && setInternships(r.internships))
+      .catch(() => alive && setInternships([]));
+    return () => {
+      alive = false;
+    };
+  }, [seesInternships]);
+
   const [open, setOpen] = useState(false);
   const [area, setArea] = useState<ReminderArea | "all">("all");
 
   const list = useMemo(() => {
-    if (!today || loading || (seesPapers && !signsOf)) return null;
+    if (!today || loading || (seesPapers && !signsOf) || (seesInternships && !internships)) return null;
     const allowed = (a: ReminderArea) => can(user, getCollection(AREA_SOURCE[a])?.read ?? []);
     return buildReminders(
       {
@@ -92,12 +107,13 @@ export function TodayReminders({ index, today }: { index: string; today: string 
         portalSubmissions: portalSubmissions.records,
         portalMessages: portalMessages.records,
         portalUpdates: portalUpdates.records,
+        internships,
       },
       today,
       { signsOf },
     ).filter((r) => allowed(r.area));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the collections are listed one by one below
-  }, [today, loading, signsOf, seesPapers, user, leads.records, clients.records, proposals.records, projects.records, deliverables.records, shoots.records, coachingSessions.records, learners.records, vrittaLicences.records, invoices.records, tasks.records, signDocs.records, contentCalendar.records, subscriptions.records, incentivePayouts.records, incentivePolicies.records, team.records, portalSubmissions.records, portalMessages.records, portalUpdates.records]);
+  }, [today, loading, signsOf, seesPapers, internships, seesInternships, user, leads.records, clients.records, proposals.records, projects.records, deliverables.records, shoots.records, coachingSessions.records, learners.records, vrittaLicences.records, invoices.records, tasks.records, signDocs.records, contentCalendar.records, subscriptions.records, incentivePayouts.records, incentivePolicies.records, team.records, portalSubmissions.records, portalMessages.records, portalUpdates.records]);
 
   const counts = list ? countByLevel(list) : { overdue: 0, today: 0, soon: 0 };
   const areas = useMemo(() => (list ? [...new Set(list.map((r) => r.area))] : []), [list]);

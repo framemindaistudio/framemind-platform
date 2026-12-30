@@ -1,5 +1,5 @@
 import "server-only";
-import { getRecord, listRecords, upsertRecord } from "@/lib/hq/records";
+import { getRecord, listRecords, mutateCollection, upsertRecord } from "@/lib/hq/records";
 import type { BaseRecord } from "@/lib/hq/collections";
 import type { SessionUser } from "@/lib/hq/roles";
 import { site } from "@/lib/site";
@@ -541,6 +541,26 @@ async function mergeTaskAuto(taskId: string) {
 
 type Payload = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
+/** Record a push to the live branch made with the intern's own account. HQ's merges use the founder's account, so they pass. */
+async function directPush(project: Rec, p: Payload) {
+  const internship = await getRecord("internships", s(project.internshipId));
+  const login = s((await getRecord("team", s(internship?.teamId)))?.githubUsername).toLowerCase();
+  if (!login || s(p.sender?.login).toLowerCase() !== login) return "ignored (not the intern)";
+  const push = { sha: s(p.after), at: now(), message: s(p.head_commit?.message).split("\n")[0].slice(0, 200) };
+  await mutateCollection<Rec>(
+    "projects",
+    (all) =>
+      all.map((x) => {
+        const old = Array.isArray(x.directPushes) ? (x.directPushes as { sha: string }[]) : [];
+        // GitHub may deliver the same push twice
+        return x.id === project.id && !old.some((d) => d.sha === push.sha) ? { ...x, directPushes: [...old, push].slice(-20) } : x;
+      }),
+    "Internship: direct push to the live branch",
+    "GitHub",
+  );
+  return "direct push recorded";
+}
+
 /** Apply one webhook event. Unknown repositories and branches without a task ID are ignored. */
 export async function handleEvent(event: string, p: Payload) {
   const full = s(p.repository?.full_name).toLowerCase();
@@ -562,6 +582,8 @@ export async function handleEvent(event: string, p: Payload) {
 
   switch (event) {
     case "push": {
+      // an intern may not change the live branch: GitHub's free plan can't stop it, so HQ tells the founder
+      if (s(project.internshipId) && s(p.ref) === `refs/heads/${repo.defaultBranch}`) return directPush(project, p);
       const t = byBranch(s(p.ref));
       if (!t || p.deleted) return "ignored";
       const commits = Array.isArray(p.commits) ? p.commits : [];

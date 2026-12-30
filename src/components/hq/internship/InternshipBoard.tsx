@@ -10,8 +10,11 @@ import { Panel } from "@/components/hq/ui";
 import { Notice } from "@/components/hq/sales/bits";
 import { DevStatusBadge, DevTaskDrawer, type Rec, type RepoInfo } from "@/components/hq/dev/DevTask";
 import type { DiaryEntry } from "@/lib/internship/diary";
+import type { StageReview } from "@/lib/internship/review";
 import { cn, formatDate } from "@/lib/utils";
 import { Diary } from "./Diary";
+import { Report } from "./Report";
+import { Reviews } from "./Reviews";
 
 export interface StageView {
   n: number;
@@ -27,6 +30,9 @@ export interface StageView {
   repo: RepoInfo | null;
   liveUrl: string;
   stagingUrl: string;
+  review?: StageReview;
+  /** founder only: pushes to the live branch that skipped the review */
+  directPushes?: { sha: string; at: string; message: string }[];
   todos: Rec[];
 }
 export interface Internship {
@@ -69,6 +75,9 @@ export function InternshipBoard({ data, founder = false, act, reload }: { data: 
   const doneCount = all.filter(({ t }) => isDone(t)).length;
   const picked = all.find(({ t }) => t.id === openId);
 
+  // the report is the last month's work; until then the intern doesn't need it on the page
+  const lastMonth = data.stages.some((st) => st.noRepo && st.open) || Date.parse(data.endDate) - Date.parse(data.today) <= 30 * 86_400_000;
+
   const run = async (key: string, body: Record<string, unknown>) => {
     setBusy(key);
     setError("");
@@ -108,6 +117,26 @@ export function InternshipBoard({ data, founder = false, act, reload }: { data: 
   return (
     <div className="space-y-5">
       {error && <Notice tone="bad">{error}</Notice>}
+      {data.stages.map((st) =>
+        st.directPushes?.length ? (
+          <section key={st.n} role="alert" className="rounded-[var(--radius-md)] border border-bad/30 bg-bad/10 p-4 text-sm">
+            <h2 className="font-semibold text-bad">The live branch of {st.title} was changed without a review</h2>
+            <ul className="mt-2 space-y-1">
+              {st.directPushes.map((p) => (
+                <li key={p.sha}>
+                  {day(p.at)}:{" "}
+                  <a className="underline" href={`${st.repo?.url}/commit/${p.sha}`} target="_blank" rel="noreferrer">
+                    {p.message || p.sha.slice(0, 7)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Button size="sm" variant="secondary" className="mt-3" disabled={!!busy} onClick={() => void run(`seen${st.n}`, { action: "seen", internship: data.id, stage: st.n, shas: st.directPushes!.map((p) => p.sha) })}>
+              Mark as checked
+            </Button>
+          </section>
+        ) : null,
+      )}
 
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         <section className="rounded-[var(--radius-md)] bg-graphite p-5 text-paper sm:p-6">
@@ -142,6 +171,8 @@ export function InternshipBoard({ data, founder = false, act, reload }: { data: 
       </div>
 
       <Diary data={data} founder={founder} act={act} reload={reload} />
+
+      <Reviews data={data} founder={founder} act={act} />
 
       <section aria-label="Roadmap" className="space-y-3">
         {data.stages.map((st) => {
@@ -188,6 +219,8 @@ export function InternshipBoard({ data, founder = false, act, reload }: { data: 
           );
         })}
       </section>
+
+      {data.today >= data.startDate && (founder || lastMonth) && <Report data={data} founder={founder} />}
 
       {picked &&
         (picked.t.plain ? (

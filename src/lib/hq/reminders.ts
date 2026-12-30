@@ -4,10 +4,11 @@
  * Pure functions only; callers pass the records the person may read.
  */
 import { invoiceTotals, type BaseRecord } from "@/lib/hq/collections";
+import { internshipAlerts, type AlertInternship } from "@/lib/internship/alerts";
 import { formatINR } from "@/lib/utils";
 
 export type ReminderLevel = "overdue" | "today" | "soon";
-export type ReminderArea = "leads" | "followups" | "quotes" | "projects" | "production" | "shoots" | "coaching" | "vritta" | "invoices" | "tasks" | "papers" | "social" | "tools" | "incentives" | "people" | "portal" | "code";
+export type ReminderArea = "leads" | "followups" | "quotes" | "projects" | "production" | "shoots" | "coaching" | "vritta" | "invoices" | "tasks" | "papers" | "social" | "tools" | "incentives" | "people" | "portal" | "code" | "internships";
 
 export interface Reminder {
   key: string;
@@ -39,6 +40,7 @@ export const AREA_LABEL: Record<ReminderArea, string> = {
   people: "Team",
   portal: "Client portal",
   code: "Code",
+  internships: "Internships",
 };
 
 /** The collection each area is built from: someone who cannot read it does not get its reminders. */
@@ -62,6 +64,8 @@ export const AREA_SOURCE: Record<ReminderArea, string> = {
   people: "payroll",
   portal: "portalSubmissions",
   code: "tasks",
+  // founder and admin only
+  internships: "internships",
 };
 
 export interface ReminderData {
@@ -85,6 +89,8 @@ export interface ReminderData {
   portalSubmissions?: BaseRecord[];
   portalMessages?: BaseRecord[];
   portalUpdates?: BaseRecord[];
+  /** each internship with its projects, to-dos, diary and reviews (lib/internship/server.ts) */
+  internships?: AlertInternship[];
 }
 
 const s = (v: unknown) => (v === undefined || v === null ? "" : String(v));
@@ -123,8 +129,11 @@ export function indiaToday(now = new Date()) {
 /** Who signs a paper: both sides, only the studio, or only the other party. Comes from the paper's template. */
 export type SignsOf = (templateId: string) => "both" | "studio" | "party";
 
-export function buildReminders(data: ReminderData, today: string, o: { signsOf?: SignsOf } = {}): Reminder[] {
-  const out: Reminder[] = [];
+export function buildReminders(all: ReminderData, today: string, o: { signsOf?: SignsOf } = {}): Reminder[] {
+  // an intern's projects and to-dos are not client work: they have their own reminders
+  const own = (r: BaseRecord) => !r.internshipId;
+  const data = { ...all, projects: all.projects?.filter(own), tasks: all.tasks?.filter(own) };
+  const out: Reminder[] = internshipAlerts(data.internships ?? [], today);
   const add = (r: Reminder) => out.push(r);
   const in1 = addDaysIso(today, 1);
   const in3 = addDaysIso(today, 3);
