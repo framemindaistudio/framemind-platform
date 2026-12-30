@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHead } from "@/site/components/ui/page-bits";
 import { ArrowLink, Rise } from "@/site/components/ui/motion-bits";
@@ -9,11 +10,76 @@ import { ArrowLink, Rise } from "@/site/components/ui/motion-bits";
  * business, in the copy or inside the pictures (public/site/samples/). Each card opens a copy of the sample at a
  * neutral address with those details taken out; never link the originals. These are not delivered client jobs,
  * and the section says so. Delivered work lives in WorkSection. This repository is public, so keep names
- * out of file names and comments too.
+ * out of file names and comments too. Samples made for invented brands (the pages with "made-up" in their alt text)
+ * have no one to protect, so they are linked as they are.
  */
 type Card = { title: string; kind: string; built: string; url: string; image: string; alt: string; note?: string };
 
 const SAMPLES: Card[] = [
+  {
+    title: "Modular kitchen",
+    kind: "Sample website",
+    built: "Enter your wall sizes, pick a layout and finish, and see the kitchen in 3D with an example estimate.",
+    url: "https://framemind-kitchen-sample.pages.dev",
+    image: "/site/samples/modular-kitchen.webp",
+    alt: "Website for a made-up kitchen brand: a green modular kitchen in 3D",
+  },
+  {
+    title: "Jewellery",
+    kind: "Sample website",
+    built: "Design a ring in 3D. Metal, stone, making and GST are priced line by line, and there is a ring size helper.",
+    url: "https://framemind-jewellery-sample.pages.dev",
+    image: "/site/samples/jewellery.webp",
+    alt: "Website for a made-up jewellery brand: a gold ring with a large stone on pink paper",
+  },
+  {
+    title: "Sarees",
+    kind: "Sample website",
+    built: "Scroll in until you can see the threads being woven, then choose the body, border and pallu of your own saree.",
+    url: "https://framemind-saree-sample.pages.dev",
+    image: "/site/samples/sarees.webp",
+    alt: "Website for a made-up saree brand: blue cloth with a red and gold woven border",
+  },
+  {
+    title: "Rooftop solar",
+    kind: "Sample website",
+    built: "Move the sun across a 3D house, then turn an electricity bill into system size, savings and payback time.",
+    url: "https://framemind-solar-sample.pages.dev",
+    image: "/site/samples/rooftop-solar.webp",
+    alt: "Website for a made-up solar company: a yellow house with rooftop panels and the path of the sun",
+  },
+  {
+    title: "Gates and railings",
+    kind: "Sample website",
+    built: "Type the size of the opening and pick a pattern. The gate is drawn in 3D with its approximate steel weight.",
+    url: "https://framemind-gates-sample.pages.dev",
+    image: "/site/samples/gates-railings.webp",
+    alt: "Website for a made-up gate maker: a sunrise-pattern gate beside its size and pattern choices",
+  },
+  {
+    title: "Furniture",
+    kind: "Sample website",
+    built: "Take a sofa apart to see what is inside, change its cloth and wood, and check it fits the room and the door.",
+    url: "https://framemind-furniture-sample.pages.dev",
+    image: "/site/samples/furniture.webp",
+    alt: "Website for a made-up furniture brand: a mustard two-seat sofa with colour choices",
+  },
+  {
+    title: "Granite and tiles",
+    kind: "Sample website",
+    built: "Follow a stone block from the quarry to the floor, try it in five rooms, and work out how much to buy.",
+    url: "https://framemind-granite-sample.pages.dev",
+    image: "/site/samples/granite-tiles.webp",
+    alt: "Website for a made-up stone showroom: a rough green stone block with other stones to pick",
+  },
+  {
+    title: "Packaging and printing",
+    kind: "Sample website",
+    built: "Watch a flat sheet fold into a box, put your own logo on it, and download the cutting layout.",
+    url: "https://framemind-packaging-sample.pages.dev",
+    image: "/site/samples/packaging.webp",
+    alt: "Website for a made-up box maker: a flat printed sheet ready to fold into a carton",
+  },
   {
     title: "Custom car studio",
     kind: "Sample website",
@@ -112,22 +178,33 @@ export function OwnProjectsSection() {
   );
 }
 
+/** Phones show this many first, so the section does not run to a dozen screens. Wider screens show them all. */
+const PHONE_FIRST = 5;
+
 export default function SamplesSection() {
+  const [all, setAll] = useState(false);
   return (
     <section id="samples" className="scroll-mt-24 bg-[var(--fm-stone)] pb-20 md:pb-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHead
           kicker="Samples"
           lines={["More things", "we've made."]}
-          side={<p className="text-[15px] leading-relaxed text-[#55534d]">Designed and built by us to show what&apos;s possible. Open any of them. They aren&apos;t client projects, so we&apos;ve left the names out.</p>}
+          side={<p className="text-[15px] leading-relaxed text-[#55534d]">Designed and built by us to show what&apos;s possible. Open any of them and try it. They aren&apos;t client projects, and any brand names you see are made up.</p>}
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {SAMPLES.map((s, i) => (
-            <Rise key={s.title} delay={i * 0.06} y={18}>
-              <ProjectCard card={s} cta="Open the sample" />
-            </Rise>
+            <div key={s.title} className={!all && i >= PHONE_FIRST ? "hidden sm:block" : undefined}>
+              <Rise delay={(i % 4) * 0.06} y={18} className="h-full">
+                <ProjectCard card={s} cta="Open the sample" />
+              </Rise>
+            </div>
           ))}
         </div>
+        {!all && (
+          <button type="button" onClick={() => setAll(true)} className="mt-6 min-h-12 w-full rounded-full border border-[#1b1b19]/25 px-5 text-[15px] font-medium text-[#1b1b19] sm:hidden">
+            Show all {SAMPLES.length} samples
+          </button>
+        )}
         <div className="mt-10">
           <ArrowLink to="/connect">Ask for something like this</ArrowLink>
         </div>
