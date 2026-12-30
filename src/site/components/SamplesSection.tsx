@@ -17,6 +17,38 @@ type Card = { title: string; kind: string; built: string; url: string; image: st
 
 const SAMPLES: Card[] = [
   {
+    title: "Hill stay",
+    kind: "Sample website",
+    built: "Fly over a hill stay, look around its rooms in 360 degrees, and plan the days with an example cost.",
+    url: "https://framemind-resort-sample.pages.dev",
+    image: "/site/samples/hill-stay.webp",
+    alt: "Website for a made-up hill stay: a small model hill with cottages seen from above",
+  },
+  {
+    title: "Custom cakes",
+    kind: "Sample website",
+    built: "Choose tiers, flavours, toppings and a message, and see the cake in 3D with its weight and example price.",
+    url: "https://framemind-cakes-sample.pages.dev",
+    image: "/site/samples/custom-cakes.webp",
+    alt: "Website for a made-up cake studio: a strawberry cake with chocolate drip and a slice cut out",
+  },
+  {
+    title: "Home lifts",
+    kind: "Sample website",
+    built: "Ride a glass lift through a cut-open house, then check which lift is likely to fit your own space.",
+    url: "https://framemind-lifts-sample.pages.dev",
+    image: "/site/samples/home-lifts.webp",
+    alt: "Website for a made-up lift company: a five-level home cut open to show the lift and rooms",
+  },
+  {
+    title: "Terrace garden",
+    kind: "Sample website",
+    built: "Enter your balcony size and sunlight to get plants that suit it, a watering guide and an example cost.",
+    url: "https://framemind-garden-sample.pages.dev",
+    image: "/site/samples/terrace-garden.webp",
+    alt: "Website for a made-up garden company: a lilac balcony full of flowering pots",
+  },
+  {
     title: "Modular kitchen",
     kind: "Sample website",
     built: "Enter your wall sizes, pick a layout and finish, and see the kitchen in 3D with an example estimate.",
