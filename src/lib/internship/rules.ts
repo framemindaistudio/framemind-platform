@@ -2,6 +2,7 @@
  * The rules of a project internship, with no I/O, so they can be tested (rules.test.ts): working days, which stage and
  * to-do is current, and what an intern may do with a to-do.
  */
+import type { StageReview } from "./review.ts";
 
 export interface Stage {
   n: number;
@@ -19,6 +20,8 @@ export interface Stage {
   /** the founder opens each stage; its to-dos can be started only then */
   open?: boolean;
   openedAt?: string;
+  /** the founder's monthly review (review.ts) */
+  review?: StageReview;
 }
 
 /** A to-do as the rules need it. */

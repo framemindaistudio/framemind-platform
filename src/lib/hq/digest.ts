@@ -10,6 +10,7 @@
  */
 import "server-only";
 import { templateById } from "@/lib/sign/catalog";
+import { allInternships } from "@/lib/internship/server";
 import { site } from "@/lib/site";
 import { esc, mailFrom, sendMail } from "./mail";
 import { listRecords, readSettings } from "./records";
@@ -37,7 +38,8 @@ export async function loadReminders(today: string): Promise<Reminder[]> {
   await Promise.all(
     names.map(async (n) => {
       try {
-        data[n] = await listRecords(n);
+        // internships come with their to-dos, diary and reviews, as the Internships page shows them
+        data[n] = n === "internships" ? await allInternships() : await listRecords(n);
       } catch (e) {
         console.error(`[digest] could not read ${n}:`, e instanceof Error ? e.message : e);
         data[n] = [];

@@ -17,7 +17,7 @@ import type { Act, Internship } from "./InternshipBoard";
 const short = (iso: string) => `${dayName(iso)} ${formatDate(iso, { day: "numeric", month: "short", year: undefined })}`;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-function saveFile(data: BlobPart, type: string, name: string) {
+export function saveFile(data: BlobPart, type: string, name: string) {
   const url = URL.createObjectURL(new Blob([data], { type }));
   const a = document.createElement("a");
   a.href = url;
