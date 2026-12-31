@@ -17,6 +17,38 @@ type Card = { title: string; kind: string; built: string; url: string; image: st
 
 const SAMPLES: Card[] = [
   {
+    title: "Apartments",
+    kind: "Sample website",
+    built: "Slide out any floor of a 3D tower, walk through every room, and compare homes with an example EMI.",
+    url: "https://framemind-apartment-sample.framemindaistudio.workers.dev",
+    image: "/site/samples/apartments.webp",
+    alt: "Website for a made-up apartment project: a cream and red ten-floor tower beside a road",
+  },
+  {
+    title: "Plotted layout",
+    kind: "Sample website",
+    built: "A paper drawing rises into real land. Stand on any plot, move the sun, and see a house on it.",
+    url: "https://framemind-layout-sample.framemindaistudio.workers.dev",
+    image: "/site/samples/plots.webp",
+    alt: "Website for a made-up plotted layout: plots, tree-lined roads and a park seen from above",
+  },
+  {
+    title: "House construction",
+    kind: "Sample website",
+    built: "Watch a house go up in 12 stages, then plan your own with floor plans, example cost and payments.",
+    url: "https://framemind-house-sample.framemindaistudio.workers.dev",
+    image: "/site/samples/house-building.webp",
+    alt: "Website for a made-up house builder: one house shown half built and half finished",
+  },
+  {
+    title: "Shops and offices",
+    kind: "Sample website",
+    built: "Enter your team size or shop type to see which units fit, with the furniture laid out in 3D.",
+    url: "https://framemind-offices-sample.framemindaistudio.workers.dev",
+    image: "/site/samples/shops-offices.webp",
+    alt: "Website for a made-up commercial building: a glass building with lit shops at dusk",
+  },
+  {
     title: "Hill stay",
     kind: "Sample website",
     built: "Fly over a hill stay, look around its rooms in 360 degrees, and plan the days with an example cost.",
