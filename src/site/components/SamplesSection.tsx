@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHead } from "@/site/components/ui/page-bits";
-import { ArrowLink, Rise } from "@/site/components/ui/motion-bits";
+import { PillLink, Rise } from "@/site/components/ui/motion-bits";
 
 /**
  * Samples the studio designed and built, shown without saying who they were for: no names, numbers or places of
@@ -242,36 +241,46 @@ export function OwnProjectsSection() {
   );
 }
 
-/** Phones show this many first, so the section does not run to a dozen screens. Wider screens show them all. */
-const PHONE_FIRST = 5;
+/** The four the homepage shows; the rest are one click away on /samples. */
+const ON_HOME = ["Apartments", "Modular kitchen", "Jewellery", "Custom cakes"];
 
 export default function SamplesSection() {
-  const [all, setAll] = useState(false);
+  const picked = SAMPLES.filter((s) => ON_HOME.includes(s.title));
   return (
     <section id="samples" className="scroll-mt-24 bg-[var(--fm-stone)] pb-20 md:pb-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHead
           kicker="Samples"
           lines={["More things", "we've made."]}
-          side={<p className="text-[15px] leading-relaxed text-[#55534d]">Designed and built by us to show what&apos;s possible. Open any of them and try it. They aren&apos;t client projects, and any brand names you see are made up.</p>}
+          side={<p className="text-[15px] leading-relaxed text-[#55534d]">Designed and built by us to show what&apos;s possible. They aren&apos;t client projects, and any brand names you see are made up.</p>}
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {SAMPLES.map((s, i) => (
-            <div key={s.title} className={!all && i >= PHONE_FIRST ? "hidden sm:block" : undefined}>
-              <Rise delay={(i % 4) * 0.06} y={18} className="h-full">
-                <ProjectCard card={s} cta="Open the sample" />
-              </Rise>
-            </div>
+          {picked.map((s, i) => (
+            <Rise key={s.title} delay={i * 0.06} y={18} className="h-full">
+              <ProjectCard card={s} cta="Open the sample" />
+            </Rise>
           ))}
         </div>
-        {!all && (
-          <button type="button" onClick={() => setAll(true)} className="mt-6 min-h-12 w-full rounded-full border border-[#1b1b19]/25 px-5 text-[15px] font-medium text-[#1b1b19] sm:hidden">
-            Show all {SAMPLES.length} samples
-          </button>
-        )}
         <div className="mt-10">
-          <ArrowLink to="/connect">Ask for something like this</ArrowLink>
+          <PillLink to="/samples" tone="ink">
+            See all {SAMPLES.length} samples
+          </PillLink>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Every sample, for the /samples page. */
+export function SamplesGrid() {
+  return (
+    <section className="bg-[var(--fm-stone)] py-16 md:py-24" aria-label="All samples">
+      <div className="mx-auto grid max-w-[1320px] gap-5 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+        {SAMPLES.map((s, i) => (
+          <Rise key={s.title} delay={(i % 3) * 0.06} y={18} className="h-full">
+            <ProjectCard card={s} cta="Open the sample" />
+          </Rise>
+        ))}
       </div>
     </section>
   );

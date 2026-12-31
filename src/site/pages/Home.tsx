@@ -10,7 +10,6 @@ import { brandOf } from "@/lib/content/industry-brands";
 import { ProductCard } from "@/site/components/shop/ShopBits";
 import type { PublicProduct } from "@/lib/shop/types";
 import { ArrowLink, Kicker, Marked, MaskLines, PillLink, Rise, ScrollWords } from "@/site/components/ui/motion-bits";
-import ServicesBoard from "@/site/components/ServicesBoard";
 import WorkSection from "@/site/components/WorkSection";
 import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSection";
 
@@ -24,12 +23,11 @@ import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSec
  *   1. hero: what we build, in one line, with the four things as pills
  *   2. the giant FrameMind wordmark with the logo dropping into it, then the one-team statement
  *   3. a marquee of services
- *   4. services: all six on one screen, each tile showing the thing itself (ServicesBoard)
+ *   4. delivered work, our own projects, and four samples (all of them are on /samples)
  *   5. the industry apps on a 3D ring
  *   6. the store, with its three real advantages marked
  *   7. how a project runs
- *   8. the team on a lanyard rail
- *   9. a lime panel to start a project
+ *   8. a lime panel to start a project
  * 360VUE, Vritta, JOVE and 1:1 coaching are in the footer only.
  */
 
@@ -404,7 +402,7 @@ function FinalCta() {
 
 /* ─────────────────────────── page ─────────────────────────── */
 
-export default function Home({ products = [], rates, starts }: { products?: PublicProduct[]; rates?: IndustryRates | null; starts?: Record<string, number> }) {
+export default function Home({ products = [], rates }: { products?: PublicProduct[]; rates?: IndustryRates | null }) {
   return (
     <div className="overflow-x-clip bg-[var(--fm-stone)]">
       <SEO
@@ -423,7 +421,6 @@ export default function Home({ products = [], rates, starts }: { products?: Publ
       <Hero />
       <Wordmark />
       <Marquee />
-      <ServicesBoard starts={starts} />
       <WorkSection />
       <OwnProjectsSection />
       <SamplesSection />

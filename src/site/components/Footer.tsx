@@ -15,6 +15,7 @@ import { COOKIE_SETTINGS_EVENT } from "@/site/components/Analytics";
 const PAGES = [
   { to: "/pricing", label: "Services" },
   { to: "/industries", label: "Industry apps" },
+  { to: "/samples", label: "Samples" },
   { to: "/shop", label: "Store" },
   { to: "/team", label: "Team" },
   { to: "/careers", label: "Careers" },
@@ -31,7 +32,6 @@ const VENTURES = [
 const MORE = [
   { to: "/#work", label: "Our work" },
   { to: "/#projects", label: "Our own projects" },
-  { to: "/#samples", label: "Samples" },
   { to: "/real-estate", label: "Real estate platform" },
   { to: "/testimonials", label: "Testimonials" },
 ];

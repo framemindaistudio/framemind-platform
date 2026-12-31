@@ -2,8 +2,6 @@ import Home from "@/site/pages/Home";
 import { publicRateCard } from "@/site/rates";
 import { pageMetadata } from "@/site/seo";
 import { publicShop } from "@/site/shop";
-import { startingPrice } from "@/lib/decks/shared";
-import type { RateCard } from "@/lib/pricebook/types";
 
 export const metadata = pageMetadata("/");
 
@@ -22,7 +20,5 @@ export default async function Page() {
     .filter((p) => p.status !== "hidden")
     .sort((a, b) => Number(b.buyable) - Number(a.buyable) || Number(!!b.featured) - Number(!!a.featured))
     .slice(0, 4);
-  // the homepage's "From ₹…" prices, computed from the same rate card the pricing page uses
-  const starts = Object.fromEntries(["websites", "brand", "automations"].map((id) => [id, startingPrice(id, card ? ({ services: card.services } as RateCard) : null)]));
-  return <Home products={picked} rates={card?.industries} starts={starts} />;
+  return <Home products={picked} rates={card?.industries} />;
 }

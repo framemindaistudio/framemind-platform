@@ -15,7 +15,7 @@ import { NavLink, Link } from "@/site/router";
 const navLinks = [
   { to: "/pricing", label: "Services" },
   { to: "/industries", label: "Industry apps" },
-  { to: "/vritta", label: "Vritta" },
+  { to: "/samples", label: "Samples" },
   { to: "/shop", label: "Store" },
   { to: "/team", label: "Team" },
 ];

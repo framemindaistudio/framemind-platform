@@ -39,6 +39,12 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     "keywords": "distributor management software India, wholesale ordering app, clinic app India, real estate CRM India, restaurant QR menu app, gym management app, salon booking app, PG management app, lab software India, dental clinic software, FrameMind industry apps",
     "ogImageAlt": "FrameMind AI Studio: industry apps"
   },
+  "/samples": {
+    "title": "Sample websites you can open and try",
+    "description": "Sample websites by FrameMind AI Studio for apartments, kitchens, jewellery, clinics, cakes and more. Open any of them and try it.",
+    "keywords": "sample websites India, website design examples, 3D website samples, business website demo, FrameMind samples",
+    "ogImageAlt": "FrameMind AI Studio: sample websites"
+  },
   "/real-estate": {
     "title": "Real estate websites and plot maps",
     "description": "Websites, interactive plot maps with live availability and 3D masterplans for layouts, villas and townships. Priced per sq ft.",
