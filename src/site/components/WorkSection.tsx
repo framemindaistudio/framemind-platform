@@ -84,7 +84,7 @@ function CardBody({ w }: { w: Work }) {
 
 export default function WorkSection() {
   return (
-    <section id="work" className="scroll-mt-24 bg-[var(--fm-stone)] py-20 md:py-28">
+    <section id="work" className="scroll-mt-24 bg-[var(--fm-stone)] pb-28 pt-20 md:pb-40 md:pt-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHead
           kicker="Delivered work"

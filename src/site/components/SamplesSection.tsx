@@ -222,12 +222,13 @@ function ProjectCard({ card: s, cta }: { card: Card; cta: string }) {
 
 export function OwnProjectsSection() {
   return (
-    <section id="projects" className="scroll-mt-24 bg-[var(--fm-stone)] pb-20 md:pb-28">
+    <section id="projects" className="fm-dark relative -mt-10 rounded-t-[36px] md:-mt-14 md:rounded-t-[56px] scroll-mt-10 pb-28 pt-20 md:pb-40 md:pt-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHead
+          dark
           kicker="Our own projects"
           lines={["Ideas we're", "building ourselves."]}
-          side={<p className="text-[15px] leading-relaxed text-[#55534d]">No client behind these two. We started them ourselves, and you can open both.</p>}
+          side={<p className="text-[15px] leading-relaxed text-[#aaa8a0]">No client behind these two. We started them ourselves, and you can open both.</p>}
         />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {OWN.map((s, i) => (
@@ -241,18 +242,24 @@ export function OwnProjectsSection() {
   );
 }
 
+/*
+ * Homepage backgrounds alternate so no two neighbours match (see Home.tsx): own projects on graphite, samples on a
+ * pale lime that no other section uses.
+ */
+
 /** The four the homepage shows; the rest are one click away on /samples. */
 const ON_HOME = ["Apartments", "Modular kitchen", "Jewellery", "Custom cakes"];
 
 export default function SamplesSection() {
   const picked = SAMPLES.filter((s) => ON_HOME.includes(s.title));
   return (
-    <section id="samples" className="scroll-mt-24 bg-[var(--fm-stone)] pb-20 md:pb-28">
+    <section id="samples" className="relative -mt-10 rounded-t-[36px] md:-mt-14 md:rounded-t-[56px] scroll-mt-10 bg-[#dbe6b0] pb-28 pt-20 md:pb-40 md:pt-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHead
+          className="[&_p>span]:bg-[#1b1b19]"
           kicker="Samples"
           lines={["More things", "we've made."]}
-          side={<p className="text-[15px] leading-relaxed text-[#55534d]">Designed and built by us to show what&apos;s possible. They aren&apos;t client projects, and any brand names you see are made up.</p>}
+          side={<p className="text-[15px] leading-relaxed text-[#46483a]">Designed and built by us to show what&apos;s possible. They aren&apos;t client projects, and any brand names you see are made up.</p>}
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {picked.map((s, i) => (
