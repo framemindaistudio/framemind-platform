@@ -16,6 +16,7 @@ const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/careers", priority: 0.6, changeFrequency: "monthly" },
   { path: "/industries", priority: 0.9, changeFrequency: "monthly" },
   ...INDUSTRIES.map((i) => ({ path: `/industries/${i.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
+  { path: "/samples", priority: 0.8, changeFrequency: "monthly" },
   { path: "/real-estate", priority: 0.8, changeFrequency: "monthly" },
   { path: "/shop", priority: 0.8, changeFrequency: "weekly" },
   { path: "/shop/terms", priority: 0.3, changeFrequency: "monthly" },
