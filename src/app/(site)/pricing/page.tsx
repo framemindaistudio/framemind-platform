@@ -1,5 +1,6 @@
 import Pricing from "@/site/pages/Pricing";
 import { publicGstOn, publicRateCard } from "@/site/rates";
+import { INDUSTRIES, tierPrice } from "@/lib/content/industries";
 import { pageMetadata } from "@/site/seo";
 
 export const metadata = pageMetadata("/pricing");
@@ -10,5 +11,7 @@ export const revalidate = 86400;
 
 export default async function Page() {
   const [card, gstOn] = await Promise.all([publicRateCard(), publicGstOn()]);
-  return <Pricing gstOn={gstOn} rates={card && { services: card.services, socialContracts: card.socialContracts, bundleSteps: card.bundleSteps, packaging: card.packaging }} />;
+  // where the ready-made industry apps start, for the strip under the sheet
+  const appsFrom = Math.min(...INDUSTRIES.map((i) => tierPrice(card?.industries, i.id, "starter")).filter((n) => n > 0));
+  return <Pricing gstOn={gstOn} appsFrom={Number.isFinite(appsFrom) ? appsFrom : 0} rates={card && { services: card.services, socialContracts: card.socialContracts, bundleSteps: card.bundleSteps, packaging: card.packaging }} />;
 }
