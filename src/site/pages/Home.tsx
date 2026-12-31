@@ -7,9 +7,7 @@ import { Link } from "@/site/router";
 import SEO from "@/site/components/SEO";
 import { INDUSTRIES, tierPrice, type IndustryRates } from "@/lib/content/industries";
 import { brandOf } from "@/lib/content/industry-brands";
-import { ProductCard } from "@/site/components/shop/ShopBits";
-import type { PublicProduct } from "@/lib/shop/types";
-import { ArrowLink, Kicker, Marked, MaskLines, PillLink, Rise, ScrollWords } from "@/site/components/ui/motion-bits";
+import { ArrowLink, Kicker, MaskLines, PillLink, Rise, ScrollWords } from "@/site/components/ui/motion-bits";
 import WorkSection from "@/site/components/WorkSection";
 import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSection";
 
@@ -25,9 +23,9 @@ import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSec
  *   3. a marquee of services
  *   4. delivered work, our own projects, and four samples (all of them are on /samples)
  *   5. the industry apps on a 3D ring
- *   6. the store, with its three real advantages marked
- *   7. how a project runs
- *   8. a lime panel to start a project
+ *   6. how a project runs
+ *   7. a lime panel to start a project
+ * The store is not on this page (founder, 31 Dec 2026): it is in the menu and the footer.
  * 360VUE, Vritta, JOVE and 1:1 coaching are in the footer only.
  */
 
@@ -151,7 +149,7 @@ function Wordmark() {
 
 /* ─────────────────────────── 3. marquee ─────────────────────────── */
 
-const MARQUEE = ["Websites", "Brand systems", "Industry apps", "Custom software", "AI automations", "1:1 AI coaching", "Digital store"];
+const MARQUEE = ["Websites", "Brand systems", "Industry apps", "Custom software", "AI automations", "1:1 AI coaching"];
 
 function Marquee() {
   const row = [...MARQUEE, ...MARQUEE];
@@ -288,44 +286,7 @@ function IndustryIndex({ rates }: { rates?: IndustryRates | null }) {
   );
 }
 
-/* ─────────────────────────── 6. the store ─────────────────────────── */
-
-function Store({ products }: { products: PublicProduct[] }) {
-  if (!products.length) return null;
-  return (
-    <section className="relative -mt-10 rounded-t-[36px] bg-[var(--fm-stone)] md:-mt-14 md:rounded-t-[56px]">
-      <div className="mx-auto max-w-[1320px] px-5 pb-24 pt-24 sm:px-8 md:pb-32 md:pt-32">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Kicker>FrameMind Store</Kicker>
-            <h2 className="mt-5 max-w-3xl text-[clamp(2.4rem,5.6vw,5.2rem)] font-normal leading-[1.02] tracking-[-0.045em]">
-              Tools that <Marked mark="circle">do the work,</Marked> not more PDFs.
-            </h2>
-            <div className="mt-7 flex flex-wrap gap-2 text-[14px]">
-              <span className="rounded-full bg-[#171716] px-4 py-2 text-[#eceae4]">
-                <b className="font-medium text-[var(--fm-lime)]">Apps that work offline</b> in most packs
-              </span>
-              <span className="rounded-full border border-[#1b1b19]/15 px-4 py-2">Made in India, priced in ₹</span>
-              <span className="rounded-full border border-[#1b1b19]/15 px-4 py-2">{products.some((p) => p.buyable) ? "Instant download" : "Launching soon"}</span>
-            </div>
-          </div>
-          <PillLink to="/shop" tone="ink">
-            Visit the store
-          </PillLink>
-        </div>
-        <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
-          {products.map((p, i) => (
-            <Rise key={p.id} delay={i * 0.06}>
-              <ProductCard product={p} />
-            </Rise>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────── 7. how a project runs ─────────────────────────── */
+/* ─────────────────────────── 6. how a project runs ─────────────────────────── */
 
 const STEPS = [
   { n: "01", title: "Tell us what you're building", desc: "A 20-minute call about what you need and whether we're the right fit. No sales script.", tag: "Day 1" },
@@ -339,7 +300,7 @@ function Process() {
   const { scrollYProgress } = useScroll({ target: box, offset: ["start 70%", "end 60%"] });
   const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
-    <section className="fm-dark rounded-t-[36px] md:rounded-t-[56px]">
+    <section className="fm-dark">
       <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-24 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:py-32">
         <div className="md:sticky md:top-32 md:self-start">
           <Kicker className="text-[#d6d4cd]">How it works</Kicker>
@@ -374,7 +335,7 @@ function Process() {
   );
 }
 
-/* ─────────────────────────── 9. call to action ─────────────────────────── */
+/* ─────────────────────────── 7. call to action ─────────────────────────── */
 
 function FinalCta() {
   return (
@@ -402,7 +363,7 @@ function FinalCta() {
 
 /* ─────────────────────────── page ─────────────────────────── */
 
-export default function Home({ products = [], rates }: { products?: PublicProduct[]; rates?: IndustryRates | null }) {
+export default function Home({ rates }: { rates?: IndustryRates | null }) {
   return (
     <div className="overflow-x-clip bg-[var(--fm-stone)]">
       <SEO
@@ -425,7 +386,6 @@ export default function Home({ products = [], rates }: { products?: PublicProduc
       <OwnProjectsSection />
       <SamplesSection />
       <IndustryIndex rates={rates} />
-      <Store products={products} />
       <Process />
       <FinalCta />
     </div>
