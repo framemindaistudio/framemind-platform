@@ -9,7 +9,8 @@ import { MAX_REMINDERS, reminderDue, shareOf } from "@/lib/sign/share";
 import { plainDate } from "@/lib/sign/text";
 import type { SignTemplate } from "@/lib/sign/types";
 import { site } from "@/lib/site";
-import { esc, mailReady, sendMail } from "./mail";
+import { mailReady, sendMail } from "./mail";
+import { brandedMail } from "./mail-design";
 import { listRecords, readSettings, upsertRecord } from "./records";
 
 export const paperUrl = (token: string) => `${site.url.replace(/\/+$/, "")}/papers/${token}`;
@@ -17,32 +18,38 @@ export const paperUrl = (token: string) => `${site.url.replace(/\/+$/, "")}/pape
 /** The email for a paper: its own cover letter, the link, and how to return it signed. */
 export function renderPaperMail(doc: SignDoc, template: SignTemplate, o: { url: string; reminder?: number; replyTo?: string; company: ReturnType<typeof companyOf> }) {
   const ctx = contextOf(doc, o.company);
-  const cover = (template.cover?.(ctx) ?? "").trim();
+  // the letters are written for a paper sent as a file; this email carries a link to it instead
+  const cover = (template.cover?.(ctx) ?? "")
+    .trim()
+    .replace(/\b(a|A)ttached (is|are)\b/g, (_, a: string, verb: string) => `${a === "A" ? "Here" : "here"} ${verb}`)
+    .replace(/\bis attached\b/g, "is ready to open below")
+    .replace(/\b(the) attached\b/gi, "$1");
   const signer = (doc.signatories ?? [])[0];
   const due = doc.dueBy ? plainDate(doc.dueBy) : "";
   const name = template.name;
   const subject = o.reminder ? `Reminder: ${name} to sign${due ? `, due ${due}` : ""}` : `${name} from FrameMind, to sign`;
-  const opening = o.reminder ? `A gentle reminder: the ${name.toLowerCase()} we sent is still waiting for your signature${due ? `, and it is due back on ${due}` : ""}.` : "";
+  const opening = o.reminder ? `A gentle reminder: the ${name} we sent is still waiting for your signature${due ? `, and it is due back on ${due}` : ""}.` : "";
   const steps = [
-    "Open the paper with the button below and print it on A4 (or save it as a PDF).",
+    "Open the paper with the button above and print it on A4 (or save it as a PDF).",
     template.initials ? "Sign the last page and initial every page." : "Sign where your name is printed.",
     `Send it back${due ? ` by ${due}` : ""}: upload the signed copy on the same page (a PDF, or a photo of every page), reply to this email with it, or hand it to us.`,
   ];
   const paras = [opening, ...cover.split(/\n{2,}/)].filter(Boolean);
 
-  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#f5f4f0">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4f0"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fbf9f4;border:1px solid #e0d8c6">
-  <tr><td style="background:#0d0d0d;padding:18px 24px;font:600 11px/1.4 Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#f5f4f0">FrameMind · ${esc(doc.ref || "Document to sign")}</td></tr>
-  <tr><td style="padding:24px 24px 6px;font:700 22px/1.25 Arial,Helvetica,sans-serif;color:#161616">${esc(name)}</td></tr>
-  <tr><td style="padding:0 24px">${paras.map((p) => `<p style="font:15px/1.6 Arial,Helvetica,sans-serif;color:#0d0d0d;margin:12px 0">${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</td></tr>
-  <tr><td style="padding:12px 24px 4px"><a href="${esc(o.url)}" style="display:inline-block;background:#0d0d0d;color:#f5f4f0;font:600 15px/1 Arial,Helvetica,sans-serif;padding:14px 20px;text-decoration:none">Open the paper</a></td></tr>
-  <tr><td style="padding:18px 24px 6px;font:600 11px/1.4 Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7a7a7a">How to sign it</td></tr>
-  <tr><td style="padding:0 24px"><ol style="margin:0;padding-left:20px;font:14px/1.6 Arial,Helvetica,sans-serif;color:#0d0d0d">${steps.map((s) => `<li style="margin:4px 0">${esc(s)}</li>`).join("")}</ol></td></tr>
-  <tr><td style="padding:18px 24px 24px;font:13px/1.5 Arial,Helvetica,sans-serif;color:#4a4a4a">${signer ? `${esc(signer.name)}${signer.title ? `, ${esc(signer.title)}` : ""}<br>` : ""}FrameMind · Journey of Visionation &amp; Excellence${o.replyTo ? `<br>${esc(o.replyTo)}` : ""}
-    <div style="font:12px/1.5 Arial,Helvetica,sans-serif;color:#7a7a7a;margin-top:14px">This link is for you alone; please do not forward it. If the button does not work, copy this address into your browser: ${esc(o.url)}</div></td></tr>
-</table></td></tr></table></body></html>`;
+  const html = brandedMail({
+    siteUrl: site.url,
+    subject,
+    preheader: o.reminder ? opening : `Please read it, sign it and send it back${due ? ` by ${due}` : ""}.`,
+    title: name,
+    highlight: o.reminder ? "still to sign." : "to sign.",
+    facts: [["For", doc.partyName ?? ""], ["Reference", doc.ref ?? ""], ["Return by", due]],
+    paras,
+    button: { text: "Open the paper", url: o.url },
+    steps: { title: "How to sign it", items: steps },
+    signer,
+    replyTo: o.replyTo,
+    note: `This link is for you alone; please do not forward it. If the button does not work, copy this address into your browser: ${o.url}`,
+  });
 
   const text = [
     ...paras,
