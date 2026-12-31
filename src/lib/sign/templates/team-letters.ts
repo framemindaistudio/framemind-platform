@@ -18,6 +18,14 @@ const linesOf = (ctx: DocContext, key: string) => val(ctx, key).split("\n").map(
 const inSentence = (text: string) => text.replace(/[\s.;,]+$/, "");
 /** Lines to write on, one under the other. */
 const writeLines = (n: number, mm = 165) => Array.from({ length: n }, () => line(mm)).join("\n");
+/** "a | b | c" lines as table rows with `n` cells: missing cells stay empty, extra bars stay in the last cell. */
+const rowsOf = (ctx: DocContext, key: string, n: number) =>
+  linesOf(ctx, key).map((l) => {
+    const cells = l.split("|").map((c) => c.trim());
+    const row = [...cells.slice(0, n - 1), cells.slice(n - 1).join(" | ")];
+    while (row.length < n) row.push("");
+    return row;
+  });
 const dear = (ctx: DocContext) => `Dear ${firstName(ctx.party.name) || line(40)},`;
 const hi = (ctx: DocContext) => `Hi ${firstName(ctx.party.name) || "there"}`;
 
@@ -39,6 +47,80 @@ function standing(ctx: DocContext) {
 }
 
 /* ───────────────────────────── 1. internship offer ───────────────────────────── */
+
+/**
+ * The same offer for a VTU student. VTU's circular VTU/BGM/Internship/1091/2026/5581 (30 December 2026, section 5.3 B)
+ * lists four statements an MSME's or startup's offer letter must carry, on letterhead, signed and stamped.
+ */
+function vtuOffer(ctx: DocContext): Block[] {
+  const J = brand(ctx);
+  const hybrid = val(ctx, "mode") === "hybrid";
+  const mode = hybrid ? "Hybrid, with at least 50% offline (in-person) attendance" : val(ctx, "mode") === "offline" ? "100% offline (in-person)" : line(60);
+  const address = or(ctx.company.address, 90);
+  const plan = rowsOf(ctx, "plan", 3);
+  const tools = rowsOf(ctx, "tools", 2);
+  const goals = rowsOf(ctx, "goals", 2);
+  const replaces = val(ctx, "replaces");
+  const months = val(ctx, "months");
+  const days = (Date.parse(val(ctx, "end")) - Date.parse(val(ctx, "start"))) / 86_400_000 + 1;
+  const weeks = days >= 7 ? Math.floor(days / 7) : 0;
+  return [
+    { t: "to", lines: addressee(ctx) },
+    { t: "subject", text: `Offer of internship: ${fill(ctx, "area", 60)}` },
+    { t: "p", text: dear(ctx) },
+    {
+      t: "p",
+      text: `We are glad to offer you an internship with ${J}. You will do practical design and software work under a mentor. An internship does not promise a job at the end.${replaces ? ` This letter replaces our earlier offer ${inSentence(replaces)}.` : ""}`,
+    },
+    {
+      t: "table",
+      widths: [26, 74],
+      rows: [
+        ["Role", fill(ctx, "area", 60)],
+        ["College details", fill(ctx, "student", 110)],
+        ["Period", `${dateOf(ctx, "start")} to ${dateOf(ctx, "end")}${months ? ` (${months} ${months === "1" ? "month" : "months"}${weeks ? `, ${weeks} weeks` : ""})` : ""}`],
+        ["Mode", mode],
+        ["Office", address],
+        ["Reporting schedule", fill(ctx, "hours", 90)],
+        ["Mentor", fill(ctx, "mentor", 50)],
+        ["Monthly stipend", `${moneyWords(ctx, "stipend")}, paid each month by bank transfer or UPI`],
+        ["Leave", `${fill(ctx, "leave", 10)} ${val(ctx, "leave") === "1" ? "day" : "days"} for each month of the internship. Ask for planned leave at least 7 days ahead.`],
+        ["Ending early", `Either side may end the internship with ${fill(ctx, "notice", 10)} days' written notice. ${J} may end it at once for a serious breach of the Code of Conduct, of confidentiality or of the Data Security Undertaking.`],
+      ],
+    },
+    { t: "h", text: "Your work" },
+    { t: "p", text: "You will work on practical projects from research and design to building, testing and launch. Your mentor reviews your work through the week and holds a scored review every month." },
+    ...(plan.length ? [{ t: "table", head: ["Project", "Dates", "What you deliver"], widths: [24, 24, 52], rows: plan } as Block] : []),
+    { t: "h", text: "Languages, frameworks and tools" },
+    tools.length ? { t: "table", widths: [26, 74], rows: tools } : { t: "p", text: writeLines(4) },
+    { t: "h", text: "Learning outcomes" },
+    goals.length ? { t: "table", widths: [26, 74], rows: goals } : { t: "p", text: writeLines(4) },
+    { t: "h", text: "Statements required by Visvesvaraya Technological University (VTU)" },
+    {
+      t: "list",
+      ordered: true,
+      items: [
+        `${b("Stipend-based and strictly free of cost.")} ${J} pays the student a stipend of ${moneyWords(ctx, "stipend")} a month. No tuition, registration, training, certification, kit, seat-booking or refundable caution fee is collected from the student, directly or indirectly.`,
+        `${b(`Mode of internship: ${mode}.`)} The student reports to ${J}, ${address}. Reporting schedule: ${fill(ctx, "hours", 90)}. The internship is not conducted 100% online or fully remote.`,
+        `${b("Nature of the organization.")} ${J} is a genuine MSME, Udyam Registration No. ${fill(ctx, "udyam", 50)}, engaged in designing and developing websites, software and AI products. It is not an EdTech platform, coding bootcamp or skill-training institute.`,
+        `${b("Removal and blacklisting.")} If the company is found collecting any fees or charges from students, or violating the offline or non-EdTech norms, at any stage, Visvesvaraya Technological University (VTU) reserves the right to immediately remove and blacklist the company from the University Internship Portal without prior notice, and to initiate appropriate administrative action, including cancellation of associated internship approvals and credits.`,
+      ],
+    },
+    { t: "h", text: "To complete on or before your first day" },
+    {
+      t: "list",
+      items: [
+        "A copy of a government identity document.",
+        "Your signature on the Non-Disclosure and Intellectual Property Agreement, the Code of Conduct, and the Data Security Undertaking.",
+        "The Joining Details Form, with your PAN, your bank or UPI details for the stipend, and an emergency contact.",
+      ],
+    },
+    { t: "p", text: `Keep your VTU internship diary up to date for every working day. When you complete the internship, ${J} gives you an Internship Completion Letter that states the period and the work you did.` },
+    { t: "p", text: `To accept, sign below and return this letter${val(ctx, "acceptBy") ? ` by ${b(dateOf(ctx, "acceptBy"))}. The offer lapses after that date` : ""}. By signing, you accept this internship on the terms above and will start on ${dateOf(ctx, "start")}.` },
+    { t: "p", text: "Yours sincerely," },
+    { t: "sign", blocks: [...studioSign(ctx, { lines: [] }), partySign(ctx, "Accepted by", { title: "" })] },
+  ];
+}
 
 export const internshipOffer: SignTemplate = {
   id: "internship-offer",
@@ -77,8 +159,16 @@ export const internshipOffer: SignTemplate = {
     { key: "leave", label: "Leave (days a month)", kind: "number", default: "1", half: true },
     { key: "notice", label: "Notice to end the internship (days)", kind: "number", default: "7", half: true },
     { key: "acceptBy", label: "Sign and return by", kind: "date", half: true },
+    { key: "mode", label: "Mode", kind: "select", half: true, options: [{ value: "", label: "Not stated" }, { value: "offline", label: "100% offline (in-person)" }, { value: "hybrid", label: "Hybrid, at least 50% offline" }] },
+    { key: "student", label: "College details (optional)", kind: "text", placeholder: "USN, branch, college" },
+    { key: "plan", label: "Project plan (optional)", kind: "textarea", placeholder: "One per line: Project | Dates | What you deliver" },
+    { key: "tools", label: "Languages, frameworks and tools (optional)", kind: "textarea", placeholder: "One per line: Languages | HTML5, CSS3, JavaScript" },
+    { key: "university", label: "University statements", kind: "select", half: true, options: [{ value: "", label: "None" }, { value: "vtu", label: "VTU (circular 5581, 30 Dec 2026)" }], help: "Adds the four statements VTU asks a startup or MSME to print. Fill in the mode, the working days and hours, and the Udyam number." },
+    { key: "udyam", label: "Udyam registration number", kind: "text", half: true },
+    { key: "replaces", label: "Replaces an earlier letter (optional)", kind: "text", placeholder: "FM/HR/26-27/010 dated 1 June 2026" },
   ],
   build(ctx) {
+    if (val(ctx, "university") === "vtu") return vtuOffer(ctx);
     const J = brand(ctx);
     const goals = linesOf(ctx, "goals");
     const hours = val(ctx, "hours");
