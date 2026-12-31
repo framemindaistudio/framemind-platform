@@ -25,6 +25,9 @@ import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSec
  *   5. the industry apps on a 3D ring
  *   6. how a project runs
  *   7. a lime panel to start a project
+ * Backgrounds alternate and each section's rounded top rises over the one before it: work on stone, own projects on
+ * graphite, samples on pale lime, industry apps on graphite, how it works on stone, then the lime panel on graphite.
+ * Keep it that way when adding a section.
  * The store is not on this page (founder, 31 Dec 2026): it is in the menu and the footer.
  * 360VUE, Vritta, JOVE and 1:1 coaching are in the footer only.
  */
@@ -218,7 +221,7 @@ function IndustryIndex({ rates }: { rates?: IndustryRates | null }) {
 
   const ind = INDUSTRIES[active]!;
   return (
-    <section className="fm-dark relative overflow-hidden rounded-t-[36px] md:rounded-t-[56px]">
+    <section className="fm-dark relative -mt-10 overflow-hidden rounded-t-[36px] md:-mt-14 md:rounded-t-[56px]">
       <div className="relative mx-auto max-w-[1320px] px-5 pb-24 pt-24 sm:px-8 md:pb-32 md:pt-32">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -300,30 +303,30 @@ function Process() {
   const { scrollYProgress } = useScroll({ target: box, offset: ["start 70%", "end 60%"] });
   const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
-    <section className="fm-dark">
+    <section className="relative -mt-10 rounded-t-[36px] md:-mt-14 md:rounded-t-[56px] bg-[var(--fm-stone)] pb-10 md:pb-14">
       <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-24 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:py-32">
         <div className="md:sticky md:top-32 md:self-start">
-          <Kicker className="text-[#d6d4cd]">How it works</Kicker>
-          <MaskLines className="mt-5 text-[clamp(2.4rem,5vw,4.6rem)] font-normal leading-[0.98] tracking-[-0.045em]" lines={["From first message", <span key="b" className="text-[#9a9890]">to final delivery.</span>]} />
+          <Kicker>How it works</Kicker>
+          <MaskLines className="mt-5 text-[clamp(2.4rem,5vw,4.6rem)] font-normal leading-[0.98] tracking-[-0.045em]" lines={["From first message", <span key="b" className="text-[#6f6d66]">to final delivery.</span>]} />
           <div className="mt-8">
-            <PillLink to="/connect">Book the 20-minute call</PillLink>
+            <PillLink to="/connect" tone="ink">Book the 20-minute call</PillLink>
           </div>
         </div>
 
         <div ref={box} className="relative">
-          <div className="absolute bottom-6 left-[22px] top-6 w-px bg-white/10" />
-          <motion.div style={{ scaleY: fill }} className="absolute bottom-6 left-[22px] top-6 w-px origin-top bg-[var(--fm-lime)]" />
+          <div className="absolute bottom-6 left-[22px] top-6 w-px bg-[#1b1b19]/15" />
+          <motion.div style={{ scaleY: fill }} className="absolute bottom-6 left-[22px] top-6 w-px origin-top bg-[#1b1b19]" />
           <ol className="flex flex-col gap-5">
             {STEPS.map((s, i) => (
               <Rise key={s.n} delay={i * 0.05}>
                 <li className="relative flex gap-5">
                   <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#171716] font-mono text-[12px] text-[var(--fm-lime)]">{s.n}</span>
-                  <div className="flex-1 rounded-[22px] border border-white/8 bg-[#1f1f1d] p-6 transition-colors hover:border-white/20 md:p-7">
+                  <div className="flex-1 rounded-[22px] border border-[#1b1b19]/10 bg-white p-6 transition-colors hover:border-[#1b1b19]/30 md:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-xl font-normal tracking-[-0.02em] md:text-2xl">{s.title}</h3>
-                      <span className="rounded-full bg-[#2a2a27] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a9890]">{s.tag}</span>
+                      <span className="rounded-full bg-[#eceae4] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#55534d]">{s.tag}</span>
                     </div>
-                    <p className="mt-3 text-[15px] leading-relaxed text-[#aaa8a0]">{s.desc}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-[#55534d]">{s.desc}</p>
                   </div>
                 </li>
               </Rise>
@@ -339,7 +342,7 @@ function Process() {
 
 function FinalCta() {
   return (
-    <section className="bg-[#171716] px-3 pb-3 sm:px-5 sm:pb-5">
+    <section className="relative -mt-10 rounded-t-[36px] md:-mt-14 md:rounded-t-[56px] bg-[#171716] p-3 sm:p-5">
       <div className="relative overflow-hidden rounded-[32px] bg-[var(--fm-lime)] text-[#171716] md:rounded-[48px]">
         <div className="mx-auto max-w-[1320px] px-6 py-20 sm:px-10 md:py-28">
           <Kicker className="opacity-80">Start here</Kicker>
