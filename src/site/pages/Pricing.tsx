@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { INDUSTRIES } from "@/lib/content/industries";
 import { INDUSTRY_ICONS } from "@/site/pages/Industries";
 import { Link } from "@/site/router";
@@ -9,6 +9,7 @@ import {
   Check, Download, ArrowRight, FileText, Building2,
 } from "lucide-react";
 import SEO from "@/site/components/SEO";
+import PriceSheet from "@/site/components/PriceSheet";
 import { submitLead } from "@/site/leads";
 import { inr, packagingWith } from "@/lib/content/packaging";
 import { WEBSITE_SERVICES, type Group, type Option, type ServiceDef, type ServiceId, type ServiceNote } from "@/lib/content/site-pricing";
@@ -575,7 +576,7 @@ function ServiceNotesAccordion({ notes }: { notes: ServiceNote[] }) {
     <div className="border border-border rounded-xl overflow-hidden">
       <div className="px-4 py-2.5 bg-secondary border-b border-border flex items-center gap-2">
         <span className="w-1 h-4 rounded-full bg-foreground/20" />
-        <span className="text-xs font-semibold">Service Notes</span>
+        <span className="text-[15px] font-semibold">Service notes</span>
       </div>
       {notes.map((note, i) => (
         <div key={note.title} className={i > 0 ? "border-t border-border" : ""}>
@@ -583,7 +584,7 @@ function ServiceNotesAccordion({ notes }: { notes: ServiceNote[] }) {
             onClick={() => setOpen(open === i ? null : i)}
             className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-secondary/50 transition-colors"
           >
-            <span className="text-xs font-medium">{note.title}</span>
+            <span className="text-[15px] font-medium">{note.title}</span>
             <span className={`text-muted-foreground text-xs transition-transform duration-200 ${open === i ? "rotate-180" : ""}`}>▾</span>
           </button>
           {open === i && (
@@ -591,13 +592,13 @@ function ServiceNotesAccordion({ notes }: { notes: ServiceNote[] }) {
               {Array.isArray(note.content) ? (
                 <ul className="space-y-1">
                   {note.content.map(item => (
-                    <li key={item} className="flex items-start gap-2 text-xs text-muted-foreground">
-                      <span className="text-[#C8F135] mt-0.5 shrink-0">✓</span>{item}
+                    <li key={item} className="flex items-start gap-2 text-[14px] text-muted-foreground">
+                      <span className="text-[#5a7800] shrink-0">✓</span>{item}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-muted-foreground leading-relaxed">{note.content}</p>
+                <p className="text-[14px] text-muted-foreground leading-relaxed">{note.content}</p>
               )}
             </div>
           )}
@@ -615,39 +616,39 @@ function OptionCard({ option, selected, type, onToggle }: {
   return (
     <button
       onClick={onToggle}
-      className={`relative w-full text-left px-4 py-3.5 rounded-xl border transition-all duration-150 group ${
+      className={`relative w-full text-left px-5 py-4 rounded-2xl border transition-all duration-150 group ${
         selected
           ? "border-[#171716] bg-[#171716]"
           : "border-border bg-background hover:border-foreground/30 hover:bg-secondary/40"
       }`}
     >
       <div className="flex items-start gap-3">
-        <span className={`shrink-0 mt-0.5 w-4 h-4 flex items-center justify-center border transition-all ${
-          type === "radio" ? "rounded-full" : "rounded-xl"
-        } ${selected ? "bg-[#C8F135] border-[#C8F135]" : "border-border"}`}>
-          {selected && <Check size={9} className="text-[#171716]" strokeWidth={3} />}
+        <span className={`shrink-0 mt-0.5 w-5 h-5 flex items-center justify-center border transition-all ${
+          type === "radio" ? "rounded-full" : "rounded-md"
+        } ${selected ? "bg-[#C8F135] border-[#C8F135]" : "border-foreground/35"}`}>
+          {selected && <Check size={12} className="text-[#171716]" strokeWidth={3} />}
         </span>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className={`text-sm font-medium leading-snug ${selected ? "text-[#eceae4]" : "text-foreground"}`}>
+              <p className={`text-[16px] font-medium leading-snug ${selected ? "text-[#eceae4]" : "text-foreground"}`}>
                 {option.label}
                 {option.unit && (
-                  <span className={`text-xs font-normal ml-1 ${selected ? "text-[#888]" : "text-muted-foreground"}`}>{option.unit}</span>
+                  <span className={`text-[13px] font-normal ml-1 ${selected ? "text-[#aaa8a0]" : "text-muted-foreground"}`}>{option.unit}</span>
                 )}
               </p>
               {option.desc && (
-                <p className={`text-xs mt-0.5 leading-snug ${selected ? "text-[#666]" : "text-muted-foreground"}`}>{option.desc}</p>
+                <p className={`text-[14px] mt-1 leading-snug ${selected ? "text-[#aaa8a0]" : "text-muted-foreground"}`}>{option.desc}</p>
               )}
             </div>
             <div className="flex flex-col items-end gap-1 shrink-0 ml-2">
-              <span className={`text-sm font-bold tabular-nums ${selected ? "text-[#C8F135]" : "text-foreground"}`}>
+              <span className={`text-[16px] font-semibold tabular-nums ${selected ? "text-[#C8F135]" : "text-foreground"}`}>
                 {option.price === 0
-                  ? (option.isBase ? "" : <span className="text-xs font-normal text-muted-foreground">Included</span>)
+                  ? (option.isBase ? "" : <span className={`text-[14px] font-normal ${selected ? "text-[#aaa8a0]" : "text-muted-foreground"}`}>Included</span>)
                   : `${option.isBase ? "" : "+"}₹${option.price.toLocaleString("en-IN")}`}
               </span>
               {option.tag && (
-                <span className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-xl ${
+                <span className={`text-[12px] font-medium px-2 py-0.5 rounded-full ${
                   selected ? "bg-[#C8F135]/20 text-[#C8F135]" : "bg-secondary text-muted-foreground"
                 }`}>{option.tag}</span>
               )}
@@ -661,7 +662,7 @@ function OptionCard({ option, selected, type, onToggle }: {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-export default function Pricing({ rates = null, gstOn = null }: { rates?: PublicRates | null; gstOn?: boolean | null }) {
+export default function Pricing({ rates = null, gstOn = null, appsFrom = 0 }: { rates?: PublicRates | null; gstOn?: boolean | null; appsFrom?: number }) {
   const SERVICES = useMemo(() => servicesFrom(rates), [rates]);
   const faqs = useMemo(() => faqsFor(gstOn), [gstOn]);
   const steps = rates?.bundleSteps?.length ? rates.bundleSteps : DEFAULT_STEPS;
@@ -683,9 +684,25 @@ export default function Pricing({ rates = null, gstOn = null }: { rates?: Public
   // /pricing?service=brand (linked from /packaging) opens that service
   useEffect(() => {
     const want = new URLSearchParams(window.location.search).get("service");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the address bar after hydration
-    if (want && SERVICES.some((x) => x.id === want)) setActiveId(want as ServiceId);
+    if (want && SERVICES.some((x) => x.id === want)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the address bar after hydration
+      setActiveId(want as ServiceId);
+      document.getElementById("build")?.scrollIntoView();
+    }
   }, [SERVICES]);
+  // a service on the sheet opens in the quote builder below it
+  const pick = useCallback((id: ServiceId) => {
+    setActiveId(id);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("build")?.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  }, []);
+  // phones: keep the chosen service's tab in view in the sideways row
+  const chips = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = chips.current;
+    const chip = row?.children[SERVICES.findIndex((x) => x.id === activeId)] as HTMLElement | undefined;
+    if (row && chip) row.scrollTo({ left: chip.offsetLeft - 16 });
+  }, [activeId, SERVICES]);
   const service = SERVICES.find(s => s.id === activeId)!;
   const selections = allSelections[activeId];
 
@@ -733,36 +750,230 @@ export default function Pricing({ rates = null, gstOn = null }: { rates?: Public
       />
       <div className="min-h-screen">
 
-        {/* ── Hero ── */}
-        <section className="bg-[#171716] relative overflow-hidden pt-[76px] sm:pt-[84px]">
-          <div className="absolute top-0 inset-x-0 h-[2px] bg-[#C8F135]" />
-          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-14 md:pt-20 pb-14 md:pb-20">
-            <div className="max-w-3xl">
-              <div className="flex items-center gap-3 mb-8">
-                <span className="w-2 h-2 rounded-full bg-[#C8F135] animate-pulse" />
-                <span className="font-mono text-[11px] text-[#8a8882] uppercase tracking-[0.2em]">FrameMind AI Studio · Interactive pricing</span>
-              </div>
-              <h1 className="text-4xl sm:text-5xl md:text-[66px] font-semibold text-[#eceae4] tracking-[-0.05em] leading-[1.0] mb-6">
-                Your project.<br />
-                <em className="not-italic text-[#C8F135]">Your price, upfront.</em>
-              </h1>
-              <p className="text-base text-[#666] leading-relaxed max-w-lg mb-8">
-                Choose your service, configure what you need, and see an estimate straight away. Download it as a PDF with a full breakdown; we confirm the final price after a 20-minute call on scope.
-              </p>
-              <div className="flex flex-wrap gap-2">
+        {/* ── Everything on one sheet ── */}
+        <PriceSheet
+          services={SERVICES}
+          packaging={packagingWith(rates?.packaging).tiers}
+          bundleTop={Math.max(0, ...steps.map((st) => st.discountPercent))}
+          appsFrom={appsFrom}
+          gst={gstSentence(gstOn)}
+          onPick={pick}
+        />
+
+        {/* ── Configurator ── */}
+        <section id="build" className="scroll-mt-20 max-w-[1400px] mx-auto px-5 sm:px-8 py-12 md:py-16">
+          <h2 className="mb-8 text-[clamp(2rem,3.8vw,3.4rem)] font-normal leading-[1] tracking-[-0.045em] md:mb-10">Build your quote.</h2>
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
+
+            {/* Service picker — left sidebar */}
+            <div className="lg:w-[230px] shrink-0">
+              <p className="text-[15px] text-muted-foreground mb-3 hidden lg:block">Service</p>
+              {/* Mobile: horizontal scroll */}
+              <div ref={chips} className="relative flex lg:hidden gap-2 overflow-x-auto pb-2">
                 {SERVICES.map(s => {
                   const Icon = iconOf(s.icon);
+                  const isBundle = s.id === "bundle";
+                  const active = activeId === s.id;
                   return (
                     <button key={s.id} onClick={() => setActiveId(s.id)}
-                      className={`inline-flex items-center gap-1.5 font-mono text-[10px] border px-3 py-1.5 rounded-xl uppercase tracking-widest transition-colors ${
-                        s.id === activeId ? "border-[#C8F135] text-[#C8F135]" : "border-[#222] text-[#8a8882] hover:border-[#444] hover:text-[#888]"
+                      className={`shrink-0 flex items-center gap-2 px-4 py-3 rounded-xl text-[15px] font-medium transition-all whitespace-nowrap ${
+                        isBundle
+                          ? active ? "bg-[#C85A00] text-white" : "border border-[#C85A00]/40 text-[#C85A00]"
+                          : active ? "bg-[#171716] text-[#eceae4]" : "border border-border text-muted-foreground"
                       }`}>
-                      <Icon size={10} />{s.tabName ?? s.name}
+                      <Icon size={16} />{s.tabName ?? s.name}
+                    </button>
+                  );
+                })}
+              </div>
+              {/* Desktop: vertical list */}
+              <div className="hidden lg:flex flex-col gap-1.5">
+                {SERVICES.map(s => {
+                  const Icon = iconOf(s.icon);
+                  const isBundle = s.id === "bundle";
+                  const active = activeId === s.id;
+                  return (
+                    <button key={s.id} onClick={() => setActiveId(s.id)}
+                      className={`flex items-center gap-2.5 w-full px-4 py-3.5 rounded-xl text-[16px] font-medium transition-all text-left ${
+                        isBundle
+                          ? active
+                            ? "bg-[#C85A00] text-white"
+                            : "bg-orange-50 text-[#C85A00] hover:bg-orange-100 border border-orange-200"
+                          : active
+                            ? "bg-[#171716] text-[#eceae4]"
+                            : "border border-border text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      }`}>
+                      <Icon size={18} className={active && !isBundle ? "text-[#C8F135]" : ""} />
+                      <span className="flex-1">{s.tabName ?? s.name}</span>
+                      {isBundle && !active && (
+                        <span className="text-[12px] font-medium">Save</span>
+                      )}
                     </button>
                   );
                 })}
               </div>
             </div>
+
+            {/* Option groups — main area */}
+            <div className="flex-1 min-w-0">
+              <div className="mb-8 pb-6 border-b border-border">
+                <h3 className="text-[1.9rem] leading-tight font-normal tracking-[-0.04em] mb-2">{service.name}</h3>
+                <p className="text-[16px] text-muted-foreground leading-relaxed max-w-[62ch]">{service.description}</p>
+              </div>
+
+              <div className="flex flex-col gap-10">
+                {activeGroups(service, selections).map(group => {
+                  const currentRadio = selections[group.id] as string;
+                  const currentCheckbox = (selections[group.id] as string[]) ?? [];
+                  return (
+                    <div key={group.id}>
+                      <div className="mb-3">
+                        <div className="flex items-center gap-2 mb-0.5">
+                          <span className={`w-1 h-4 rounded-full ${group.type === "radio" ? "bg-[#C8F135]" : "bg-foreground/20"}`} />
+                          <h4 className="text-[1.15rem] font-semibold tracking-[-0.02em]">{group.title}</h4>
+                          <span className={`text-[13px] px-2.5 py-0.5 rounded-full ${
+                            group.type === "radio" ? "bg-[#C8F135]/40 text-[#3d4a00]" : "bg-secondary text-muted-foreground"
+                          }`}>{group.type === "radio" ? "Choose one" : "Choose any"}</span>
+                        </div>
+                        {group.subtitle && <p className="text-[14px] text-muted-foreground ml-3 mt-1 leading-relaxed">{group.subtitle}</p>}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {group.options.map(opt => (
+                          <OptionCard
+                            key={opt.id}
+                            option={opt}
+                            type={group.type}
+                            selected={
+                              group.type === "radio"
+                                ? currentRadio === opt.id
+                                : currentCheckbox.includes(opt.id)
+                            }
+                            onToggle={() => toggleOption(group, opt.id)}
+                          />
+                        ))}
+                      </div>
+                      {group.note && (
+                        <p className="text-[13px] text-muted-foreground mt-3 ml-1 leading-relaxed">
+                          {group.note}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+
+                {/* Service notes accordion (social media) */}
+                {service.serviceNotes && service.serviceNotes.length > 0 && (
+                  <ServiceNotesAccordion notes={service.serviceNotes} />
+                )}
+              </div>
+            </div>
+
+            {/* Quote summary — sticky right panel */}
+            <div className="lg:w-[330px] shrink-0">
+              <div className="lg:sticky lg:top-28">
+                <div className="bg-[#171716] rounded-xl overflow-hidden shadow-2xl">
+                  {/* Panel header */}
+                  <div className="bg-[#C8F135] px-5 py-3 flex items-center gap-2">
+                    <FileText size={16} className="text-[#171716]" />
+                    <span className="text-[16px] text-[#171716] font-semibold">Your quote</span>
+                    {hasSelections && (
+                      <span className="ml-auto text-[13px] text-[#171716]/75">{service.name}</span>
+                    )}
+                  </div>
+
+                  <div className="p-5">
+                    {/* Empty state */}
+                    {!hasSelections && (
+                      <div className="py-10 text-center">
+                        <div className="w-10 h-10 border border-[#1f1f1d] rounded-xl flex items-center justify-center mx-auto mb-3">
+                          {(() => { const Icon = iconOf(service.icon); return <Icon size={16} className="text-[#6f6d66]" />; })()}
+                        </div>
+                        <p className="text-[15px] text-[#aaa8a0] leading-relaxed">
+                          Choose options and<br />your price adds up here.
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Line items */}
+                    {hasSelections && (
+                      <div className="flex flex-col gap-2.5 mb-5 max-h-56 overflow-y-auto pr-1">
+                        {quote.lineItems.map((li, i) => (
+                          <div key={i} className="flex items-start justify-between gap-2">
+                            <p className="text-[14px] text-[#aaa8a0] leading-snug flex-1">{li.label}</p>
+                            <p className="text-[14px] text-[#d6d4cd] font-medium shrink-0 tabular-nums">
+                              ₹{li.price.toLocaleString("en-IN")}{service.unit === "month" ? "/mo" : ""}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Totals */}
+                    {hasSelections && (
+                      <div className="border-t border-[#1f1f1d] pt-4 flex flex-col gap-2 mb-5">
+                        {quote.discountPct > 0 && (
+                          <>
+                            <div className="flex justify-between text-[14px]">
+                              <span className="text-[#8a8882]">Subtotal</span>
+                              <span className="text-[#777] tabular-nums">₹{quote.subtotal.toLocaleString("en-IN")}</span>
+                            </div>
+                            <div className="flex justify-between text-[14px]">
+                              <span className="text-green-400">Discount ({quote.discountPct}%)</span>
+                              <span className="text-green-400 tabular-nums">− ₹{quote.discountAmount.toLocaleString("en-IN")}</span>
+                            </div>
+                          </>
+                        )}
+                        <div className="flex justify-between items-end pt-1">
+                          <span className="text-[15px] text-[#eceae4] font-semibold">Total estimate</span>
+                          <div className="text-right">
+                            <span className="text-[1.9rem] font-semibold tracking-[-0.03em] text-[#C8F135] tabular-nums">
+                              ₹{quote.total.toLocaleString("en-IN")}
+                            </span>
+                            {service.unit === "month" && (
+                              <span className="text-sm text-[#666]">/mo</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Download button: asks name and phone first */}
+                    <button
+                      onClick={() => {
+                        if (!hasSelections) return;
+                        setAskError("");
+                        setAsking(true);
+                      }}
+                      disabled={!hasSelections}
+                      className="w-full bg-[#C8F135] text-[#171716] py-3 text-sm font-bold rounded-xl hover:bg-[#b8e020] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed"
+                    >
+                      <Download size={13} />
+                      Download Quote as PDF
+                    </button>
+
+                    {sentNo ? (
+                      <p className="text-[13px] text-[#C8F135] text-center mt-2.5 leading-relaxed">
+                        Quote {sentNo} is with us — we&apos;ll be in touch. Your PDF opened in a new tab.
+                      </p>
+                    ) : hasSelections ? (
+                      <p className="text-[13px] text-[#aaa] text-center mt-2.5 leading-relaxed">
+                        Estimate only. Final price confirmed after a discovery call.
+                      </p>
+                    ) : null}
+
+                    {/* Talk to us */}
+                    <div className="mt-5 pt-4 border-t border-[#1f1f1d] flex flex-col gap-2">
+                      <p className="text-[14px] text-[#aaa]">Want to talk through your quote?</p>
+                      <Link to="/connect"
+                        className="w-full border border-white/20 text-[#d6d4cd] hover:text-[#eceae4] hover:border-white/40 py-3 text-[14px] font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        Book a free 20-min call <ArrowRight size={11} />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </section>
 
@@ -797,235 +1008,19 @@ export default function Pricing({ rates = null, gstOn = null }: { rates?: Public
         <section className="border-b border-border bg-secondary/30">
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center gap-4">
             <div className="shrink-0">
-              <p className="text-sm font-bold">Running a business in one of these industries?</p>
-              <p className="text-xs text-muted-foreground">Get a ready-made app with your name — a setup fee and a monthly plan.</p>
+              <p className="text-[17px] font-semibold tracking-[-0.02em]">Running a business in one of these industries?</p>
+              <p className="text-[14px] text-muted-foreground">Get a ready-made app with your name: a setup fee and a monthly plan.</p>
             </div>
             <div className="flex flex-wrap gap-2 lg:ml-auto">
               {INDUSTRIES.map((ind) => {
                 const Icon = INDUSTRY_ICONS[ind.icon] ?? Building2;
                 return (
-                  <Link key={ind.id} to={`/industries/${ind.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium hover:border-foreground/40">
-                    <Icon size={12} /> {ind.name}
+                  <Link key={ind.id} to={`/industries/${ind.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-[14px] font-medium hover:border-foreground/40">
+                    <Icon size={15} /> {ind.name}
                   </Link>
                 );
               })}
             </div>
-          </div>
-        </section>
-
-        {/* ── Configurator ── */}
-        <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-10 md:py-14">
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
-
-            {/* Service picker — left sidebar */}
-            <div className="lg:w-[200px] shrink-0">
-              <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest mb-3 hidden lg:block">Service</p>
-              {/* Mobile: horizontal scroll */}
-              <div className="flex lg:hidden gap-2 overflow-x-auto pb-2">
-                {SERVICES.map(s => {
-                  const Icon = iconOf(s.icon);
-                  const isBundle = s.id === "bundle";
-                  const active = activeId === s.id;
-                  return (
-                    <button key={s.id} onClick={() => setActiveId(s.id)}
-                      className={`shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-all whitespace-nowrap ${
-                        isBundle
-                          ? active ? "bg-[#C85A00] text-white" : "border border-[#C85A00]/40 text-[#C85A00]"
-                          : active ? "bg-[#171716] text-[#eceae4]" : "border border-border text-muted-foreground"
-                      }`}>
-                      <Icon size={12} />{s.tabName ?? s.name}
-                    </button>
-                  );
-                })}
-              </div>
-              {/* Desktop: vertical list */}
-              <div className="hidden lg:flex flex-col gap-1.5">
-                {SERVICES.map(s => {
-                  const Icon = iconOf(s.icon);
-                  const isBundle = s.id === "bundle";
-                  const active = activeId === s.id;
-                  return (
-                    <button key={s.id} onClick={() => setActiveId(s.id)}
-                      className={`flex items-center gap-2.5 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left ${
-                        isBundle
-                          ? active
-                            ? "bg-[#C85A00] text-white"
-                            : "bg-orange-50 text-[#C85A00] hover:bg-orange-100 border border-orange-200"
-                          : active
-                            ? "bg-[#171716] text-[#eceae4]"
-                            : "border border-border text-muted-foreground hover:bg-secondary hover:text-foreground"
-                      }`}>
-                      <Icon size={14} className={active && !isBundle ? "text-[#C8F135]" : ""} />
-                      <span className="flex-1">{s.tabName ?? s.name}</span>
-                      {isBundle && !active && (
-                        <span className="text-[8px] font-bold bg-[#C85A00] text-white px-1 py-0.5 rounded-xl uppercase tracking-wide">Bundle</span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Option groups — main area */}
-            <div className="flex-1 min-w-0">
-              <div className="mb-8 pb-6 border-b border-border">
-                <h2 className="text-2xl font-normal tracking-[-0.04em] mb-1.5">{service.name}</h2>
-                <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
-              </div>
-
-              <div className="flex flex-col gap-10">
-                {activeGroups(service, selections).map(group => {
-                  const currentRadio = selections[group.id] as string;
-                  const currentCheckbox = (selections[group.id] as string[]) ?? [];
-                  return (
-                    <div key={group.id}>
-                      <div className="mb-3">
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <span className={`w-1 h-4 rounded-full ${group.type === "radio" ? "bg-[#C8F135]" : "bg-foreground/20"}`} />
-                          <h3 className="text-sm font-semibold">{group.title}</h3>
-                          <span className={`font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded-xl ${
-                            group.type === "radio" ? "bg-[#C8F135]/10 text-[#6a8200]" : "bg-secondary text-muted-foreground"
-                          }`}>{group.type === "radio" ? "Choose one" : "Choose any"}</span>
-                        </div>
-                        {group.subtitle && <p className="text-xs text-muted-foreground ml-3">{group.subtitle}</p>}
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {group.options.map(opt => (
-                          <OptionCard
-                            key={opt.id}
-                            option={opt}
-                            type={group.type}
-                            selected={
-                              group.type === "radio"
-                                ? currentRadio === opt.id
-                                : currentCheckbox.includes(opt.id)
-                            }
-                            onToggle={() => toggleOption(group, opt.id)}
-                          />
-                        ))}
-                      </div>
-                      {group.note && (
-                        <p className="text-[11px] text-muted-foreground/70 mt-2 ml-1 leading-relaxed italic">
-                          ℹ {group.note}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-
-                {/* Service notes accordion (social media) */}
-                {service.serviceNotes && service.serviceNotes.length > 0 && (
-                  <ServiceNotesAccordion notes={service.serviceNotes} />
-                )}
-              </div>
-            </div>
-
-            {/* Quote summary — sticky right panel */}
-            <div className="lg:w-[300px] shrink-0">
-              <div className="lg:sticky lg:top-6">
-                <div className="bg-[#171716] rounded-xl overflow-hidden shadow-2xl">
-                  {/* Panel header */}
-                  <div className="bg-[#C8F135] px-5 py-3 flex items-center gap-2">
-                    <FileText size={12} className="text-[#171716]" />
-                    <span className="font-mono text-[10px] text-[#171716] font-bold uppercase tracking-widest">Live Quote</span>
-                    {hasSelections && (
-                      <span className="ml-auto font-mono text-[9px] text-[#171716]/60 uppercase tracking-widest">{service.name}</span>
-                    )}
-                  </div>
-
-                  <div className="p-5">
-                    {/* Empty state */}
-                    {!hasSelections && (
-                      <div className="py-10 text-center">
-                        <div className="w-10 h-10 border border-[#1f1f1d] rounded-xl flex items-center justify-center mx-auto mb-3">
-                          {(() => { const Icon = iconOf(service.icon); return <Icon size={16} className="text-[#6f6d66]" />; })()}
-                        </div>
-                        <p className="text-xs text-[#7d7b74] leading-relaxed">
-                          Select options on the left<br />to build your quote.
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Line items */}
-                    {hasSelections && (
-                      <div className="flex flex-col gap-2.5 mb-5 max-h-56 overflow-y-auto pr-1">
-                        {quote.lineItems.map((li, i) => (
-                          <div key={i} className="flex items-start justify-between gap-2">
-                            <p className="text-xs text-[#888] leading-snug flex-1">{li.label}</p>
-                            <p className="text-xs text-[#bbb] font-medium shrink-0 tabular-nums">
-                              ₹{li.price.toLocaleString("en-IN")}{service.unit === "month" ? "/mo" : ""}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Totals */}
-                    {hasSelections && (
-                      <div className="border-t border-[#1f1f1d] pt-4 flex flex-col gap-2 mb-5">
-                        {quote.discountPct > 0 && (
-                          <>
-                            <div className="flex justify-between text-xs">
-                              <span className="text-[#8a8882]">Subtotal</span>
-                              <span className="text-[#777] tabular-nums">₹{quote.subtotal.toLocaleString("en-IN")}</span>
-                            </div>
-                            <div className="flex justify-between text-xs">
-                              <span className="text-green-400">Discount ({quote.discountPct}%)</span>
-                              <span className="text-green-400 tabular-nums">− ₹{quote.discountAmount.toLocaleString("en-IN")}</span>
-                            </div>
-                          </>
-                        )}
-                        <div className="flex justify-between items-end pt-1">
-                          <span className="text-sm text-[#eceae4] font-semibold">Total estimate</span>
-                          <div className="text-right">
-                            <span className="text-2xl font-bold text-[#C8F135] tabular-nums">
-                              ₹{quote.total.toLocaleString("en-IN")}
-                            </span>
-                            {service.unit === "month" && (
-                              <span className="text-sm text-[#666]">/mo</span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Download button: asks name and phone first */}
-                    <button
-                      onClick={() => {
-                        if (!hasSelections) return;
-                        setAskError("");
-                        setAsking(true);
-                      }}
-                      disabled={!hasSelections}
-                      className="w-full bg-[#C8F135] text-[#171716] py-3 text-sm font-bold rounded-xl hover:bg-[#b8e020] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed"
-                    >
-                      <Download size={13} />
-                      Download Quote as PDF
-                    </button>
-
-                    {sentNo ? (
-                      <p className="text-[10px] text-[#C8F135] text-center mt-2.5 leading-relaxed">
-                        Quote {sentNo} is with us — we&apos;ll be in touch. Your PDF opened in a new tab.
-                      </p>
-                    ) : hasSelections ? (
-                      <p className="text-[10px] text-[#aaa] text-center mt-2.5 leading-relaxed">
-                        Estimate only. Final price confirmed after a discovery call.
-                      </p>
-                    ) : null}
-
-                    {/* Talk to us */}
-                    <div className="mt-5 pt-4 border-t border-[#1f1f1d] flex flex-col gap-2">
-                      <p className="text-xs text-[#aaa]">Want to talk through your quote?</p>
-                      <Link to="/connect"
-                        className="w-full border border-white/10 text-[#888] hover:text-[#eceae4] hover:border-[#333] py-2.5 text-xs font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5">
-                        Book a free 20-min call <ArrowRight size={11} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
         </section>
 
@@ -1048,7 +1043,7 @@ export default function Pricing({ rates = null, gstOn = null }: { rates?: Public
                   <div key={i} className="py-5">
                     <button className="w-full flex items-start justify-between gap-4 text-left group"
                       onClick={() => setOpenFaq(openFaq === i ? null : i)}>
-                      <span className={`text-sm font-medium transition-colors ${openFaq === i ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>
+                      <span className={`text-[17px] font-medium transition-colors ${openFaq === i ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>
                         {faq.q}
                       </span>
                       <span className={`shrink-0 w-5 h-5 border border-border rounded-full flex items-center justify-center transition-all duration-200 ${
@@ -1058,7 +1053,7 @@ export default function Pricing({ rates = null, gstOn = null }: { rates?: Public
                       </span>
                     </button>
                     {openFaq === i && (
-                      <p className="text-sm text-muted-foreground leading-relaxed mt-3 pr-8">{faq.a}</p>
+                      <p className="text-[15px] text-muted-foreground leading-relaxed mt-3 pr-8">{faq.a}</p>
                     )}
                   </div>
                 ))}
