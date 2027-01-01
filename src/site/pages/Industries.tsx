@@ -2,11 +2,11 @@
 
 import { ArrowRight, BedDouble, Building2, Car, Check, Dumbbell, FlaskConical, Gem, GraduationCap, HardHat, Hospital, Hotel, Pill, School, Scissors, ShoppingBasket, Smile, Stethoscope, Truck, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { BuyOptions } from "@/site/components/IndustryPlans";
-import { brandOf, brandVars } from "@/lib/content/industry-brands";
+import BrandCard from "@/site/components/BrandCard";
 import { Link } from "@/site/router";
 import SEO from "@/site/components/SEO";
 import { CtaPanel } from "@/site/components/ui/page-bits";
-import { INDUSTRIES, MORE_INDUSTRIES, TIERS, tierPrice, type IndustryRates } from "@/lib/content/industries";
+import { INDUSTRIES, MORE_INDUSTRIES, TIERS, type IndustryRates } from "@/lib/content/industries";
 
 /*
  * Industries: FrameMind's ready-made business apps, one per industry, ordered by where the money is (real estate
@@ -76,38 +76,11 @@ export default function Industries({ rates }: { rates?: IndustryRates | null }) 
           <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 md:py-20">
             <SectionLabel>01 · Pick your industry</SectionLabel>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {INDUSTRIES.map((ind) => {
-                // each card wears its own app's brand: logo, accent bar and surface from its kit
-                const b = brandOf(ind.id);
-                return (
-                  <Link
-                    key={ind.id}
-                    to={`/industries/${ind.slug}`}
-                    style={brandVars(b)}
-                    className="group relative overflow-hidden rounded-2xl border border-[var(--b-primary)]/10 bg-[#f3f2ee] p-6 flex flex-col text-[var(--b-primary)] shadow-[0_12px_30px_-24px_rgba(0,11,45,0.45)] transition hover:-translate-y-0.5 hover:border-[var(--b-accent)] hover:shadow-[0_22px_40px_-24px_rgba(0,11,45,0.5)]"
-                  >
-                    <span className="absolute inset-x-0 top-0 h-1 bg-[var(--b-accent)]" />
-                    <div className="relative flex items-center justify-between gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={b.logo} alt={`FrameMind ${b.name}`} className="h-9 w-auto" />
-                      {ind.demoUrl ? (
-                        <span className="shrink-0 rounded-full bg-[var(--b-surface)] px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-[var(--b-accent-ink)]">Live demo</span>
-                      ) : (
-                        <span className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-widest text-[var(--b-primary)]/45">Demo soon</span>
-                      )}
-                    </div>
-                    <h2 className="relative mt-5 text-2xl font-normal tracking-tight">{ind.name}</h2>
-                    <p className="relative mt-1 text-sm text-[var(--b-primary)]/70">{ind.tagline}</p>
-                    <p className="relative mt-5 text-sm">
-                      From <span className="text-xl font-normal">{inr(tierPrice(rates, ind.id, "starter"))}</span>
-                      <span className="text-[var(--b-primary)]/60">/month {ind.unit}</span>
-                    </p>
-                    <span className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--b-accent-ink)]">
-                      See the app & your price <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
-                );
-              })}
+              {INDUSTRIES.map((ind) => (
+                <div key={ind.id} className="min-h-[330px]">
+                  <BrandCard ind={ind} rates={rates} list />
+                </div>
+              ))}
             </div>
             <div className="mt-4 rounded-xl border border-border bg-secondary/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <p className="text-sm">
