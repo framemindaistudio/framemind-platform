@@ -16,6 +16,22 @@ type Card = { title: string; kind: string; built: string; url: string; image: st
 
 const SAMPLES: Card[] = [
   {
+    title: "Machines and factories",
+    kind: "Sample website",
+    built: "Watch a pouch packing machine come apart, then enter your product and daily packs to find the right model.",
+    url: "https://framemind-machines-sample.framemindaistudio.workers.dev",
+    image: "/site/samples/machines.webp",
+    alt: "Website for a made-up machine maker: a white pouch packing machine with orange film on blue",
+  },
+  {
+    title: "School and preschool",
+    kind: "Sample website",
+    built: "Follow one school day on a 3D campus, then enter a date of birth to find the class, papers and fees.",
+    url: "https://framemind-school-sample.framemindaistudio.workers.dev",
+    image: "/site/samples/school.webp",
+    alt: "Website for a made-up school: a red-roofed campus with yellow buses and a sports ground, seen from above",
+  },
+  {
     title: "Apartments",
     kind: "Sample website",
     built: "Slide out any floor of a 3D tower, walk through every room, and compare homes with an example EMI.",
