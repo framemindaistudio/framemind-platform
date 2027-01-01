@@ -22,7 +22,7 @@ import SamplesSection, { OwnProjectsSection } from "@/site/components/SamplesSec
  *   1. hero: what we build, in one line, with the four things as pills
  *   2. the giant FrameMind wordmark with the logo dropping into it, then the one-team statement
  *   3. a marquee of services
- *   4. delivered work, our own projects, and four samples (all of them are on /samples)
+ *   4. delivered work, our own projects, and every sample as a small box (details are on /samples)
  *   5. the industry apps on a 3D ring
  *   6. how a project runs
  *   7. a lime panel to start a project
