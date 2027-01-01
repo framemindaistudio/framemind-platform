@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Link } from "@/site/router";
 import { SectionHead } from "@/site/components/ui/page-bits";
-import { PillLink, Rise } from "@/site/components/ui/motion-bits";
+import { Rise } from "@/site/components/ui/motion-bits";
 
 /**
  * Samples the studio designed and built, shown without saying who they were for: no names, numbers or places of
@@ -263,11 +265,70 @@ export function OwnProjectsSection() {
  * pale lime that no other section uses.
  */
 
-/** The four the homepage shows; the rest are one click away on /samples. */
-const ON_HOME = ["Apartments", "Modular kitchen", "Jewellery", "Custom cakes"];
+/**
+ * Where each small box on the homepage looks: the centre of the sample's main object (x and y, in percent of the
+ * picture) and how far to zoom in on it. A new sample without a line here simply shows its whole picture; it also
+ * needs a 640 x 400 copy of its picture in public/site/samples/small/.
+ */
+const LOOK_AT: Record<string, [x: number, y: number, zoom: number]> = {
+  "machines": [54, 50, 1.35],
+  "school": [45, 50, 1.15],
+  "apartments": [62, 48, 1.5],
+  "plots": [55, 50, 1.15],
+  "house-building": [56, 48, 1.6],
+  "shops-offices": [45, 56, 1.35],
+  "hill-stay": [70, 55, 1.7],
+  "custom-cakes": [57, 64, 1.6],
+  "home-lifts": [72, 55, 1.6],
+  "terrace-garden": [70, 62, 1.5],
+  "modular-kitchen": [35, 62, 1.6],
+  "jewellery": [72, 42, 1.8],
+  "sarees": [84, 55, 1.8],
+  "rooftop-solar": [72, 48, 1.8],
+  "gates-railings": [32, 48, 1.6],
+  "furniture": [60, 70, 1.6],
+  "granite-tiles": [70, 58, 1.65],
+  "packaging": [72, 62, 1.7],
+  "car-studio": [52, 62, 1.35],
+  "handmade-crafts": [77, 42, 1.85],
+  "clinic": [28, 76, 1.7],
+  "medical-store": [74, 56, 1.8],
+};
 
+/** The scale origin that brings the chosen point to the middle of the box without showing an edge. */
+function originFor(centre: number, zoom: number) {
+  if (zoom <= 1) return 50;
+  return Math.round(Math.min(100, Math.max(0, (centre - 50 / zoom) / (1 - 1 / zoom))));
+}
+
+/** One small box: zoomed in on the object, and pointing at it zooms out to the whole website. */
+function SampleBox({ card: s }: { card: Card }) {
+  const file = s.image.split("/").pop()!;
+  const [x, y, zoom] = LOOK_AT[file.replace(".webp", "")] ?? [50, 50, 1];
+  const origin = `${originFor(x, zoom)}% ${originFor(y, zoom)}%`;
+  return (
+    <a href={s.url} target="_blank" rel="noopener noreferrer" className="group block rounded-[18px] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#1b1b19]">
+      <span className="block aspect-square overflow-hidden rounded-[18px] bg-[#c9d69a] sm:aspect-[16/10]">
+        <img
+          src={`/site/samples/small/${file}`}
+          alt=""
+          width={640}
+          height={400}
+          loading="lazy"
+          style={{ "--zoom": zoom, transformOrigin: origin, objectPosition: origin } as CSSProperties}
+          className="h-full w-full scale-[max(1,calc(var(--zoom)*0.82))] object-cover sm:scale-[var(--zoom)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] sm:group-hover:scale-100 sm:group-focus-visible:scale-100 motion-reduce:transition-none"
+        />
+      </span>
+      <span className="mt-2 block text-[13px] leading-tight text-[#1b1b19] underline-offset-4 group-hover:underline sm:text-[15px]">{s.title}</span>
+    </a>
+  );
+}
+
+/*
+ * The homepage shows every sample as a small box with only its name. The grid is 3, 4 or 6 wide and the last box is
+ * two wide, so 22 samples fill every row; what each sample does is on /samples.
+ */
 export default function SamplesSection() {
-  const picked = SAMPLES.filter((s) => ON_HOME.includes(s.title));
   return (
     <section id="samples" className="relative -mt-10 rounded-t-[36px] md:-mt-14 md:rounded-t-[56px] scroll-mt-10 bg-[#dbe6b0] pb-28 pt-20 md:pb-40 md:pt-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
@@ -275,20 +336,23 @@ export default function SamplesSection() {
           className="[&_p>span]:bg-[#1b1b19]"
           kicker="Samples"
           lines={["More things", "we've made."]}
-          side={<p className="text-[15px] leading-relaxed text-[#46483a]">Designed and built by us to show what&apos;s possible. They aren&apos;t client projects, and any brand names you see are made up.</p>}
+          side={<p className="text-[15px] leading-relaxed text-[#46483a]">Pick one to open it. We built these to show what&apos;s possible. They aren&apos;t client projects, and any brand names you see are made up.</p>}
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {picked.map((s, i) => (
-            <Rise key={s.title} delay={i * 0.06} y={18} className="h-full">
-              <ProjectCard card={s} cta="Open the sample" />
-            </Rise>
-          ))}
-        </div>
-        <div className="mt-10">
-          <PillLink to="/samples" tone="ink">
-            See all {SAMPLES.length} samples
-          </PillLink>
-        </div>
+        <Rise y={18} className="mt-10 md:mt-12">
+          <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-6">
+            {SAMPLES.map((s) => (
+              <li key={s.title}>
+                <SampleBox card={s} />
+              </li>
+            ))}
+            <li className="col-span-2">
+              <Link to="/samples" className="group flex h-full min-h-[96px] flex-col justify-between rounded-[18px] bg-[#1b1b19] p-4 text-[#eceae4] transition-colors hover:bg-[#2c2c29] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#1b1b19] sm:p-5">
+                <ArrowRight size={24} aria-hidden className="text-[var(--fm-lime)] transition-transform group-hover:translate-x-1" />
+                <span className="text-[17px] leading-tight tracking-[-0.02em] sm:text-[21px]">See what each one does</span>
+              </Link>
+            </li>
+          </ul>
+        </Rise>
       </div>
     </section>
   );
